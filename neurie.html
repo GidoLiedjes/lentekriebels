@@ -54,6 +54,7 @@
 .nm-stem .nm-knop { justify-content: center; }
 .nm-stem label { font-size: .95rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; color: var(--paars-diep); }
 #stem2 { background: var(--nm-roze); }
+#deelAudio { width: 100%; }
 #deelLink { font-size: .85rem; line-height: 1.3; overflow-wrap: anywhere; user-select: all; -webkit-user-select: all; border: 3px dashed var(--nm-lijn); border-radius: 1rem; padding: .6rem .8rem; }
 #bewaarBeeld { width: 100%; height: auto; border: 4px solid var(--nm-lijn); border-radius: 1.2rem; }
 .nm-groot { border-top: 4px solid var(--nm-lila); padding-top: 1.1rem; }
@@ -143,8 +144,13 @@
 
 <section aria-labelledby="h-deel">
   <h2 id="h-deel">Deel je melodietje</h2>
-  <p>Je deelt een link. Wie hem opent, ziet jouw baan en hoort jouw wijsje als neurietoon. Je stem zelf gaat niet mee.</p>
-  <div class="nm-rij"><button id="deel" class="nm-knop" type="button" disabled>Deel je melodietje</button></div>
+  <p>Deel je melodietje als geluid of als link. Zonder vinkje hoor je het wijsje als neurietoon. Met het vinkje gaat je eigen stem mee.</p>
+  <label class="nm-rij" for="metStem"><input type="checkbox" id="metStem" disabled> Met mijn eigen stem</label>
+  <div class="nm-rij">
+    <button id="deelGeluid" class="nm-knop" type="button" disabled>Deel als geluid</button>
+    <button id="deel" class="nm-knop licht" type="button" disabled>Deel als link</button>
+  </div>
+  <audio id="deelAudio" controls preload="auto" hidden></audio>
   <p class="nm-zeg" id="deelMsg" role="status"></p>
   <p id="deelLink" hidden></p>
 </section>
@@ -153,7 +159,7 @@
   <h2 id="h-groot">Voor grote mensen</h2>
   <p>Een rustig stemspel voor een moment waarop het hoofd vol zit. Je kind neuriet of zingt en ziet meteen wat de stem doet: hoog wordt een berg, laag een dal. Er is geen score en er kan niets fout gaan.</p>
   <p>Doe zelf mee bij Samen een landschap. Vertel daarna welk liedje jij neuriet als je hoofd vol zit, en vraag wat je kind fijn vond.</p>
-  <p>De microfoon staat alleen aan terwijl je kind neuriet. De opname blijft op dit toestel. Er wordt niets bewaard of verstuurd. Deel je een melodietje, dan gaan alleen de tonen mee in de link, niet de stem.</p>
+  <p>De microfoon staat alleen aan terwijl je kind neuriet. De opname blijft op dit toestel. Er wordt niets bewaard of verstuurd. Deelt je kind een melodietje, dan gaan zonder vinkje alleen de tonen mee. Zet je Met mijn eigen stem aan, dan stuur je zelf de opname naar wie jij kiest.</p>
   <p class="nm-proef">Dit spel is nieuw en nog in proef.</p>
 </section>
 
@@ -202,8 +208,8 @@ function playBuf(buf, at, off, dur){
   src.start(at, Math.max(0, off), d + 0.02); cur.push({src, g});
 }
 // De melodie als één glijdende neurietoon, precies langs de getekende lijn.
-function playLijn(sc, at){
-  const a = audio(), o = a.createOscillator(), o2 = a.createOscillator(), g = a.createGain(), g2 = a.createGain(), lp = a.createBiquadFilter();
+function playLijn(sc, at, ctx){
+  const a = ctx || audio(), o = a.createOscillator(), o2 = a.createOscillator(), g = a.createGain(), g2 = a.createGain(), lp = a.createBiquadFilter();
   lp.type = 'lowpass'; lp.frequency.value = 1500; o.type = 'triangle'; o2.type = 'sine'; g2.gain.value = 0.15;
   o.connect(g); o2.connect(g2); g2.connect(g); g.connect(lp); lp.connect(a.destination); g.gain.setValueAtTime(0, at);
   let on = false;
@@ -214,7 +220,7 @@ function playLijn(sc, at){
     else if (!v && on){ g.gain.setValueAtTime(0.22, t); g.gain.linearRampToValueAtTime(0, t + 0.06); on = false; }
   }
   const end = at + sc.dur; if (on){ g.gain.setValueAtTime(0.22, end); g.gain.linearRampToValueAtTime(0, end + 0.08); }
-  o.start(at); o2.start(at); o.stop(end + 0.3); o2.stop(end + 0.3); cur.push({src: o, g}, {src: o2, g: g2});
+  o.start(at); o2.start(at); o.stop(end + 0.3); o2.stop(end + 0.3); if (!ctx) cur.push({src: o, g}, {src: o2, g: g2});
 }
 function toon(m, dur){   // zachte neurietoon, alleen als er geen opname is
   const a = audio(), t = a.currentTime, f = 440*Math.pow(2, (m-69)/12), g = a.createGain(), o = a.createOscillator();
@@ -506,7 +512,9 @@ function knoppen(){
   const heeft = !!scene;
   $('hoor').disabled = !heeft; $('tikBtn').disabled = !(heeft && scene.notes.length >= 2);
   $('bewaarKleur').disabled = $('bewaarLijn').disabled = !laatste;
-  $('deel').disabled = !heeft; $('hoor').textContent = heeft && scene.gekregen ? 'Speel het af' : 'Hoor het nog eens';
+  $('deel').disabled = $('deelGeluid').disabled = !heeft;
+  $('metStem').disabled = !(heeft && scene.buf); if (heeft && !scene.buf) $('metStem').checked = false;
+  if (scene !== deelVoor){ deelVoor = scene; prepDeel(); } $('hoor').textContent = heeft && scene.gekregen ? 'Speel het af' : 'Hoor het nog eens';
   $('naUitleg').hidden = heeft; $('start').textContent = bezig === 'teken' ? 'Stop' : heeft ? 'Nieuwe tekening' : 'Start';
 }
 async function tekenStart(){
@@ -683,6 +691,53 @@ $('bewaarKleur').addEventListener('click', () => bewaar(false));
 $('bewaarLijn').addEventListener('click', () => bewaar(true));
 
 // ---------- delen ----------
+// Een WAV-bestand maken: speelt op elke telefoon af, zonder extra encoder.
+function wavBlob(ab){
+  const x = ab.getChannelData(0), n = x.length, dv = new DataView(new ArrayBuffer(44 + n*2)), sr = ab.sampleRate;
+  let pk = 0; for (let i = 0; i < n; i++) pk = Math.max(pk, Math.abs(x[i]));
+  const g = pk > 0 ? Math.min(4, 0.9/pk) : 1, w = (o, t) => { for (let i = 0; i < t.length; i++) dv.setUint8(o + i, t.charCodeAt(i)); };
+  w(0, 'RIFF'); dv.setUint32(4, 36 + n*2, true); w(8, 'WAVE'); w(12, 'fmt '); dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, 1, true);
+  dv.setUint32(24, sr, true); dv.setUint32(28, sr*2, true); dv.setUint16(32, 2, true); dv.setUint16(34, 16, true); w(36, 'data'); dv.setUint32(40, n*2, true);
+  for (let i = 0; i < n; i++) dv.setInt16(44 + i*2, Math.max(-1, Math.min(1, x[i]*g))*32767, true);
+  return new Blob([dv.buffer], {type: 'audio/wav'});
+}
+async function maakGeluid(sc, stem){
+  const sr = 22050, OC = window.OfflineAudioContext || window.webkitOfflineAudioContext, oc = new OC(1, Math.ceil(sr*(sc.dur + 0.8)), sr);
+  if (stem && sc.buf){
+    const src = oc.createBufferSource(), g = oc.createGain(); src.buffer = sc.buf; src.connect(g); g.connect(oc.destination);
+    g.gain.setValueAtTime(0, 0.3); g.gain.linearRampToValueAtTime(1, 0.33); g.gain.setValueAtTime(1, 0.3 + sc.dur - 0.06); g.gain.linearRampToValueAtTime(0, 0.3 + sc.dur);
+    src.start(0.3, sc.off, sc.dur);
+  } else playLijn(sc, 0.3, oc);
+  const out = await oc.startRendering();
+  return new File([wavBlob(out)], stem ? 'mijn-melodietje-met-stem.wav' : 'mijn-melodietje.wav', {type: 'audio/wav'});
+}
+let deelVoor = null, deelFile = null, deelNr = 0;
+async function prepDeel(){
+  deelFile = null; const nr = ++deelNr, sc = scene, au = $('deelAudio');
+  if (!sc){ au.hidden = true; return; }
+  try { const f = await maakGeluid(sc, $('metStem').checked && !!sc.buf); if (nr !== deelNr) return; deelFile = f; if (au.src) URL.revokeObjectURL(au.src); au.src = URL.createObjectURL(f); au.hidden = false; }
+  catch (e){ if (nr === deelNr) au.hidden = true; }
+}
+$('metStem').addEventListener('change', prepDeel);
+function deelGeluid(){
+  const zeg = t => { $('deelMsg').textContent = t; };
+  if (!scene) return;
+  if (!deelFile){ zeg('Even wachten, het geluid wordt nog gemaakt.'); prepDeel(); return; }
+  const url = BASIS + '#' + liedCode(scene), f = deelFile;
+  if (navigator.canShare && navigator.canShare({files: [f]})){
+    navigator.share({files: [f], title: 'Mijn melodietje', text: 'Luister naar mijn melodietje. Zelf spelen: ' + url})
+      .then(() => zeg('Gedeeld.'))
+      .catch(e => { if (e && e.name === 'AbortError') zeg(''); else bewaarGeluid(f); });
+    return;
+  }
+  bewaarGeluid(f);
+}
+function bewaarGeluid(f){
+  try { const a = document.createElement('a'); a.href = $('deelAudio').src; a.download = f.name; document.body.append(a); a.click(); a.remove(); } catch (e) {}
+  $('deelMsg').textContent = 'Het geluid staat hierboven. Staat het niet bij je downloads? Tik bij het geluid op de drie puntjes en kies Download.';
+}
+$('deelGeluid').addEventListener('click', deelGeluid);
+
 const BASIS = /(^|\.)bijzonderebreintjes\.nl$/.test(location.hostname) ? location.origin + location.pathname : 'https://www.bijzonderebreintjes.nl/neurie.html';
 async function deel(){
   if (!scene) return;
@@ -696,6 +751,7 @@ async function deel(){
   catch (e){ zeg('Kopieer deze link en stuur hem door.'); }
 }
 $('deel').addEventListener('click', deel);
+
 function uitLink(){
   const sc = sceneFromCode((location.hash || '').slice(1).toLowerCase()); if (!sc) return;
   stopAlles(); scene = sc; laatste = 'baan'; mode = 'klaar'; bt = cam = 0; knoppen(); duetKnoppen();
