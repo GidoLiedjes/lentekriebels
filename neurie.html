@@ -135,10 +135,9 @@
 
 <section aria-labelledby="h-bewaar">
   <h2 id="h-bewaar">Bewaar je stemtekening</h2>
-  <p>Van je laatste tekening maak je een plaatje, of een kleurplaat om te printen.</p>
+  <p>Van je laatste tekening maak je een plaatje.</p>
   <div class="nm-rij">
     <button id="bewaarKleur" class="nm-knop" type="button" disabled>Bewaar als plaatje</button>
-    <button id="bewaarLijn" class="nm-knop licht" type="button" disabled>Bewaar als kleurplaat</button>
   </div>
   <p class="nm-zeg" id="bewaarMsg" role="status"></p>
   <img id="bewaarBeeld" alt="Je stemtekening" hidden>
@@ -146,7 +145,7 @@
 
 <section aria-labelledby="h-deel">
   <h2 id="h-deel">Deel je melodietje</h2>
-  <p>Deel je melodietje als geluid of als link. Zonder vinkje hoor je het wijsje als neurietoon. Met het vinkje gaat je eigen stem mee.</p>
+  <p>Deel je melodietje als geluid of als link. Zonder vinkje hoor je het wijsje als belletjes. Met het vinkje gaat je eigen stem mee.</p>
   <label class="nm-rij" for="metStem"><input type="checkbox" id="metStem" disabled> Met mijn eigen stem</label>
   <div class="nm-rij">
     <button id="deelGeluid" class="nm-knop" type="button" disabled>Deel als geluid</button>
@@ -193,7 +192,7 @@ const rgba = (hex, a) => 'rgba(' + parseInt(hex.slice(1, 3), 16) + ',' + parseIn
 const rnd = i => { const x = Math.sin(i*127.1 + 311.7)*43758.5453; return x - Math.floor(x); };
 const pics = {};
 function pic(src){ if (!pics[src]){ const im = new Image(); im.onload = () => { im.ok = true; }; im.src = src; pics[src] = im; } return pics[src]; }
-pic('beeld/hoofdbreintje.webp'); pic('beeld/billie-lijn.png'); pic('beeld/logo.webp');
+pic('beeld/hoofdbreintje.webp'); pic('beeld/logo.webp');
 
 // ---------- geluid ----------
 let ac = null, cur = [];
@@ -214,27 +213,21 @@ function playBuf(buf, at, off, dur){
   g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(1, at + 0.01); g.gain.setValueAtTime(1, at + Math.max(0.02, d - 0.04)); g.gain.linearRampToValueAtTime(0, at + d);
   src.start(at, Math.max(0, off), d + 0.02); cur.push({src, g});
 }
-// De melodie als één glijdende neurietoon, precies langs de getekende lijn.
-function playLijn(sc, at, ctx){
-  const a = ctx || audio(), o = a.createOscillator(), o2 = a.createOscillator(), g = a.createGain(), g2 = a.createGain(), lp = a.createBiquadFilter();
-  lp.type = 'lowpass'; lp.frequency.value = 1500; o.type = 'triangle'; o2.type = 'sine'; g2.gain.value = 0.15;
-  o.connect(g); o2.connect(g2); g2.connect(g); g.connect(lp); lp.connect(a.destination); g.gain.setValueAtTime(0, at);
-  let on = false;
-  for (let k = 0; k < sc.n; k += 3){
-    const t = at + k*sc.hop, f = 440*Math.pow(2, (sc.G[k] + sc.shift - 69)/12), v = !isNaN(sc.M[k]);
-    if (k){ o.frequency.linearRampToValueAtTime(f, t); o2.frequency.linearRampToValueAtTime(f*2, t); } else { o.frequency.setValueAtTime(f, t); o2.frequency.setValueAtTime(f*2, t); }
-    if (v && !on){ g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.22, t + 0.04); on = true; }
-    else if (!v && on){ g.gain.setValueAtTime(0.22, t); g.gain.linearRampToValueAtTime(0, t + 0.06); on = false; }
+// Een kort belletje: grondtoon met een paar boventonen die snel wegsterven.
+function bel(a, at, m, vol, mee){
+  const f = 440*Math.pow(2, (m - 69)/12), uit = a.createGain(); uit.gain.value = vol; uit.connect(a.destination);
+  for (const [r, v, d] of [[1, 1, 0.55], [2, 0.32, 0.3], [3, 0.12, 0.18], [4.2, 0.07, 0.12]]){
+    const o = a.createOscillator(), g = a.createGain(); o.type = 'sine'; o.frequency.value = f*r; o.connect(g); g.connect(uit);
+    g.gain.setValueAtTime(0.0001, at); g.gain.linearRampToValueAtTime(v, at + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, at + d);
+    o.start(at); o.stop(at + d + 0.05); if (mee) cur.push({src: o, g});
   }
-  const end = at + sc.dur; if (on){ g.gain.setValueAtTime(0.22, end); g.gain.linearRampToValueAtTime(0, end + 0.08); }
-  o.start(at); o2.start(at); o.stop(end + 0.3); o2.stop(end + 0.3); if (!ctx) cur.push({src: o, g}, {src: o2, g: g2});
 }
-function toon(m, dur){   // zachte neurietoon, alleen als er geen opname is
-  const a = audio(), t = a.currentTime, f = 440*Math.pow(2, (m-69)/12), g = a.createGain(), o = a.createOscillator();
-  o.type = 'triangle'; o.frequency.value = f; o.connect(g); g.connect(a.destination);
-  g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.22, t + 0.04); g.gain.setValueAtTime(0.22, t + dur); g.gain.linearRampToValueAtTime(0.0001, t + dur + 0.15);
-  o.start(t); o.stop(t + dur + 0.2);
+// De melodie als belletjes: één belletje per noot, een octaaf hoger dan het kind zong.
+function playLijn(sc, at, ctx){
+  const a = ctx || audio(), ns = sc.notes.length ? sc.notes : notesFromMidi(sc.M, sc.hop);
+  for (const n of ns) bel(a, at + n.t, n.m + sc.shift + 12, 0.28, !ctx);
 }
+function toon(m, dur){ const a = audio(); bel(a, a.currentTime, m + 12, 0.32, false); }
 
 // ---------- toonhoogte ----------
 // Eén blokje geluid van de microfoon: toonhoogte (YIN) en hardheid.
@@ -491,7 +484,7 @@ function paintScene(c, w, h, sc, v){
     noot(c, x, ny, K, on && !v.lijn ? col : (v.lijn ? '#fff' : null), n.d < 0.22 ? 'kort' : 'gewoon', v.lijn);
   });
   if (v.figuur != null){
-    const im = pic(v.lijn ? 'beeld/billie-lijn.png' : 'beeld/hoofdbreintje.webp'), px = v.xOf(v.figuur), py = gY(v.figuur), ph = 76*K, hop = v.stap >= 0 ? Math.sin(v.stap*Math.PI) : 0;
+    const im = pic('beeld/hoofdbreintje.webp'), px = v.xOf(v.figuur), py = gY(v.figuur), ph = 76*K, hop = v.stap >= 0 ? Math.sin(v.stap*Math.PI) : 0;
     if (im.ok){ const pw = ph*im.width/im.height; c.save(); c.translate(px, py + 4*K - hop*15); c.rotate(hop*0.09); c.drawImage(im, -pw/2, -ph, pw, ph); c.restore(); }
     else { c.fillStyle = ink; c.beginPath(); c.arc(px, py - 10, 8, 0, Math.PI*2); c.fill(); }
   }
@@ -518,7 +511,7 @@ const status = t => { $('status').textContent = t; };
 function knoppen(){
   const heeft = !!scene;
   $('hoor').disabled = !heeft; $('tikBtn').disabled = !(heeft && scene.notes.length >= 2);
-  $('bewaarKleur').disabled = $('bewaarLijn').disabled = !laatste;
+  $('bewaarKleur').disabled = !laatste;
   $('deel').disabled = $('deelGeluid').disabled = !heeft;
   $('metStem').disabled = !(heeft && scene.buf); if (heeft && !scene.buf) $('metStem').checked = false;
   if (scene !== deelVoor){ deelVoor = scene; prepDeel(); } $('hoor').textContent = heeft && scene.gekregen ? 'Speel het af' : 'Hoor het nog eens';
@@ -613,7 +606,7 @@ const duetMsg = t => { $('duetMsg').textContent = t; };
 function duetKnoppen(){
   [0, 1].forEach(k => { $('stem' + (k+1)).textContent = bezig === 'duet' && duet.k === k ? 'Stop' : 'Stem ' + (k+1) + (duet.v[k] ? ' opnieuw' : ''); });
   $('duetHoor').disabled = !(duet.v[0] && duet.v[1] && (duet.v[0].buf || duet.v[1].buf));
-  $('bewaarKleur').disabled = $('bewaarLijn').disabled = !laatste;
+  $('bewaarKleur').disabled = !laatste;
 }
 async function duetStart(k){
   stopAlles(); audio();
@@ -695,7 +688,6 @@ async function bewaar(lijn){
   $('bewaarMsg').textContent = 'Hier is je plaatje. Staat het niet bij je downloads? Houd het plaatje ingedrukt en kies Bewaar.';
 }
 $('bewaarKleur').addEventListener('click', () => bewaar(false));
-$('bewaarLijn').addEventListener('click', () => bewaar(true));
 
 // ---------- delen ----------
 // Een WAV-bestand maken: speelt op elke telefoon af, zonder extra encoder.
