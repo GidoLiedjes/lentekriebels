@@ -175,6 +175,7 @@
 const $ = id => document.getElementById(id);
 const COLS = ['#8cc3ee','#93d7a0','#f6cf5a','#f4a877','#f29cc0','#b89be3'];
 const HOP = 0.01, PPS = 120, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.getAttribute('data-rustig') === 'aan';
+const NAAM = ['do','do♯','re','re♯','mi','fa','fa♯','sol','sol♯','la','la♯','si'];
 const bandCol = m => COLS[((Math.floor((m - 40)/3) % 6) + 6) % 6];   // elke drie halve tonen een andere krijtkleur
 const rgba = (hex, a) => 'rgba(' + parseInt(hex.slice(1, 3), 16) + ',' + parseInt(hex.slice(3, 5), 16) + ',' + parseInt(hex.slice(5, 7), 16) + ',' + a + ')';
 const rnd = i => { const x = Math.sin(i*127.1 + 311.7)*43758.5453; return x - Math.floor(x); };
@@ -445,7 +446,7 @@ function paintScene(c, w, h, sc, v){
     if (im.ok){ const pw = ph*im.width/im.height; c.save(); c.translate(px, py + 4*K - hop*15); c.rotate(hop*0.09); c.drawImage(im, -pw/2, -ph, pw, ph); c.restore(); }
     else { c.fillStyle = ink; c.beginPath(); c.arc(px, py - 10, 8, 0, Math.PI*2); c.fill(); }
   }
-  return {gY};
+  return {gY, yOf};
 }
 
 // ---------- 1 t/m 3: opdrachtje, tekenen, nazingen ----------
@@ -474,7 +475,7 @@ function knoppen(){
 async function tekenStart(){
   stopAlles(); audio();
   try { await openMic(); } catch (e){ status(GEEN_MIC); return; }
-  live = newLive(12); live.t0 = audio().currentTime; startRec(live);
+  live = newLive(12); live.t0 = audio().currentTime; live.begin = performance.now(); startRec(live);
   bezig = 'teken'; mode = 'live'; scene = null; laatste = duet.v[0] || duet.v[1] ? 'duet' : null; bt = cam = 0; fx = []; stars = []; $('tik').hidden = true;
   status('Neurie maar. Je stem tekent de baan.'); knoppen();
 }
@@ -527,6 +528,19 @@ function drawBaan(now){
   for (const f of fx){ const age = (now - f.at)/600; c.strokeStyle = rgba(f.col, (1 - age).toFixed(2)); c.lineWidth = 4; c.beginPath(); c.arc(xOf(f.t), res.gY(f.t) - 92, 14 + age*26, 0, Math.PI*2); c.stroke(); }
   stars = stars.filter(s => now - s.at < 950);
   for (const s of stars){ const age = (now - s.at)/950; if (age < 0) continue; c.fillStyle = rgba(s.col, (1 - age).toFixed(2)); ster(c, xOf(s.t) + s.dx*age, res.gY(s.t) - (s.laag ? 70 : 112) - 40*age, s.r); }
+  // Tijdens het neuriën: een toonladder rechts die meteen laat zien welke toon er klinkt
+  if (mode === 'live' && live){
+    const x = w - 30, y0 = res.yOf(live.hi), y1 = res.yOf(live.lo), m = live.heard ? live.heard.m : NaN;
+    c.strokeStyle = '#c9b7eb'; c.lineWidth = 6; c.beginPath(); c.moveTo(x, y0); c.lineTo(x, y1); c.stroke();
+    c.fillStyle = '#6d6680'; c.font = '600 13px Fredoka, system-ui, sans-serif'; c.textAlign = 'center'; c.fillText('hoog', x, y0 - 12); c.fillText('laag', x, y1 + 22);
+    if (!isNaN(m)){ const ty = res.yOf(Math.max(live.lo, Math.min(live.hi, m))); live.my = live.my == null ? ty : live.my + (ty - live.my)*0.35; }
+    if (live.my != null){
+      const aan = !isNaN(m), r = aan ? 9 + 7*Math.min(1, live.heard.rms/0.12) : 8;
+      c.beginPath(); c.arc(x, live.my, r, 0, Math.PI*2); c.fillStyle = aan ? bandCol(m) : '#fffefb'; c.fill(); c.lineWidth = 3; c.strokeStyle = '#3b2570'; c.stroke();
+      if (aan){ c.fillStyle = '#3b2570'; c.font = '600 18px Fredoka, system-ui, sans-serif'; c.textAlign = 'right'; c.fillText(NAAM[((Math.round(m) % 12) + 12) % 12], x - r - 8, live.my + 6); }
+    }
+    c.textAlign = 'left';
+  }
 }
 $('start').addEventListener('click', () => { if (bezig === 'teken') tekenStop(); else tekenStart(); });
 $('bestand').addEventListener('change', async e => {
@@ -550,13 +564,13 @@ async function bloemStart(){
   try { await openMic(); } catch (e){ bloemMsg('De microfoon doet het niet. Mag deze pagina de microfoon gebruiken?'); return; }
   const l = tuin.fl[tuin.fl.length - 1];
   if (!l || l.done){ if (!nieuweBloem()){ tuin.fl = []; nieuweBloem(); } }
-  bezig = 'bloem'; tuin.quiet = 0; tuin.last = performance.now(); $('bloemStart').textContent = 'Stop'; bloemMsg('Neurie maar. De bloem groeit.');
+  bezig = 'bloem'; tuin.quiet = 0; tuin.zegt = null; tuin.last = performance.now(); $('bloemStart').textContent = 'Stop'; bloemMsg('Neurie maar. De bloem groeit.');
 }
 function bloemStop(){ if (bezig !== 'bloem') return; bezig = null; closeMic(); const l = tuin.fl[tuin.fl.length - 1]; if (l && l.grow > 0.4) l.done = true; $('bloemStart').textContent = 'Start'; }
 function bloemTick(now){
   const r = listen(), dt = Math.min(0.05, (now - tuin.last)/1000), f = tuin.fl[tuin.fl.length - 1]; tuin.last = now;
-  if (!isNaN(r.m)){ f.grow += dt; f.col = bandCol(r.m); tuin.quiet = 0; }
-  else { tuin.quiet += dt; if (f.grow > 0.4 && tuin.quiet > 0.9){ f.done = true; tuin.quiet = 0; if (nieuweBloem()) bloemMsg('Mooi. Haal rustig adem. Daar komt een nieuwe bloem.'); else { bloemStop(); bloemMsg('De tuin is vol. Wat een bloemen.'); } } }
+  if (!isNaN(r.m)){ f.grow += dt; f.col = bandCol(r.m); tuin.quiet = 0; if (tuin.zegt !== 'hoor'){ tuin.zegt = 'hoor'; bloemMsg('Ik hoor je. De bloem groeit.'); } }
+  else { tuin.quiet += dt; if (f.grow <= 0.4 && tuin.quiet > 2.5 && tuin.zegt !== 'stil'){ tuin.zegt = 'stil'; bloemMsg('Ik hoor nog niets. Neurie iets harder.'); } if (f.grow > 0.4 && tuin.quiet > 0.9){ f.done = true; tuin.quiet = 0; if (nieuweBloem()) bloemMsg('Mooi. Haal rustig adem. Daar komt een nieuwe bloem.'); else { bloemStop(); bloemMsg('De tuin is vol. Wat een bloemen.'); } } }
   if (f.grow >= 14 && !f.done){ f.done = true; if (!nieuweBloem()){ bloemStop(); bloemMsg('De tuin is vol. Wat een bloemen.'); } }
 }
 function drawTuin(now){
@@ -673,6 +687,8 @@ function frame(now){
   if (bezig === 'teken'){
     const door = feed(live); bt = live.n*HOP; cam += (bt - cam)*0.25;
     if (!isNaN(live.heard.m) && !reduce && Math.random() < 0.18) stars.push({t: bt, at: now, dx: (Math.random() - 0.5)*40, col: bandCol(live.heard.m), r: 3 + Math.random()*3, laag: true});
+    if (!isNaN(live.heard.m)){ live.stilSinds = now; if (live.zegt !== 'hoor'){ live.zegt = 'hoor'; status('Ik hoor je. Neurie maar door.'); } }
+    else if (now - (live.stilSinds || live.begin) > 2200 && live.zegt !== 'stil'){ live.zegt = 'stil'; status('Ik hoor nu niets. Neurie iets harder.'); }
     if (!door) tekenStop();
   } else if (ride && scene){
     const tt = audio().currentTime - ride.at - 0.6; bt = Math.max(-0.6, Math.min(tt, scene.dur));
