@@ -49,12 +49,12 @@
 .neurie #zin { background: var(--nm-geel-licht); border-radius: 1.4rem; padding: .9rem 1rem; font-size: 1.35rem; font-weight: 600; line-height: 1.15; }
 #baan { height: 300px; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 #tik { font-size: 1.7rem; padding: .9rem 0; width: 100%; justify-content: center; background: var(--k-geel); color: var(--paars-diep); box-shadow: inset 0 0 0 4px var(--paars-diep); }
-#tuin { height: 230px; }
 #duet { height: 240px; }
 .nm-stem { display: flex; flex-direction: column; gap: .35rem; flex: 1; min-width: 9rem; }
 .nm-stem .nm-knop { justify-content: center; }
 .nm-stem label { font-size: .95rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; color: var(--paars-diep); }
 #stem2 { background: var(--nm-roze); }
+#deelLink { font-size: .85rem; line-height: 1.3; overflow-wrap: anywhere; user-select: all; -webkit-user-select: all; border: 3px dashed var(--nm-lijn); border-radius: 1rem; padding: .6rem .8rem; }
 #bewaarBeeld { width: 100%; height: auto; border: 4px solid var(--nm-lijn); border-radius: 1.2rem; }
 .nm-groot { border-top: 4px solid var(--nm-lila); padding-top: 1.1rem; }
 .neurie .nm-groot p { font-size: 1.05rem; max-width: 60ch; }
@@ -113,16 +113,7 @@
   <p>Leg je hand op je borst als je neuriet. Voel je het brommen?</p>
 </section>
 
-<section aria-labelledby="h-bloem">
-  <h2 id="h-bloem">Laat de bloem groeien</h2>
-  <p>Zolang je neuriet, groeit de bloem. Stop je, dan gaat hij open en komt er een nieuwe.</p>
-  <div class="nm-lijst"><canvas id="tuin" role="img" aria-label="Een tuin. Elke bloem groeit zolang je neuriet."></canvas></div>
-  <p class="nm-zeg" id="bloemMsg" role="status"></p>
-  <div class="nm-rij">
-    <button id="bloemStart" class="nm-knop" type="button">Start</button>
-    <button id="bloemWis" class="nm-knop licht" type="button">Nieuwe tuin</button>
-  </div>
-</section>
+
 
 <section aria-labelledby="h-samen">
   <h2 id="h-samen">Samen een landschap</h2>
@@ -150,11 +141,19 @@
   <img id="bewaarBeeld" alt="Je stemtekening" hidden>
 </section>
 
+<section aria-labelledby="h-deel">
+  <h2 id="h-deel">Deel je melodietje</h2>
+  <p>Je deelt een link. Wie hem opent, ziet jouw baan en hoort jouw wijsje als neurietoon. Je stem zelf gaat niet mee.</p>
+  <div class="nm-rij"><button id="deel" class="nm-knop" type="button" disabled>Deel je melodietje</button></div>
+  <p class="nm-zeg" id="deelMsg" role="status"></p>
+  <p id="deelLink" hidden></p>
+</section>
+
 <section class="nm-groot" aria-labelledby="h-groot">
   <h2 id="h-groot">Voor grote mensen</h2>
   <p>Een rustig stemspel voor een moment waarop het hoofd vol zit. Je kind neuriet of zingt en ziet meteen wat de stem doet: hoog wordt een berg, laag een dal. Er is geen score en er kan niets fout gaan.</p>
   <p>Doe zelf mee bij Samen een landschap. Vertel daarna welk liedje jij neuriet als je hoofd vol zit, en vraag wat je kind fijn vond.</p>
-  <p>De microfoon staat alleen aan terwijl je kind neuriet. De opname blijft op dit toestel. Er wordt niets bewaard of verstuurd.</p>
+  <p>De microfoon staat alleen aan terwijl je kind neuriet. De opname blijft op dit toestel. Er wordt niets bewaard of verstuurd. Deel je een melodietje, dan gaan alleen de tonen mee in de link, niet de stem.</p>
   <p class="nm-proef">Dit spel is nieuw en nog in proef.</p>
 </section>
 
@@ -201,6 +200,21 @@ function playBuf(buf, at, off, dur){
   const d = Math.max(0.05, Math.min(dur, buf.duration - off));
   g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(1, at + 0.01); g.gain.setValueAtTime(1, at + Math.max(0.02, d - 0.04)); g.gain.linearRampToValueAtTime(0, at + d);
   src.start(at, Math.max(0, off), d + 0.02); cur.push({src, g});
+}
+// De melodie als één glijdende neurietoon, precies langs de getekende lijn.
+function playLijn(sc, at){
+  const a = audio(), o = a.createOscillator(), o2 = a.createOscillator(), g = a.createGain(), g2 = a.createGain(), lp = a.createBiquadFilter();
+  lp.type = 'lowpass'; lp.frequency.value = 1500; o.type = 'triangle'; o2.type = 'sine'; g2.gain.value = 0.15;
+  o.connect(g); o2.connect(g2); g2.connect(g); g.connect(lp); lp.connect(a.destination); g.gain.setValueAtTime(0, at);
+  let on = false;
+  for (let k = 0; k < sc.n; k += 3){
+    const t = at + k*sc.hop, f = 440*Math.pow(2, (sc.G[k] + sc.shift - 69)/12), v = !isNaN(sc.M[k]);
+    if (k){ o.frequency.linearRampToValueAtTime(f, t); o2.frequency.linearRampToValueAtTime(f*2, t); } else { o.frequency.setValueAtTime(f, t); o2.frequency.setValueAtTime(f*2, t); }
+    if (v && !on){ g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.22, t + 0.04); on = true; }
+    else if (!v && on){ g.gain.setValueAtTime(0.22, t); g.gain.linearRampToValueAtTime(0, t + 0.06); on = false; }
+  }
+  const end = at + sc.dur; if (on){ g.gain.setValueAtTime(0.22, end); g.gain.linearRampToValueAtTime(0, end + 0.08); }
+  o.start(at); o2.start(at); o.stop(end + 0.3); o2.stop(end + 0.3); cur.push({src: o, g}, {src: o2, g: g2});
 }
 function toon(m, dur){   // zachte neurietoon, alleen als er geen opname is
   const a = audio(), t = a.currentTime, f = 440*Math.pow(2, (m-69)/12), g = a.createGain(), o = a.createOscillator();
@@ -249,12 +263,16 @@ function detectNotes(x, sr){
     const a = d[best-1], b = d[best], c = d[best+1], den = a - 2*b + c;
     midi[k] = 69 + 12*Math.log2(fs/(best + (den !== 0 ? 0.5*(a-c)/den : 0))/440);
   }
+  return {notes: notesFromMidi(midi, hop/fs), midi, rms, peak, hop: hop/fs};
+}
+// Noten uit de toonhoogte per tijdstapje (hs = seconden per stapje).
+function notesFromMidi(midi, hs){
   const notes = []; let cu = null, gap = 0;
   const close = () => {
-    if (cu && cu.v.length >= 8){ const v = cu.v.slice().sort((p, q) => p - q); notes.push({t: cu.s*hop/fs, d: (cu.e - cu.s + 1)*hop/fs, m: v[v.length >> 1]}); }
+    if (cu && cu.v.length >= 8){ const v = cu.v.slice().sort((p, q) => p - q); notes.push({t: cu.s*hs, d: (cu.e - cu.s + 1)*hs, m: v[v.length >> 1]}); }
     cu = null;
   };
-  for (let k = 0; k < frames; k++){
+  for (let k = 0; k < midi.length; k++){
     const m = midi[k];
     if (isNaN(m)){ if (++gap > 5) close(); continue; }
     gap = 0;
@@ -270,7 +288,7 @@ function detectNotes(x, sr){
     if (prev && prev.t + prev.d > nt.t - 0.02) prev.d = Math.max(0.06, nt.t - 0.02 - prev.t);
     prev = {t: nt.t, d: Math.min(2.5, Math.max(0.1, nt.d)), m: nt.m}; out.push(prev);
   }
-  return {notes: out, midi, rms, peak, hop: hop/fs};
+  return out;
 }
 // Een stukje opname per noot, met de medeklinker ervoor erbij.
 function slices(buf, notes, off){
@@ -311,7 +329,9 @@ function makeScene(M, L, hop, notes, buf, off){
   for (let k = 0; k < n; k++){ let a = 0, c = 0; for (let j = Math.max(0, k-R); j <= Math.min(n-1, k+R); j++){ a += H[j]; c++; } G[k] = a/c; }
   let lo = Infinity, hi = -Infinity; for (let k = 0; k < n; k++) if (!isNaN(M[k])){ lo = Math.min(lo, G[k]); hi = Math.max(hi, G[k]); }
   if (hi - lo < 6){ const mid = (hi + lo)/2; lo = mid - 3; hi = mid + 3; } else { lo -= 1; hi += 1; }
-  return {M, L, G, hop, n, dur: n*hop, lo, hi, notes: notes || [], buf: buf || null, off: off || 0, cuts: buf && notes && notes.length ? slices(buf, notes, off || 0) : null};
+  const vs = []; for (let k = 0; k < n; k += 3) if (!isNaN(M[k])) vs.push(G[k]); vs.sort((a, b) => a - b);
+  const shift = 12*Math.round((66 - vs[vs.length >> 1])/12);   // voor de neurietoon: naar een hoogte die een kind kan meeneuriën
+  return {M, L, G, hop, n, dur: n*hop, lo, hi, shift, notes: notes || [], buf: buf || null, off: off || 0, cuts: buf && notes && notes.length ? slices(buf, notes, off || 0) : null};
 }
 function sceneFromBuffer(ab){
   const x = ab.getChannelData(0).subarray(0, Math.min(ab.length, Math.round(ab.sampleRate*20))), r = detectNotes(x, ab.sampleRate);
@@ -321,6 +341,22 @@ function sceneFromBuffer(ab){
   const M = r.midi.slice(k0, k1), L = new Float32Array(k1 - k0); for (let i = 0; i < L.length; i++) L[i] = Math.min(1, r.rms[k0+i]/(r.peak*0.7 || 1));
   const notes = r.notes.filter(q => q.t >= off).map(q => ({t: q.t - off, d: q.d, m: q.m}));
   return makeScene(M, L, r.hop, notes, ab, off);
+}
+// Een melodietje als code voor in een link: per 60 ms één toonhoogte (00 = stil). De stem zelf zit er niet in.
+function liedCode(sc){
+  const step = Math.max(1, Math.round(0.06/sc.hop)), n = Math.min(Math.floor(sc.n/step), 220); let s = '';
+  for (let i = 0; i < n; i++){
+    let cnt = 0, sum = 0; for (let j = i*step; j < (i+1)*step && j < sc.n; j++) if (!isNaN(sc.M[j])){ cnt++; sum += sc.G[j]; }
+    s += (cnt >= 2 ? Math.max(1, Math.min(255, Math.round((sum/cnt - 30)*4) + 1)) : 0).toString(16).padStart(2, '0');
+  }
+  return 'lied-' + s.replace(/(00)+$/, '');   // stilte aan het eind hoeft niet mee
+}
+function sceneFromCode(code){
+  const m = /^lied-((?:[0-9a-f]{2}){8,260})$/.exec(code); if (!m) return null;
+  const pts = m[1].match(/../g).map(h => parseInt(h, 16)), n = pts.length*6, M = new Float32Array(n).fill(NaN), L = new Float32Array(n);
+  pts.forEach((b, i) => { if (!b) return; const v = 30 + (b - 1)/4, nb = pts[i+1], nv = nb ? 30 + (nb - 1)/4 : v; for (let j = 0; j < 6; j++){ M[i*6+j] = v + (nv - v)*j/6; L[i*6+j] = 0.6; } });
+  const sc = makeScene(M, L, HOP, notesFromMidi(M, HOP), null, 0); if (sc) sc.gekregen = true;
+  return sc;
 }
 function newLive(sec){ const n = Math.round(sec/HOP); return {M: new Float32Array(n).fill(NaN), L: new Float32Array(n), G: new Float32Array(n), hop: HOP, n: 0, cap: n, lo: 57, hi: 67, g: NaN, lmin: Infinity, lmax: -Infinity, notes: [], buf: null}; }
 function sceneFromLive(lv){ return lv.n > 20 ? makeScene(lv.M.slice(0, lv.n), lv.L.slice(0, lv.n), HOP, [], null, 0) : null; }
@@ -377,7 +413,7 @@ async function stopRec(lv){
 const GEEN_MIC = 'De microfoon doet het niet. Mag deze pagina de microfoon gebruiken? Je kunt ook een opname kiezen.';
 function stopAlles(){
   hush(); ride = null; duet.play = null;
-  if (bezig === 'teken') tekenStop(); else if (bezig === 'bloem') bloemStop(); else if (bezig === 'duet') duetStop();
+  if (bezig === 'teken') tekenStop(); else if (bezig === 'duet') duetStop();
 }
 
 // ---------- tekenhulpjes ----------
@@ -470,6 +506,7 @@ function knoppen(){
   const heeft = !!scene;
   $('hoor').disabled = !heeft; $('tikBtn').disabled = !(heeft && scene.notes.length >= 2);
   $('bewaarKleur').disabled = $('bewaarLijn').disabled = !laatste;
+  $('deel').disabled = !heeft; $('hoor').textContent = heeft && scene.gekregen ? 'Speel het af' : 'Hoor het nog eens';
   $('naUitleg').hidden = heeft; $('start').textContent = bezig === 'teken' ? 'Stop' : heeft ? 'Nieuwe tekening' : 'Start';
 }
 async function tekenStart(){
@@ -496,9 +533,9 @@ function nazing(){
   if (!scene) return; stopAlles(); audio();
   mode = 'nazing'; bt = cam = -0.6; glide = null; fx = []; stars = []; $('tik').hidden = true;
   const start = audio().currentTime + 0.06, metStem = scene.buf && $('terug').checked;
-  if (metStem) playBuf(scene.buf, start + 0.6, scene.off, scene.dur);
+  if (metStem) playBuf(scene.buf, start + 0.6, scene.off, scene.dur); else playLijn(scene, start + 0.6);
   ride = {at: start};
-  status(metStem ? 'Luister. Dit ben jij.' : 'Kijk. Het breintje loopt over je baan.');
+  status(metStem ? 'Luister. Dit ben jij.' : scene.gekregen ? 'Luister. Dit melodietje kreeg je.' : 'Luister. Dit is jouw melodietje.');
 }
 function tikStart(){
   if (!scene || scene.notes.length < 2) return; stopAlles(); audio();
@@ -510,10 +547,10 @@ function tap(){
   const ns = scene.notes, n = ns[idx], now = performance.now(); if (!n) return;
   lit[idx] = 1; fx.push({t: n.t, at: now, col: bandCol(n.m)});
   if (!reduce) for (let k = 0; k < 5; k++) stars.push({t: n.t, at: now + k*40, dx: (Math.random() - 0.5)*56, col: bandCol(n.m), r: 4 + Math.random()*3});
-  hush(); if (scene.cuts && $('terug').checked){ const c = scene.cuts[idx]; playBuf(scene.buf, audio().currentTime, c.s, c.e - c.s); } else toon(n.m + 12, Math.max(0.3, n.d));
+  hush(); if (scene.cuts && $('terug').checked){ const c = scene.cuts[idx]; playBuf(scene.buf, audio().currentTime, c.s, c.e - c.s); } else toon(n.m + scene.shift, Math.max(0.3, n.d));
   if (reduce) bt = n.t; else glide = {from: bt, to: n.t, at: now, ms: 360};
   idx++;
-  if (idx >= ns.length){ $('tik').hidden = true; setTimeout(() => { if (mode === 'tik'){ mode = 'klaar'; status('Dat was jouw liedje.'); } }, 900); }
+  if (idx >= ns.length){ $('tik').hidden = true; setTimeout(() => { if (mode === 'tik'){ mode = 'klaar'; status(scene.gekregen ? 'Dat was het melodietje.' : 'Dat was jouw liedje.'); } }, 900); }
   else status(ns.length - idx === 1 ? 'Nog 1 noot' : 'Nog ' + (ns.length - idx) + ' noten');
 }
 function drawBaan(now){
@@ -554,43 +591,6 @@ $('hoor').addEventListener('click', () => { nazing(); $('baan').scrollIntoView({
 $('tikBtn').addEventListener('click', tikStart);
 $('tik').addEventListener('click', tap);
 $('baan').addEventListener('pointerdown', e => { if (mode === 'tik'){ e.preventDefault(); tap(); } });
-
-// ---------- 4: de bloem ----------
-const tuin = {fl: [], quiet: 0, last: 0};
-const bloemMsg = t => { $('bloemMsg').textContent = t; };
-function nieuweBloem(){ if (tuin.fl.length >= 6) return false; tuin.fl.push({grow: 0, col: COLS[(tuin.fl.length + 2) % 6], done: false}); return true; }
-async function bloemStart(){
-  stopAlles(); audio();
-  try { await openMic(); } catch (e){ bloemMsg('De microfoon doet het niet. Mag deze pagina de microfoon gebruiken?'); return; }
-  const l = tuin.fl[tuin.fl.length - 1];
-  if (!l || l.done){ if (!nieuweBloem()){ tuin.fl = []; nieuweBloem(); } }
-  bezig = 'bloem'; tuin.quiet = 0; tuin.zegt = null; tuin.last = performance.now(); $('bloemStart').textContent = 'Stop'; bloemMsg('Neurie maar. De bloem groeit.');
-}
-function bloemStop(){ if (bezig !== 'bloem') return; bezig = null; closeMic(); const l = tuin.fl[tuin.fl.length - 1]; if (l && l.grow > 0.4) l.done = true; $('bloemStart').textContent = 'Start'; }
-function bloemTick(now){
-  const r = listen(), dt = Math.min(0.05, (now - tuin.last)/1000), f = tuin.fl[tuin.fl.length - 1]; tuin.last = now;
-  if (!isNaN(r.m)){ f.grow += dt; f.col = bandCol(r.m); tuin.quiet = 0; if (tuin.zegt !== 'hoor'){ tuin.zegt = 'hoor'; bloemMsg('Ik hoor je. De bloem groeit.'); } }
-  else { tuin.quiet += dt; if (f.grow <= 0.4 && tuin.quiet > 2.5 && tuin.zegt !== 'stil'){ tuin.zegt = 'stil'; bloemMsg('Ik hoor nog niets. Neurie iets harder.'); } if (f.grow > 0.4 && tuin.quiet > 0.9){ f.done = true; tuin.quiet = 0; if (nieuweBloem()) bloemMsg('Mooi. Haal rustig adem. Daar komt een nieuwe bloem.'); else { bloemStop(); bloemMsg('De tuin is vol. Wat een bloemen.'); } } }
-  if (f.grow >= 14 && !f.done){ f.done = true; if (!nieuweBloem()){ bloemStop(); bloemMsg('De tuin is vol. Wat een bloemen.'); } }
-}
-function drawTuin(now){
-  const {c, w, h} = prep($('tuin')), base = h - 34;
-  c.fillStyle = '#fffefb'; c.fillRect(0, 0, w, h); wolk(c, w*0.12, 30, 0.9, '#ddd2f0'); wolk(c, w*0.7, 44, 1.1, '#ddd2f0');
-  c.fillStyle = '#f4eefb'; c.fillRect(0, base, w, h - base);
-  c.strokeStyle = '#7c3fc0'; c.lineWidth = 4.5; c.beginPath(); c.moveTo(0, base); c.lineTo(w, base); c.stroke();
-  for (let k = 0; k < 9; k++){ const x = 14 + k*(w - 28)/8 + rnd(k)*8; c.strokeStyle = '#7bbf80'; c.lineWidth = 2.5; for (const a of [-0.5, 0, 0.5]){ c.beginPath(); c.moveTo(x + a*5, base); c.lineTo(x + a*13, base - 8 - rnd(k + a)*4); c.stroke(); } }
-  tuin.fl.forEach((f, i) => {
-    const x = 30 + (i + 0.5)*(w - 60)/6, H = (base - 46)*(1 - Math.exp(-f.grow/5)), lean = Math.sin(i*2.1)*10*(H/120), topX = x + lean, topY = base - H;
-    c.strokeStyle = '#5a9a5f'; c.lineWidth = 4; c.beginPath(); c.moveTo(x, base); c.quadraticCurveTo(x - lean*0.6, base - H*0.5, topX, topY); c.stroke();
-    for (let y = 26, s = 1; y < H - 14; y += 30, s = -s){ const u = y/H, lx = x + lean*u*u; c.fillStyle = '#93d7a0'; c.beginPath(); c.ellipse(lx + s*9, base - y, 10, 4.5, s*-0.5, 0, Math.PI*2); c.fill(); }
-    if (f.grow <= 0) return;
-    const pr = (4 + Math.min(11, f.grow*1.4))*(f.done ? 1.15 : 1), n = 5 + Math.min(3, Math.floor(f.grow/3)), wig = f.done || reduce ? 0 : Math.sin(now/200)*0.8;
-    c.fillStyle = f.col; for (let k = 0; k < n; k++){ const a = k*Math.PI*2/n - Math.PI/2; c.beginPath(); c.arc(topX + Math.cos(a)*(pr + wig), topY + Math.sin(a)*(pr + wig), pr*0.74, 0, Math.PI*2); c.fill(); }
-    c.fillStyle = '#fffefb'; c.beginPath(); c.arc(topX, topY, pr*0.6, 0, Math.PI*2); c.fill();
-  });
-}
-$('bloemStart').addEventListener('click', () => { if (bezig === 'bloem') bloemStop(); else bloemStart(); });
-$('bloemWis').addEventListener('click', () => { if (bezig === 'bloem') bloemStop(); tuin.fl = []; bloemMsg(''); });
 
 // ---------- 5: samen ----------
 const duet = {v: [null, null], live: null, k: 0, play: null}, DCOL = ['#7c3fc0', '#d63384'], DSEC = 10;
@@ -682,6 +682,27 @@ async function bewaar(lijn){
 $('bewaarKleur').addEventListener('click', () => bewaar(false));
 $('bewaarLijn').addEventListener('click', () => bewaar(true));
 
+// ---------- delen ----------
+const BASIS = /(^|\.)bijzonderebreintjes\.nl$/.test(location.hostname) ? location.origin + location.pathname : 'https://www.bijzonderebreintjes.nl/neurie.html';
+async function deel(){
+  if (!scene) return;
+  const url = BASIS + '#' + liedCode(scene), box = $('deelLink'), zeg = t => { $('deelMsg').textContent = t; };
+  box.textContent = url; box.hidden = false;
+  if (navigator.share){
+    try { await navigator.share({title: 'Mijn melodietje', text: 'Luister naar mijn melodietje.', url}); zeg('Gedeeld.'); return; }
+    catch (e){ if (e && e.name === 'AbortError'){ zeg(''); return; } }
+  }
+  try { await navigator.clipboard.writeText(url); zeg('De link is gekopieerd. Plak hem in een bericht.'); }
+  catch (e){ zeg('Kopieer deze link en stuur hem door.'); }
+}
+$('deel').addEventListener('click', deel);
+function uitLink(){
+  const sc = sceneFromCode((location.hash || '').slice(1).toLowerCase()); if (!sc) return;
+  stopAlles(); scene = sc; laatste = 'baan'; mode = 'klaar'; bt = cam = 0; knoppen(); duetKnoppen();
+  status('Dit melodietje kreeg je. Tik op Speel het af.');
+}
+window.addEventListener('hashchange', uitLink);
+
 // ---------- de klok ----------
 function frame(now){
   if (bezig === 'teken'){
@@ -692,18 +713,17 @@ function frame(now){
     if (!door) tekenStop();
   } else if (ride && scene){
     const tt = audio().currentTime - ride.at - 0.6; bt = Math.max(-0.6, Math.min(tt, scene.dur));
-    if (tt > scene.dur + 0.5){ ride = null; mode = 'klaar'; status(scene.notes.length >= 2 ? 'Dat was jouw liedje. Wil je er zelf doorheen tikken?' : 'Dat was jouw tekening.'); }
+    if (tt > scene.dur + 0.5){ ride = null; mode = 'klaar'; status(scene.gekregen ? 'Dat was het melodietje. Maak je er zelf ook een?' : scene.notes.length >= 2 ? 'Dat was jouw liedje. Wil je er zelf doorheen tikken?' : 'Dat was jouw tekening.'); }
   } else if (glide){
     const u = Math.min(1, (now - glide.at)/glide.ms), e = u*u*(3 - 2*u); bt = glide.from + (glide.to - glide.from)*e; if (u >= 1) glide = null;
   }
   if (bezig !== 'teken'){ const d = bt - cam; cam += Math.abs(d) < 0.003 ? d : d*(ride ? 0.4 : 0.15); }
-  if (bezig === 'bloem') bloemTick(now);
   if (bezig === 'duet' && !feed(duet.live)) duetStop();
   if (duet.play && audio().currentTime - duet.play.at > duet.play.dur + 0.3) duet.play = null;
-  drawBaan(now); drawTuin(now); drawDuet();
+  drawBaan(now); drawDuet();
   requestAnimationFrame(frame);
 }
-drawOpdr(); knoppen(); duetKnoppen(); status('Kies een opdrachtje en tik op Start.');
+drawOpdr(); knoppen(); duetKnoppen(); status('Kies een opdrachtje en tik op Start.'); uitLink();
 requestAnimationFrame(frame);
 </script>
 </body>
