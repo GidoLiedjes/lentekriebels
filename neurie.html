@@ -229,10 +229,10 @@ function yinFrame(x, sr){
   const dec = Math.max(1, Math.round(sr/15000)), fs = sr/dec, n = Math.floor(x.length/dec), y = new Float32Array(n); let e = 0;
   for (let i = 0; i < n; i++){ let s = 0; for (let j = 0; j < dec; j++) s += x[i*dec+j]; y[i] = s/dec; e += y[i]*y[i]; }
   const rms = Math.sqrt(e/n), tmin = Math.floor(fs/750), tmax = Math.min(Math.ceil(fs/85), n - 200), W = n - tmax - 2;
-  if (rms < 0.003 || W < 150) return {m: NaN, rms};
+  if (rms < 0.0012 || W < 150) return {m: NaN, rms};
   const d = new Float32Array(tmax + 2); let run = 0, best = -1; d[0] = 1;
   for (let tau = 1; tau <= tmax + 1; tau++){ let s = 0; for (let i = 0; i < W; i++){ const q = y[i] - y[i+tau]; s += q*q; } run += s; d[tau] = run > 0 ? s*tau/run : 1; }
-  for (let tau = tmin; tau <= tmax; tau++) if (d[tau] < 0.15){ while (tau + 1 <= tmax && d[tau+1] < d[tau]) tau++; best = tau; break; }
+  for (let tau = tmin; tau <= tmax; tau++) if (d[tau] < 0.2){ while (tau + 1 <= tmax && d[tau+1] < d[tau]) tau++; best = tau; break; }
   if (best < 1) return {m: NaN, rms};
   const a = d[best-1], b = d[best], c = d[best+1], den = a - 2*b + c, f = fs/(best + (den !== 0 ? 0.5*(a-c)/den : 0));
   return {m: 69 + 12*Math.log2(f/440), rms};
@@ -246,7 +246,7 @@ function detectNotes(x, sr){
   const midi = new Float32Array(frames), rms = new Float32Array(frames), d = new Float32Array(tmax+2);
   let peak = 0;
   for (let k = 0; k < frames; k++){ const o = k*hop; let e = 0; for (let i = 0; i < W; i++) e += y[o+i]*y[o+i]; rms[k] = Math.sqrt(e/W); if (rms[k] > peak) peak = rms[k]; }
-  const gate = Math.max(0.004, peak*0.12);
+  const gate = Math.max(0.0015, peak*0.1);
   for (let k = 0; k < frames; k++){
     midi[k] = NaN;
     if (rms[k] < gate) continue;
@@ -373,14 +373,14 @@ async function openMic(){
   const a = audio(); if (mic) return mic;
   const stream = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: false, noiseSuppression: false, autoGainControl: true}});
   const src = a.createMediaStreamSource(stream), an = a.createAnalyser(); an.fftSize = 2048; src.connect(an);
-  mic = {stream, src, an, buf: new Float32Array(2048), floor: 0.02, hist: []};
+  mic = {stream, src, an, buf: new Float32Array(2048), floor: 0.002, hist: []};
   return mic;
 }
 function closeMic(){ if (!mic) return; mic.stream.getTracks().forEach(t => t.stop()); try { mic.src.disconnect(); } catch (e) {} mic = null; }
 function listen(){
   mic.an.getFloatTimeDomainData(mic.buf); const r = yinFrame(mic.buf, audio().sampleRate);
-  mic.floor = Math.min(mic.floor*1.003 + 1e-5, Math.max(r.rms, 0.0015));
-  let m = r.rms > Math.max(0.006, mic.floor*3.2) ? r.m : NaN;
+  mic.floor = Math.min(mic.floor*1.002 + 2e-6, Math.max(r.rms, 0.0008));
+  let m = r.rms > Math.max(0.0025, mic.floor*2.2) ? r.m : NaN;
   if (!isNaN(m)){ mic.hist.push(m); if (mic.hist.length > 5) mic.hist.shift(); const s = mic.hist.slice().sort((p, q) => p - q); m = s[s.length >> 1]; } else if (mic.hist.length) mic.hist.shift();
   return {m, rms: r.rms};
 }
@@ -394,7 +394,7 @@ function feed(lv){
     lv.lmin = Math.min(lv.lmin, r.m); lv.lmax = Math.max(lv.lmax, r.m);
   }
   for (let k = lv.n; k < k1; k++){
-    lv.M[k] = r.m; lv.L[k] = Math.min(1, r.rms/0.12);
+    lv.M[k] = r.m; lv.L[k] = Math.min(1, r.rms/0.04);
     if (!isNaN(r.m)) lv.g += (r.m - lv.g)*0.2;
     lv.G[k] = isNaN(lv.g) ? 62 : lv.g;
   }
@@ -572,7 +572,7 @@ function drawBaan(now){
     c.fillStyle = '#6d6680'; c.font = '600 13px Fredoka, system-ui, sans-serif'; c.textAlign = 'center'; c.fillText('hoog', x, y0 - 12); c.fillText('laag', x, y1 + 22);
     if (!isNaN(m)){ const ty = res.yOf(Math.max(live.lo, Math.min(live.hi, m))); live.my = live.my == null ? ty : live.my + (ty - live.my)*0.35; }
     if (live.my != null){
-      const aan = !isNaN(m), r = aan ? 9 + 7*Math.min(1, live.heard.rms/0.12) : 8;
+      const aan = !isNaN(m), r = aan ? 9 + 7*Math.min(1, live.heard.rms/0.04) : 8;
       c.beginPath(); c.arc(x, live.my, r, 0, Math.PI*2); c.fillStyle = aan ? bandCol(m) : '#fffefb'; c.fill(); c.lineWidth = 3; c.strokeStyle = '#3b2570'; c.stroke();
       if (aan){ c.fillStyle = '#3b2570'; c.font = '600 18px Fredoka, system-ui, sans-serif'; c.textAlign = 'right'; c.fillText(NAAM[((Math.round(m) % 12) + 12) % 12], x - r - 8, live.my + 6); }
     }
@@ -709,7 +709,7 @@ function frame(now){
     const door = feed(live); bt = live.n*HOP; cam += (bt - cam)*0.25;
     if (!isNaN(live.heard.m) && !reduce && Math.random() < 0.18) stars.push({t: bt, at: now, dx: (Math.random() - 0.5)*40, col: bandCol(live.heard.m), r: 3 + Math.random()*3, laag: true});
     if (!isNaN(live.heard.m)){ live.stilSinds = now; if (live.zegt !== 'hoor'){ live.zegt = 'hoor'; status('Ik hoor je. Neurie maar door.'); } }
-    else if (now - (live.stilSinds || live.begin) > 2200 && live.zegt !== 'stil'){ live.zegt = 'stil'; status('Ik hoor nu niets. Neurie iets harder.'); }
+    else if (now - (live.stilSinds || live.begin) > 2200 && live.zegt !== 'stil'){ live.zegt = 'stil'; status('Ik hoor nu niets. Kom iets dichter bij de telefoon.'); }
     if (!door) tekenStop();
   } else if (ride && scene){
     const tt = audio().currentTime - ride.at - 0.6; bt = Math.max(-0.6, Math.min(tt, scene.dur));
