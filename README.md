@@ -24,6 +24,8 @@ Alles wat op de site staat, zet je in één bestand: **`inhoud.js`**. Daarin sta
 | Club Plus (prijs, betaallink, pakket van de maand) | `club` | – |
 | Mailadres voor ideeën | `contact.email` | – |
 
+Het stemspel **Neurie mee met Billie** staat in één los bestand: `neurie.html`. De teksten en de opdrachtjes staan daar zelf in.
+
 De **Dit ben ik-kaart** heeft geen inhoud om in te vullen: de vakken en keuzes staan in `js/dit-ben-ik.js`.
 
 De vaste teksten (zoals "Voor grote mensen" en de uitleg van de club) staan in `index.html`. Kleuren en letters staan bovenaan in `css/stijl.css`.

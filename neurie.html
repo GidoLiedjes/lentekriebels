@@ -1,0 +1,694 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Neurie mee met Billie – stemspel voor kinderen | Bijzondere Breintjes</title>
+<meta name="description" content="Een rustig stemspel: je kind neuriet of zingt en de stem tekent een baan. Hoog wordt een berg, laag een dal. Zonder score en zonder reclame. De opname blijft op je eigen toestel.">
+<link rel="canonical" href="https://www.bijzonderebreintjes.nl/neurie.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bijzondere Breintjes">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:url" content="https://www.bijzonderebreintjes.nl/neurie.html">
+<meta property="og:title" content="Neurie mee met Billie – stemspel van Bijzondere Breintjes">
+<meta property="og:description" content="Je kind neuriet of zingt en de stem tekent een baan. Zonder score en zonder reclame.">
+<meta property="og:image" content="https://www.bijzonderebreintjes.nl/beeld/deelplaatje.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#7c3fc0">
+<link rel="icon" href="beeld/icoon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="beeld/icoon-180.png">
+<link rel="preload" href="fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/stijl.css?v=7">
+<script>
+  // Onthoud de knop Rustig van de beginpagina.
+  try {
+    if (localStorage.getItem("bb-rustig") === "aan") document.documentElement.setAttribute("data-rustig", "aan");
+  } catch (e) {}
+</script>
+<style>
+.neurie { padding-block: 1.75rem 2.5rem; --nm-lila: #ebe1f7; --nm-lijn: #c9b7eb; --nm-geel-licht: #fcf1cd; --nm-roze: #d63384; --nm-grijs: #6d6680; }
+.neurie .nm { max-width: 32rem; display: flex; flex-direction: column; gap: 1.6rem; }
+.neurie [hidden] { display: none !important; }
+.nm-kop { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1.25rem; align-items: center; }
+.nm-kop img { width: 100%; height: auto; }
+.nm-kop h1 { font-size: clamp(1.7rem, 5vw, 2.6rem); line-height: 1.1; }
+.nm-onder { font: 700 1.9rem/1 var(--font-soort); letter-spacing: .04em; color: var(--hoofd); margin-top: .4rem; }
+.neurie section { display: flex; flex-direction: column; gap: .7rem; }
+.neurie h2 { font: 700 2.2rem/1 var(--font-soort); letter-spacing: .04em; color: var(--hoofd); text-transform: none; }
+.neurie p { font-size: 1.1rem; line-height: 1.45; }
+.neurie canvas { display: block; width: 100%; }
+.nm-knop { border: 0; border-radius: 999px; background: var(--hoofd); color: #fff; font: 600 1.15rem/1.1 var(--font-titel); padding: .75rem 1.3rem; display: inline-flex; align-items: center; cursor: pointer; }
+.nm-knop.licht { background: #fff; color: var(--paars-diep); box-shadow: inset 0 0 0 3px var(--hoofd); }
+.nm-knop:disabled { opacity: .45; cursor: default; }
+.nm-rij { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.nm-lijst { width: 100%; border: 4px solid var(--nm-lijn); border-radius: 1.8rem; overflow: hidden; background: var(--papier); }
+.neurie p.nm-zeg { font-weight: 600; min-height: 1.5em; }
+.nm-opdr { display: flex; flex-wrap: wrap; gap: .45rem; }
+.nm-opdr button { border: 0; border-radius: 999px; background: var(--nm-lila); padding: .55rem .95rem; font-weight: 600; cursor: pointer; }
+.nm-opdr button[aria-pressed="true"] { background: var(--hoofd); color: #fff; }
+.neurie #zin { background: var(--nm-geel-licht); border-radius: 1.4rem; padding: .9rem 1rem; font-size: 1.35rem; font-weight: 600; line-height: 1.15; }
+#baan { height: 300px; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+#tik { font-size: 1.7rem; padding: .9rem 0; width: 100%; justify-content: center; background: var(--k-geel); color: var(--paars-diep); box-shadow: inset 0 0 0 4px var(--paars-diep); }
+#tuin { height: 230px; }
+#duet { height: 240px; }
+.nm-stem { display: flex; flex-direction: column; gap: .35rem; flex: 1; min-width: 9rem; }
+.nm-stem .nm-knop { justify-content: center; }
+.nm-stem label { font-size: .95rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; color: var(--paars-diep); }
+#stem2 { background: var(--nm-roze); }
+#bewaarBeeld { width: 100%; height: auto; border: 4px solid var(--nm-lijn); border-radius: 1.2rem; }
+.nm-groot { border-top: 4px solid var(--nm-lila); padding-top: 1.1rem; }
+.neurie .nm-groot p { font-size: 1.05rem; max-width: 60ch; }
+.neurie p.nm-proef { color: var(--nm-grijs); font-size: .95rem; }
+@media (max-width: 640px) { .nm-kop { grid-template-columns: 4.5rem 1fr; gap: .9rem; } }
+</style>
+</head>
+<body>
+
+<header class="kop">
+  <div class="binnen kop-rij">
+    <a class="logo" href="./" aria-label="Bijzondere Breintjes, naar de beginpagina">
+      <img class="logo-plaat" src="beeld/logo.webp" alt="Bijzondere Breintjes" width="810" height="300">
+    </a>
+  </div>
+</header>
+
+<main id="inhoud">
+  <div class="neurie">
+    <div class="binnen">
+      <div class="nm">
+
+<div class="nm-kop">
+  <img src="beeld/hoofdbreintje.webp" alt="Billie, het breintje van Bijzondere Breintjes">
+  <div>
+    <h1>Neurie mee met <span class="kronkel">Billie</span></h1>
+    <p class="nm-onder">Neurie of zing. Jouw stem maakt de baan.</p>
+  </div>
+</div>
+
+<section aria-labelledby="h-opdr">
+  <h2 id="h-opdr">Kies een opdrachtje</h2>
+  <div class="nm-opdr" id="opdr"></div>
+  <p id="zin"></p>
+</section>
+
+<section aria-labelledby="h-teken">
+  <h2 id="h-teken">Teken met je stem</h2>
+  <div class="nm-lijst"><canvas id="baan" tabindex="0" role="img" aria-label="De baan die je stem tekent. Hoog zingen maakt een berg, laag zingen een dal."></canvas></div>
+  <p class="nm-zeg" id="status" role="status"></p>
+  <div class="nm-rij">
+    <button id="start" class="nm-knop" type="button">Start</button>
+    <label class="nm-knop licht" for="bestand">Kies een opname<input id="bestand" type="file" accept="audio/*" hidden></label>
+  </div>
+</section>
+
+<section aria-labelledby="h-na">
+  <h2 id="h-na">Het breintje zingt je na</h2>
+  <p id="naUitleg">Maak eerst een tekening. Daarna loopt het breintje over je baan en hoor je jezelf terug.</p>
+  <div class="nm-rij">
+    <button id="hoor" class="nm-knop" type="button" disabled>Hoor het nog eens</button>
+    <button id="tikBtn" class="nm-knop licht" type="button" disabled>Tik zelf door je liedje</button>
+  </div>
+  <button id="tik" class="nm-knop" type="button" hidden>Tik</button>
+  <label class="nm-rij" for="terug"><input type="checkbox" id="terug" checked> Mijn stem terughoren</label>
+  <p>Leg je hand op je borst als je neuriet. Voel je het brommen?</p>
+</section>
+
+<section aria-labelledby="h-bloem">
+  <h2 id="h-bloem">Laat de bloem groeien</h2>
+  <p>Zolang je neuriet, groeit de bloem. Stop je, dan gaat hij open en komt er een nieuwe.</p>
+  <div class="nm-lijst"><canvas id="tuin" role="img" aria-label="Een tuin. Elke bloem groeit zolang je neuriet."></canvas></div>
+  <p class="nm-zeg" id="bloemMsg" role="status"></p>
+  <div class="nm-rij">
+    <button id="bloemStart" class="nm-knop" type="button">Start</button>
+    <button id="bloemWis" class="nm-knop licht" type="button">Nieuwe tuin</button>
+  </div>
+</section>
+
+<section aria-labelledby="h-samen">
+  <h2 id="h-samen">Samen een landschap</h2>
+  <p>Eerst neuriet de één, dan de ander. Jullie lijnen komen in één tekening, elk in een eigen kleur.</p>
+  <div class="nm-lijst"><canvas id="duet" role="img" aria-label="Twee lijnen van twee stemmen in één tekening."></canvas></div>
+  <p class="nm-zeg" id="duetMsg" role="status"></p>
+  <div class="nm-rij" style="align-items:flex-start">
+    <div class="nm-stem"><button id="stem1" class="nm-knop" type="button">Stem 1</button><label for="duetFile1">of kies een opname<input id="duetFile1" type="file" accept="audio/*" hidden></label></div>
+    <div class="nm-stem"><button id="stem2" class="nm-knop" type="button">Stem 2</button><label for="duetFile2">of kies een opname<input id="duetFile2" type="file" accept="audio/*" hidden></label></div>
+  </div>
+  <div class="nm-rij">
+    <button id="duetHoor" class="nm-knop licht" type="button" disabled>Hoor jullie samen</button>
+    <button id="duetWis" class="nm-knop licht" type="button">Opnieuw</button>
+  </div>
+</section>
+
+<section aria-labelledby="h-bewaar">
+  <h2 id="h-bewaar">Bewaar je stemtekening</h2>
+  <p>Van je laatste tekening maak je een plaatje, of een kleurplaat om te printen.</p>
+  <div class="nm-rij">
+    <button id="bewaarKleur" class="nm-knop" type="button" disabled>Bewaar als plaatje</button>
+    <button id="bewaarLijn" class="nm-knop licht" type="button" disabled>Bewaar als kleurplaat</button>
+  </div>
+  <p class="nm-zeg" id="bewaarMsg" role="status"></p>
+  <img id="bewaarBeeld" alt="Je stemtekening" hidden>
+</section>
+
+<section class="nm-groot" aria-labelledby="h-groot">
+  <h2 id="h-groot">Voor grote mensen</h2>
+  <p>Een rustig stemspel voor een moment waarop het hoofd vol zit. Je kind neuriet of zingt en ziet meteen wat de stem doet: hoog wordt een berg, laag een dal. Er is geen score en er kan niets fout gaan.</p>
+  <p>Doe zelf mee bij Samen een landschap. Vertel daarna welk liedje jij neuriet als je hoofd vol zit, en vraag wat je kind fijn vond.</p>
+  <p>De microfoon staat alleen aan terwijl je kind neuriet. De opname blijft op dit toestel. Er wordt niets bewaard of verstuurd.</p>
+  <p class="nm-proef">Dit spel is nieuw en nog in proef.</p>
+</section>
+
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="voet">
+  <div class="binnen voet-rij">
+    <span class="voet-groet">Liefs, Nicky en Gert</span>
+    <span class="voet-links"><a href="./">Beginpagina</a><a href="over-ons.html">Over ons</a><a href="https://www.youtube.com/@BijzondereBreintjes" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/bijzonderebreintjes/" target="_blank" rel="noopener">Instagram</a></span>
+    <span>&copy; 2026 Bijzondere Breintjes</span>
+  </div>
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const COLS = ['#8cc3ee','#93d7a0','#f6cf5a','#f4a877','#f29cc0','#b89be3'];
+const HOP = 0.01, PPS = 120, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.getAttribute('data-rustig') === 'aan';
+const bandCol = m => COLS[((Math.floor((m - 40)/3) % 6) + 6) % 6];   // elke drie halve tonen een andere krijtkleur
+const rgba = (hex, a) => 'rgba(' + parseInt(hex.slice(1, 3), 16) + ',' + parseInt(hex.slice(3, 5), 16) + ',' + parseInt(hex.slice(5, 7), 16) + ',' + a + ')';
+const rnd = i => { const x = Math.sin(i*127.1 + 311.7)*43758.5453; return x - Math.floor(x); };
+const pics = {};
+function pic(src){ if (!pics[src]){ const im = new Image(); im.onload = () => { im.ok = true; }; im.src = src; pics[src] = im; } return pics[src]; }
+pic('beeld/hoofdbreintje.webp'); pic('beeld/billie-lijn.png'); pic('beeld/logo.webp');
+
+// ---------- geluid ----------
+let ac = null, cur = [];
+function audio(){
+  if (!ac){ const C = window.AudioContext || window.webkitAudioContext; ac = new C(); }
+  if (ac.state === 'suspended') ac.resume();
+  return ac;
+}
+function decode(ab){ return new Promise((ok, no) => { const p = audio().decodeAudioData(ab, ok, no); if (p && p.catch) p.catch(no); }); }
+function hush(){
+  if (!ac) return; const t = ac.currentTime;
+  for (const c of cur){ try { c.g.gain.cancelScheduledValues(t); c.g.gain.setValueAtTime(c.g.gain.value, t); c.g.gain.linearRampToValueAtTime(0, t + 0.03); c.src.stop(t + 0.05); } catch (e) {} }
+  cur = [];
+}
+function playBuf(buf, at, off, dur){
+  const a = audio(), src = a.createBufferSource(), g = a.createGain(); src.buffer = buf; src.connect(g); g.connect(a.destination);
+  const d = Math.max(0.05, Math.min(dur, buf.duration - off));
+  g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(1, at + 0.01); g.gain.setValueAtTime(1, at + Math.max(0.02, d - 0.04)); g.gain.linearRampToValueAtTime(0, at + d);
+  src.start(at, Math.max(0, off), d + 0.02); cur.push({src, g});
+}
+function toon(m, dur){   // zachte neurietoon, alleen als er geen opname is
+  const a = audio(), t = a.currentTime, f = 440*Math.pow(2, (m-69)/12), g = a.createGain(), o = a.createOscillator();
+  o.type = 'triangle'; o.frequency.value = f; o.connect(g); g.connect(a.destination);
+  g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.22, t + 0.04); g.gain.setValueAtTime(0.22, t + dur); g.gain.linearRampToValueAtTime(0.0001, t + dur + 0.15);
+  o.start(t); o.stop(t + dur + 0.2);
+}
+
+// ---------- toonhoogte ----------
+// Eén blokje geluid van de microfoon: toonhoogte (YIN) en hardheid.
+function yinFrame(x, sr){
+  const dec = Math.max(1, Math.round(sr/15000)), fs = sr/dec, n = Math.floor(x.length/dec), y = new Float32Array(n); let e = 0;
+  for (let i = 0; i < n; i++){ let s = 0; for (let j = 0; j < dec; j++) s += x[i*dec+j]; y[i] = s/dec; e += y[i]*y[i]; }
+  const rms = Math.sqrt(e/n), tmin = Math.floor(fs/750), tmax = Math.min(Math.ceil(fs/85), n - 200), W = n - tmax - 2;
+  if (rms < 0.003 || W < 150) return {m: NaN, rms};
+  const d = new Float32Array(tmax + 2); let run = 0, best = -1; d[0] = 1;
+  for (let tau = 1; tau <= tmax + 1; tau++){ let s = 0; for (let i = 0; i < W; i++){ const q = y[i] - y[i+tau]; s += q*q; } run += s; d[tau] = run > 0 ? s*tau/run : 1; }
+  for (let tau = tmin; tau <= tmax; tau++) if (d[tau] < 0.15){ while (tau + 1 <= tmax && d[tau+1] < d[tau]) tau++; best = tau; break; }
+  if (best < 1) return {m: NaN, rms};
+  const a = d[best-1], b = d[best], c = d[best+1], den = a - 2*b + c, f = fs/(best + (den !== 0 ? 0.5*(a-c)/den : 0));
+  return {m: 69 + 12*Math.log2(f/440), rms};
+}
+// Een hele opname: toonhoogte per 10 ms en daaruit de noten.
+function detectNotes(x, sr){
+  const dec = Math.max(1, Math.round(sr/14000)), fs = sr/dec, n = Math.floor(x.length/dec), y = new Float32Array(n);
+  for (let i = 0; i < n; i++){ let s = 0; for (let j = 0; j < dec; j++) s += x[i*dec+j]; y[i] = s/dec; }
+  const W = Math.round(fs*0.04), hop = Math.round(fs*0.01), tmin = Math.floor(fs/700), tmax = Math.ceil(fs/85);
+  const frames = Math.max(0, Math.floor((n - W - tmax - 2)/hop));
+  const midi = new Float32Array(frames), rms = new Float32Array(frames), d = new Float32Array(tmax+2);
+  let peak = 0;
+  for (let k = 0; k < frames; k++){ const o = k*hop; let e = 0; for (let i = 0; i < W; i++) e += y[o+i]*y[o+i]; rms[k] = Math.sqrt(e/W); if (rms[k] > peak) peak = rms[k]; }
+  const gate = Math.max(0.004, peak*0.12);
+  for (let k = 0; k < frames; k++){
+    midi[k] = NaN;
+    if (rms[k] < gate) continue;
+    const o = k*hop; let runSum = 0, best = -1;
+    d[0] = 1;
+    for (let tau = 1; tau <= tmax+1; tau++){
+      let s = 0; for (let i = 0; i < W; i++){ const q = y[o+i] - y[o+i+tau]; s += q*q; }
+      runSum += s; d[tau] = runSum > 0 ? s*tau/runSum : 1;
+    }
+    for (let tau = tmin; tau <= tmax; tau++){
+      if (d[tau] < 0.18){ while (tau+1 <= tmax && d[tau+1] < d[tau]) tau++; best = tau; break; }
+    }
+    if (best < 1) continue;
+    const a = d[best-1], b = d[best], c = d[best+1], den = a - 2*b + c;
+    midi[k] = 69 + 12*Math.log2(fs/(best + (den !== 0 ? 0.5*(a-c)/den : 0))/440);
+  }
+  const notes = []; let cu = null, gap = 0;
+  const close = () => {
+    if (cu && cu.v.length >= 8){ const v = cu.v.slice().sort((p, q) => p - q); notes.push({t: cu.s*hop/fs, d: (cu.e - cu.s + 1)*hop/fs, m: v[v.length >> 1]}); }
+    cu = null;
+  };
+  for (let k = 0; k < frames; k++){
+    const m = midi[k];
+    if (isNaN(m)){ if (++gap > 5) close(); continue; }
+    gap = 0;
+    if (!cu){ cu = {s:k, e:k, v:[m], sum:m, dev:0}; continue; }
+    if (Math.abs(m - cu.sum/cu.v.length) > 0.9){ if (++cu.dev >= 3){ close(); cu = {s:k-2, e:k, v:[m], sum:m, dev:0}; } }
+    else { cu.dev = 0; cu.v.push(m); cu.sum += m; cu.e = k; }
+  }
+  close();
+  const out = []; let prev = null;
+  for (const nt of notes.filter(q => q.d >= 0.08 && q.m > 30 && q.m < 100)){
+    if (out.length >= 40) break;
+    if (prev && nt.t < prev.t + 0.1) continue;
+    if (prev && prev.t + prev.d > nt.t - 0.02) prev.d = Math.max(0.06, nt.t - 0.02 - prev.t);
+    prev = {t: nt.t, d: Math.min(2.5, Math.max(0.1, nt.d)), m: nt.m}; out.push(prev);
+  }
+  return {notes: out, midi, rms, peak, hop: hop/fs};
+}
+// Een stukje opname per noot, met de medeklinker ervoor erbij.
+function slices(buf, notes, off){
+  const x = buf.getChannelData(0), sr = buf.sampleRate, dur = buf.duration, out = []; let peak = 0;
+  for (let i = 0; i < x.length; i += 7){ const v = Math.abs(x[i]); if (v > peak) peak = v; }
+  const thr = peak*0.02;
+  notes.forEach((n, i) => {
+    const on = off + n.t, lo = Math.max(0, i ? off + notes[i-1].t + notes[i-1].d : 0, on - 0.13); let s = Math.max(0, on - 0.01);
+    for (let k = Math.floor(lo*sr); k < Math.floor(on*sr); k += 16) if (Math.abs(x[k]) > thr){ s = Math.max(lo, k/sr - 0.01); break; }
+    out.push({s});
+  });
+  out.forEach((c, i) => {
+    const n = notes[i], on = off + n.t;
+    c.e = Math.min(dur, i+1 < out.length ? Math.min(out[i+1].s, on + n.d + 0.3) : on + n.d + 0.5);
+    if (c.e - c.s < 0.15) c.e = Math.min(dur, c.s + 0.15);
+  });
+  return out;
+}
+
+// ---------- een tekening (scene) ----------
+// M = toonhoogte per 10 ms (NaN = stil), L = hardheid 0..1, G = de gladde grondlijn.
+function makeScene(M, L, hop, notes, buf, off){
+  const n = M.length, H = new Float32Array(n), G = new Float32Array(n); let first = NaN, last;
+  const med = k => { const v = []; for (let j = k-2; j <= k+2; j++) if (j >= 0 && j < n && !isNaN(M[j])) v.push(M[j]); v.sort((a, b) => a - b); return v.length ? v[v.length >> 1] : NaN; };
+  for (let k = 0; k < n; k++) H[k] = med(k);
+  // octaaffoutjes van de toonherkenning terugzetten naar de buurt van de rest
+  const R0 = Math.round(0.45/hop), fix = new Float32Array(n);
+  for (let k = 0; k < n; k++){
+    fix[k] = H[k]; if (isNaN(H[k])) continue;
+    const v = []; for (let j = Math.max(0, k - R0); j <= Math.min(n - 1, k + R0); j += 2) if (!isNaN(H[j])) v.push(H[j]);
+    v.sort((a, b) => a - b); const lm = v[v.length >> 1];
+    if (Math.abs(H[k] - lm) > 7) fix[k] = Math.abs(H[k] - 12 - lm) < 4 ? H[k] - 12 : Math.abs(H[k] + 12 - lm) < 4 ? H[k] + 12 : lm;
+  }
+  for (let k = 0; k < n; k++){ H[k] = fix[k]; if (isNaN(first) && !isNaN(H[k])) first = H[k]; }
+  if (isNaN(first)) return null;
+  last = first; for (let k = 0; k < n; k++){ if (!isNaN(H[k])) last = H[k]; H[k] = last; }
+  const R = Math.max(1, Math.round(0.07/hop));
+  for (let k = 0; k < n; k++){ let a = 0, c = 0; for (let j = Math.max(0, k-R); j <= Math.min(n-1, k+R); j++){ a += H[j]; c++; } G[k] = a/c; }
+  let lo = Infinity, hi = -Infinity; for (let k = 0; k < n; k++) if (!isNaN(M[k])){ lo = Math.min(lo, G[k]); hi = Math.max(hi, G[k]); }
+  if (hi - lo < 6){ const mid = (hi + lo)/2; lo = mid - 3; hi = mid + 3; } else { lo -= 1; hi += 1; }
+  return {M, L, G, hop, n, dur: n*hop, lo, hi, notes: notes || [], buf: buf || null, off: off || 0, cuts: buf && notes && notes.length ? slices(buf, notes, off || 0) : null};
+}
+function sceneFromBuffer(ab){
+  const x = ab.getChannelData(0).subarray(0, Math.min(ab.length, Math.round(ab.sampleRate*20))), r = detectNotes(x, ab.sampleRate);
+  let a = -1, b = -1; for (let k = 0; k < r.midi.length; k++) if (!isNaN(r.midi[k])){ if (a < 0) a = k; b = k; }
+  if (a < 0 || b - a < 8) return null;
+  const k0 = Math.max(0, a - Math.round(0.4/r.hop)), k1 = Math.min(r.midi.length, b + Math.round(0.5/r.hop)), off = k0*r.hop;
+  const M = r.midi.slice(k0, k1), L = new Float32Array(k1 - k0); for (let i = 0; i < L.length; i++) L[i] = Math.min(1, r.rms[k0+i]/(r.peak*0.7 || 1));
+  const notes = r.notes.filter(q => q.t >= off).map(q => ({t: q.t - off, d: q.d, m: q.m}));
+  return makeScene(M, L, r.hop, notes, ab, off);
+}
+function newLive(sec){ const n = Math.round(sec/HOP); return {M: new Float32Array(n).fill(NaN), L: new Float32Array(n), G: new Float32Array(n), hop: HOP, n: 0, cap: n, lo: 57, hi: 67, g: NaN, lmin: Infinity, lmax: -Infinity, notes: [], buf: null}; }
+function sceneFromLive(lv){ return lv.n > 20 ? makeScene(lv.M.slice(0, lv.n), lv.L.slice(0, lv.n), HOP, [], null, 0) : null; }
+const at = (sc, arr, t) => arr[Math.max(0, Math.min(sc.n - 1, Math.floor(t/sc.hop)))];
+function groundAt(sc, t){
+  if (!sc || !sc.n) return NaN;
+  const p = Math.max(0, Math.min(sc.n - 1.001, t/sc.hop)), k = Math.floor(p), a = sc.G[k], b = sc.G[Math.min(sc.n - 1, k + 1)];
+  return a + (b - a)*(p - k);
+}
+
+// ---------- microfoon ----------
+let mic = null, bezig = null;
+async function openMic(){
+  const a = audio(); if (mic) return mic;
+  const stream = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: false, noiseSuppression: false, autoGainControl: true}});
+  const src = a.createMediaStreamSource(stream), an = a.createAnalyser(); an.fftSize = 2048; src.connect(an);
+  mic = {stream, src, an, buf: new Float32Array(2048), floor: 0.02, hist: []};
+  return mic;
+}
+function closeMic(){ if (!mic) return; mic.stream.getTracks().forEach(t => t.stop()); try { mic.src.disconnect(); } catch (e) {} mic = null; }
+function listen(){
+  mic.an.getFloatTimeDomainData(mic.buf); const r = yinFrame(mic.buf, audio().sampleRate);
+  mic.floor = Math.min(mic.floor*1.003 + 1e-5, Math.max(r.rms, 0.0015));
+  let m = r.rms > Math.max(0.006, mic.floor*3.2) ? r.m : NaN;
+  if (!isNaN(m)){ mic.hist.push(m); if (mic.hist.length > 5) mic.hist.shift(); const s = mic.hist.slice().sort((p, q) => p - q); m = s[s.length >> 1]; } else if (mic.hist.length) mic.hist.shift();
+  return {m, rms: r.rms};
+}
+// Schrijft wat de microfoon nu hoort in een live tekening. Geeft false als de tekening vol is.
+function feed(lv){
+  const r = listen(), k1 = Math.min(lv.cap, Math.floor((audio().currentTime - lv.t0)/HOP));
+  // een plotselinge grote sprong is meestal een meetfoutje: pas geloven als hij even aanhoudt
+  if (!isNaN(r.m) && !isNaN(lv.g) && Math.abs(r.m - lv.g) > 8){ lv.jump = (lv.jump || 0) + 1; if (lv.jump < 8) r.m = NaN; else mic.hist = [r.m]; } else if (!isNaN(r.m)) lv.jump = 0;
+  if (!isNaN(r.m)){
+    if (isNaN(lv.g)){ lv.g = r.m; lv.G.fill(r.m, 0, lv.n); lv.lo = r.m - 4; lv.hi = r.m + 4; }
+    lv.lmin = Math.min(lv.lmin, r.m); lv.lmax = Math.max(lv.lmax, r.m);
+  }
+  for (let k = lv.n; k < k1; k++){
+    lv.M[k] = r.m; lv.L[k] = Math.min(1, r.rms/0.12);
+    if (!isNaN(r.m)) lv.g += (r.m - lv.g)*0.2;
+    lv.G[k] = isNaN(lv.g) ? 62 : lv.g;
+  }
+  lv.n = Math.max(lv.n, k1); lv.heard = r;
+  if (lv.lmin < Infinity){ const mid = (lv.lmin + lv.lmax)/2, tl = Math.min(lv.lmin - 1.5, mid - 4), th = Math.max(lv.lmax + 1.5, mid + 4); lv.lo += (tl - lv.lo)*0.1; lv.hi += (th - lv.hi)*0.1; }
+  return lv.n < lv.cap;
+}
+function startRec(lv){ try { lv.chunks = []; lv.rec = new MediaRecorder(mic.stream); lv.rec.ondataavailable = e => lv.chunks.push(e.data); lv.rec.start(); } catch (e){ lv.rec = null; } }
+async function stopRec(lv){
+  const m = mic; mic = null; let blob = null;   // de microfoon is meteen vrij voor een volgend onderdeel
+  if (lv.rec) blob = await new Promise(res => { lv.rec.onstop = () => res(new Blob(lv.chunks)); try { lv.rec.stop(); } catch (e){ res(null); } });
+  if (m){ m.stream.getTracks().forEach(t => t.stop()); try { m.src.disconnect(); } catch (e) {} }
+  if (blob && blob.size){ try { const sc = sceneFromBuffer(await decode(await blob.arrayBuffer())); if (sc) return sc; } catch (e) {} }
+  return sceneFromLive(lv);
+}
+const GEEN_MIC = 'De microfoon doet het niet. Mag deze pagina de microfoon gebruiken? Je kunt ook een opname kiezen.';
+function stopAlles(){
+  hush(); ride = null; duet.play = null;
+  if (bezig === 'teken') tekenStop(); else if (bezig === 'bloem') bloemStop(); else if (bezig === 'duet') duetStop();
+}
+
+// ---------- tekenhulpjes ----------
+function prep(cv){
+  const r = cv.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1), w = Math.max(200, Math.round(r.width)), h = Math.max(100, Math.round(r.height));
+  if (cv.width !== w*dpr || cv.height !== h*dpr){ cv.width = w*dpr; cv.height = h*dpr; }
+  const c = cv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.lineJoin = c.lineCap = 'round';
+  return {c, w, h};
+}
+function wolk(c, x, y, s, kleur){
+  c.beginPath(); c.arc(x, y, 13*s, Math.PI*0.9, Math.PI*1.9); c.arc(x + 17*s, y - 7*s, 15*s, Math.PI*1.1, Math.PI*1.95); c.arc(x + 36*s, y, 12*s, Math.PI*1.2, Math.PI*0.2);
+  c.lineTo(x - 11*s, y + 5*s); c.strokeStyle = kleur; c.lineWidth = 2.5*Math.max(1, s*0.8); c.stroke();
+}
+function ster(c, x, y, r){ c.beginPath(); for (let i = 0; i < 8; i++){ const a = i*Math.PI/4, q = i % 2 ? r*0.42 : r; c.lineTo(x + Math.cos(a)*q, y + Math.sin(a)*q); } c.closePath(); c.fill(); }
+function noot(c, x, y, s, col, soort, lijn){
+  c.save(); c.translate(x, y); c.scale(s, s); c.strokeStyle = lijn ? '#111' : '#3b2570'; c.lineWidth = 3;
+  c.beginPath(); c.moveTo(8.5, -2); c.lineTo(8.5, -32); c.stroke();
+  if (soort === 'kort'){ c.beginPath(); c.moveTo(8.5, -32); c.bezierCurveTo(13, -24, 22, -24, 19, -12); c.stroke(); }
+  c.rotate(-0.38); c.beginPath(); c.ellipse(0, 0, 10, 7.2, 0, 0, Math.PI*2); c.fillStyle = col || '#fffefb'; c.fill(); c.stroke();
+  c.restore();
+}
+function bloem(c, x, y, r, col, lijn){
+  c.strokeStyle = lijn ? '#111' : '#5a9a5f'; c.lineWidth = lijn ? 2 : 2.5; c.beginPath(); c.moveTo(x, y); c.lineTo(x, y - r*2.6); c.stroke();
+  for (let i = 0; i < 5; i++){ const a = i*Math.PI*2/5 - Math.PI/2; c.beginPath(); c.arc(x + Math.cos(a)*r, y - r*2.6 + Math.sin(a)*r, r*0.72, 0, Math.PI*2); if (lijn){ c.fillStyle = '#fff'; c.fill(); c.stroke(); } else { c.fillStyle = col; c.fill(); } }
+  c.beginPath(); c.arc(x, y - r*2.6, r*0.55, 0, Math.PI*2); c.fillStyle = lijn ? '#fff' : '#fffefb'; c.fill(); if (lijn) c.stroke();
+}
+// Tekent een baan. v = {xOf, tOf, tot (ingekleurd tot dit tijdstip), aan (functie: is noot i aan), lijn (kleurplaat), figuur (tijdstip van het breintje), stap, wereld}
+function paintScene(c, w, h, sc, v){
+  const K = v.schaal || 1, lo = sc ? sc.lo : 57, hi = sc ? sc.hi : 67, top = Math.min(150*K, h*0.5), bot = h*0.82, yOf = m => bot - (m - lo)/(hi - lo)*(bot - top);
+  const len = sc ? sc.n*sc.hop : 0, mid = (lo + hi)/2 - 1;
+  const gY = t => { if (!sc || !sc.n) return yOf(mid); return yOf(groundAt(sc, Math.max(0, Math.min(len, t)))); };
+  const kleurAt = t => sc && t >= 0 && t < len && t <= v.tot && !isNaN(at(sc, sc.M, t));
+  const ink = v.lijn ? '#111' : '#7c3fc0';
+  const path = () => { c.beginPath(); c.moveTo(0, h); for (let x = 0; x <= w+3; x += 3) c.lineTo(x, gY(v.tOf(x))); c.lineTo(w+3, h); c.closePath(); };
+  if (!v.lijn){
+    path(); c.fillStyle = '#f4eefb'; c.fill();
+    c.save(); path(); c.clip();
+    for (let x = 0; x <= w; x += 3){ const t = v.tOf(x + 1.5); if (kleurAt(t)){ c.fillStyle = rgba(bandCol(groundAt(sc, t)), (0.22 + 0.4*at(sc, sc.L, t)).toFixed(2)); c.fillRect(x, 0, 3, h); } }
+    const first = Math.floor(v.wereld/9); c.lineWidth = 2.2*K;
+    for (let k = first - 14; k*9 - v.wereld < w + 10; k++){
+      const x = k*9 - v.wereld + (rnd(k) - 0.5)*3, t = v.tOf(x + 30), on = kleurAt(t), ln = h*(0.75 + rnd(k + 50)*0.25);
+      c.strokeStyle = on ? rgba(bandCol(groundAt(sc, t)), 0.75) : 'rgba(201,183,235,.38)';
+      c.beginPath(); c.moveTo(x, h + 4); c.lineTo(x + ln*0.55, h + 4 - ln); c.stroke();
+    }
+    c.strokeStyle = 'rgba(124,63,192,.16)'; c.lineWidth = 3*K; c.beginPath();
+    for (let x = 0; x <= w+6; x += 6){ const y = gY(v.tOf(x)) + 34*K + Math.sin((x + v.wereld)/26)*4; x ? c.lineTo(x, y) : c.moveTo(x, y); } c.stroke();
+    c.restore();
+  }
+  c.beginPath(); for (let x = 0; x <= w+3; x += 3){ const y = gY(v.tOf(x)); x ? c.lineTo(x, y) : c.moveTo(x, y); }
+  c.strokeStyle = ink; c.lineWidth = (v.lijn ? 5 : 4.5)*K; c.stroke();
+  const st = 46*K, g0 = Math.floor((v.wereld - 20)/st);
+  for (let k = g0; k*st - v.wereld < w + 20; k++){
+    const x = k*st - v.wereld + rnd(k + 9)*18*K, t = v.tOf(x), y = gY(t) - 1;
+    c.strokeStyle = v.lijn ? '#111' : '#7bbf80'; c.lineWidth = 2.5*K;
+    for (const a of [-0.5, 0, 0.5]){ c.beginPath(); c.moveTo(x + a*5*K, y); c.lineTo(x + a*13*K, y - (9 + rnd(k + a)*4)*K); c.stroke(); }
+    if (kleurAt(t) && rnd(k + 3) > 0.3) bloem(c, x + 11*K, y, 4.6*K*Math.min(1, Math.max(0.2, (v.tot - t)*3)), bandCol(groundAt(sc, t)), v.lijn);
+  }
+  if (sc && v.aan) sc.notes.forEach((n, i) => {
+    const x = v.xOf(n.t); if (x < -40 || x > w + 40) return;
+    const on = v.aan(i), col = bandCol(n.m), ny = gY(n.t) - 92*K + (on && !reduce && !v.stil ? Math.sin(performance.now()/380 + i*1.3)*2.5 : 0);
+    if (on && !v.lijn){ const g = c.createRadialGradient(x, ny, 4, x, ny, 32*K); g.addColorStop(0, rgba(col, 0.75)); g.addColorStop(1, rgba(col, 0)); c.fillStyle = g; c.beginPath(); c.arc(x, ny, 32*K, 0, Math.PI*2); c.fill(); }
+    noot(c, x, ny, K, on && !v.lijn ? col : (v.lijn ? '#fff' : null), n.d < 0.22 ? 'kort' : 'gewoon', v.lijn);
+  });
+  if (v.figuur != null){
+    const im = pic(v.lijn ? 'beeld/billie-lijn.png' : 'beeld/hoofdbreintje.webp'), px = v.xOf(v.figuur), py = gY(v.figuur), ph = 76*K, hop = v.stap >= 0 ? Math.sin(v.stap*Math.PI) : 0;
+    if (im.ok){ const pw = ph*im.width/im.height; c.save(); c.translate(px, py + 4*K - hop*15); c.rotate(hop*0.09); c.drawImage(im, -pw/2, -ph, pw, ph); c.restore(); }
+    else { c.fillStyle = ink; c.beginPath(); c.arc(px, py - 10, 8, 0, Math.PI*2); c.fill(); }
+  }
+  return {gY};
+}
+
+// ---------- 1 t/m 3: opdrachtje, tekenen, nazingen ----------
+const OPDR = [
+  {knop: 'Eigen liedje', zin: 'Neurie je eigen liedje. La la la.'},
+  {knop: 'Beer', zin: 'Brom zo laag als een beer.'},
+  {knop: 'Muisje', zin: 'Piep zo hoog als een muisje.'},
+  {knop: 'Glijbaan', zin: 'Maak een glijbaan. Begin hoog en glij naar beneden.'},
+  {knop: 'Golfjes', zin: 'Maak golfjes. Op en neer, op en neer.'},
+  {knop: 'Lange toon', zin: 'Eén lange toon. Hoe ver loopt het breintje?'}
+];
+let opdr = 0;
+function drawOpdr(){
+  const box = $('opdr'); box.textContent = '';
+  OPDR.forEach((o, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = o.knop; b.setAttribute('aria-pressed', String(i === opdr)); b.addEventListener('click', () => { opdr = i; drawOpdr(); }); box.append(b); });
+  $('zin').textContent = OPDR[opdr].zin;
+}
+let scene = null, live = null, mode = 'leeg', bt = 1.2, cam = 1.2, ride = null, glide = null, lit = null, idx = 0, fx = [], stars = [], laatste = null;
+const status = t => { $('status').textContent = t; };
+function knoppen(){
+  const heeft = !!scene;
+  $('hoor').disabled = !heeft; $('tikBtn').disabled = !(heeft && scene.notes.length >= 2);
+  $('bewaarKleur').disabled = $('bewaarLijn').disabled = !laatste;
+  $('naUitleg').hidden = heeft; $('start').textContent = bezig === 'teken' ? 'Stop' : heeft ? 'Nieuwe tekening' : 'Start';
+}
+async function tekenStart(){
+  stopAlles(); audio();
+  try { await openMic(); } catch (e){ status(GEEN_MIC); return; }
+  live = newLive(12); live.t0 = audio().currentTime; startRec(live);
+  bezig = 'teken'; mode = 'live'; scene = null; laatste = duet.v[0] || duet.v[1] ? 'duet' : null; bt = cam = 0; fx = []; stars = []; $('tik').hidden = true;
+  status('Neurie maar. Je stem tekent de baan.'); knoppen();
+}
+async function tekenStop(){
+  if (bezig !== 'teken') return;
+  const lv = live; bezig = null; mode = 'verwerk'; status('Even kijken…'); knoppen();
+  const sc = await stopRec(lv);
+  if (bezig === 'teken') return;                      // er is alweer een nieuwe tekening begonnen
+  if (live === lv) live = null;
+  if (bezig){ scene = sc; mode = sc ? 'klaar' : 'leeg'; if (sc){ laatste = 'baan'; bt = cam = sc.dur; } knoppen(); return; }   // iets anders is gestart: niet gaan nazingen
+  klaarMet(sc);
+}
+function klaarMet(sc){
+  if (!sc){ scene = null; mode = 'leeg'; bt = cam = 1.2; status('Ik hoorde nog niets. Probeer het nog eens, iets harder.'); knoppen(); return; }
+  scene = sc; laatste = 'baan'; knoppen(); nazing();
+}
+function nazing(){
+  if (!scene) return; stopAlles(); audio();
+  mode = 'nazing'; bt = cam = -0.6; glide = null; fx = []; stars = []; $('tik').hidden = true;
+  const start = audio().currentTime + 0.06, metStem = scene.buf && $('terug').checked;
+  if (metStem) playBuf(scene.buf, start + 0.6, scene.off, scene.dur);
+  ride = {at: start};
+  status(metStem ? 'Luister. Dit ben jij.' : 'Kijk. Het breintje loopt over je baan.');
+}
+function tikStart(){
+  if (!scene || scene.notes.length < 2) return; stopAlles(); audio();
+  mode = 'tik'; idx = 0; lit = new Uint8Array(scene.notes.length); bt = cam = -0.6; glide = null; $('tik').hidden = false;
+  status('Tik. Bij elke noot hoor je een stukje.'); $('baan').scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'center'});
+}
+function tap(){
+  if (mode !== 'tik') return; audio();
+  const ns = scene.notes, n = ns[idx], now = performance.now(); if (!n) return;
+  lit[idx] = 1; fx.push({t: n.t, at: now, col: bandCol(n.m)});
+  if (!reduce) for (let k = 0; k < 5; k++) stars.push({t: n.t, at: now + k*40, dx: (Math.random() - 0.5)*56, col: bandCol(n.m), r: 4 + Math.random()*3});
+  hush(); if (scene.cuts && $('terug').checked){ const c = scene.cuts[idx]; playBuf(scene.buf, audio().currentTime, c.s, c.e - c.s); } else toon(n.m + 12, Math.max(0.3, n.d));
+  if (reduce) bt = n.t; else glide = {from: bt, to: n.t, at: now, ms: 360};
+  idx++;
+  if (idx >= ns.length){ $('tik').hidden = true; setTimeout(() => { if (mode === 'tik'){ mode = 'klaar'; status('Dat was jouw liedje.'); } }, 900); }
+  else status(ns.length - idx === 1 ? 'Nog 1 noot' : 'Nog ' + (ns.length - idx) + ' noten');
+}
+function drawBaan(now){
+  const {c, w, h} = prep($('baan')), sc = (mode === 'live' || mode === 'verwerk') && live ? live : scene, bx = w*(mode === 'live' ? 0.64 : 0.36);
+  c.fillStyle = '#fffefb'; c.fillRect(0, 0, w, h);
+  [[40, 34, 1], [210, 58, 0.8], [360, 26, 1.15]].forEach(([x0, y, s]) => { const span = w + 180; wolk(c, ((x0 - cam*PPS*0.22) % span + span) % span - 90, y, s, '#ddd2f0'); });
+  const xOf = t => bx + (t - cam)*PPS, tOf = x => cam + (x - bx)/PPS, step = glide && !reduce ? Math.min(1, (now - glide.at)/glide.ms) : -1;
+  const tot = mode === 'live' ? live.n*HOP : mode === 'nazing' || mode === 'tik' ? bt : Infinity;
+  const res = paintScene(c, w, h, sc, {xOf, tOf, tot, wereld: cam*PPS - bx, figuur: bt, stap: step,
+    aan: sc === live ? null : (i => mode === 'tik' ? lit[i] : sc.notes[i].t <= tot)});
+  fx = fx.filter(f => now - f.at < 600);
+  for (const f of fx){ const age = (now - f.at)/600; c.strokeStyle = rgba(f.col, (1 - age).toFixed(2)); c.lineWidth = 4; c.beginPath(); c.arc(xOf(f.t), res.gY(f.t) - 92, 14 + age*26, 0, Math.PI*2); c.stroke(); }
+  stars = stars.filter(s => now - s.at < 950);
+  for (const s of stars){ const age = (now - s.at)/950; if (age < 0) continue; c.fillStyle = rgba(s.col, (1 - age).toFixed(2)); ster(c, xOf(s.t) + s.dx*age, res.gY(s.t) - (s.laag ? 70 : 112) - 40*age, s.r); }
+}
+$('start').addEventListener('click', () => { if (bezig === 'teken') tekenStop(); else tekenStart(); });
+$('bestand').addEventListener('change', async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  stopAlles(); audio(); mode = 'verwerk'; status('Even kijken…');
+  let sc = null; try { sc = sceneFromBuffer(await decode(await f.arrayBuffer())); } catch (x) {}
+  if (!sc && mode === 'verwerk'){ mode = scene ? 'klaar' : 'leeg'; status('In deze opname hoor ik geen wijsje. Probeer een andere.'); return; }
+  klaarMet(sc); $('baan').scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'center'});
+});
+$('hoor').addEventListener('click', () => { nazing(); $('baan').scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'center'}); });
+$('tikBtn').addEventListener('click', tikStart);
+$('tik').addEventListener('click', tap);
+$('baan').addEventListener('pointerdown', e => { if (mode === 'tik'){ e.preventDefault(); tap(); } });
+
+// ---------- 4: de bloem ----------
+const tuin = {fl: [], quiet: 0, last: 0};
+const bloemMsg = t => { $('bloemMsg').textContent = t; };
+function nieuweBloem(){ if (tuin.fl.length >= 6) return false; tuin.fl.push({grow: 0, col: COLS[(tuin.fl.length + 2) % 6], done: false}); return true; }
+async function bloemStart(){
+  stopAlles(); audio();
+  try { await openMic(); } catch (e){ bloemMsg('De microfoon doet het niet. Mag deze pagina de microfoon gebruiken?'); return; }
+  const l = tuin.fl[tuin.fl.length - 1];
+  if (!l || l.done){ if (!nieuweBloem()){ tuin.fl = []; nieuweBloem(); } }
+  bezig = 'bloem'; tuin.quiet = 0; tuin.last = performance.now(); $('bloemStart').textContent = 'Stop'; bloemMsg('Neurie maar. De bloem groeit.');
+}
+function bloemStop(){ if (bezig !== 'bloem') return; bezig = null; closeMic(); const l = tuin.fl[tuin.fl.length - 1]; if (l && l.grow > 0.4) l.done = true; $('bloemStart').textContent = 'Start'; }
+function bloemTick(now){
+  const r = listen(), dt = Math.min(0.05, (now - tuin.last)/1000), f = tuin.fl[tuin.fl.length - 1]; tuin.last = now;
+  if (!isNaN(r.m)){ f.grow += dt; f.col = bandCol(r.m); tuin.quiet = 0; }
+  else { tuin.quiet += dt; if (f.grow > 0.4 && tuin.quiet > 0.9){ f.done = true; tuin.quiet = 0; if (nieuweBloem()) bloemMsg('Mooi. Haal rustig adem. Daar komt een nieuwe bloem.'); else { bloemStop(); bloemMsg('De tuin is vol. Wat een bloemen.'); } } }
+  if (f.grow >= 14 && !f.done){ f.done = true; if (!nieuweBloem()){ bloemStop(); bloemMsg('De tuin is vol. Wat een bloemen.'); } }
+}
+function drawTuin(now){
+  const {c, w, h} = prep($('tuin')), base = h - 34;
+  c.fillStyle = '#fffefb'; c.fillRect(0, 0, w, h); wolk(c, w*0.12, 30, 0.9, '#ddd2f0'); wolk(c, w*0.7, 44, 1.1, '#ddd2f0');
+  c.fillStyle = '#f4eefb'; c.fillRect(0, base, w, h - base);
+  c.strokeStyle = '#7c3fc0'; c.lineWidth = 4.5; c.beginPath(); c.moveTo(0, base); c.lineTo(w, base); c.stroke();
+  for (let k = 0; k < 9; k++){ const x = 14 + k*(w - 28)/8 + rnd(k)*8; c.strokeStyle = '#7bbf80'; c.lineWidth = 2.5; for (const a of [-0.5, 0, 0.5]){ c.beginPath(); c.moveTo(x + a*5, base); c.lineTo(x + a*13, base - 8 - rnd(k + a)*4); c.stroke(); } }
+  tuin.fl.forEach((f, i) => {
+    const x = 30 + (i + 0.5)*(w - 60)/6, H = (base - 46)*(1 - Math.exp(-f.grow/5)), lean = Math.sin(i*2.1)*10*(H/120), topX = x + lean, topY = base - H;
+    c.strokeStyle = '#5a9a5f'; c.lineWidth = 4; c.beginPath(); c.moveTo(x, base); c.quadraticCurveTo(x - lean*0.6, base - H*0.5, topX, topY); c.stroke();
+    for (let y = 26, s = 1; y < H - 14; y += 30, s = -s){ const u = y/H, lx = x + lean*u*u; c.fillStyle = '#93d7a0'; c.beginPath(); c.ellipse(lx + s*9, base - y, 10, 4.5, s*-0.5, 0, Math.PI*2); c.fill(); }
+    if (f.grow <= 0) return;
+    const pr = (4 + Math.min(11, f.grow*1.4))*(f.done ? 1.15 : 1), n = 5 + Math.min(3, Math.floor(f.grow/3)), wig = f.done || reduce ? 0 : Math.sin(now/200)*0.8;
+    c.fillStyle = f.col; for (let k = 0; k < n; k++){ const a = k*Math.PI*2/n - Math.PI/2; c.beginPath(); c.arc(topX + Math.cos(a)*(pr + wig), topY + Math.sin(a)*(pr + wig), pr*0.74, 0, Math.PI*2); c.fill(); }
+    c.fillStyle = '#fffefb'; c.beginPath(); c.arc(topX, topY, pr*0.6, 0, Math.PI*2); c.fill();
+  });
+}
+$('bloemStart').addEventListener('click', () => { if (bezig === 'bloem') bloemStop(); else bloemStart(); });
+$('bloemWis').addEventListener('click', () => { if (bezig === 'bloem') bloemStop(); tuin.fl = []; bloemMsg(''); });
+
+// ---------- 5: samen ----------
+const duet = {v: [null, null], live: null, k: 0, play: null}, DCOL = ['#7c3fc0', '#d63384'], DSEC = 10;
+const duetMsg = t => { $('duetMsg').textContent = t; };
+function duetKnoppen(){
+  [0, 1].forEach(k => { $('stem' + (k+1)).textContent = bezig === 'duet' && duet.k === k ? 'Stop' : 'Stem ' + (k+1) + (duet.v[k] ? ' opnieuw' : ''); });
+  $('duetHoor').disabled = !(duet.v[0] && duet.v[1] && (duet.v[0].buf || duet.v[1].buf));
+  $('bewaarKleur').disabled = $('bewaarLijn').disabled = !laatste;
+}
+async function duetStart(k){
+  stopAlles(); audio();
+  try { await openMic(); } catch (e){ duetMsg(GEEN_MIC); return; }
+  duet.live = newLive(DSEC); duet.live.t0 = audio().currentTime; startRec(duet.live); duet.k = k; bezig = 'duet';
+  duetMsg(k ? 'Nu de ander. Neurie maar.' : 'Neurie maar. Daarna is de ander.'); duetKnoppen();
+}
+async function duetStop(){
+  if (bezig !== 'duet') return; bezig = null; const k = duet.k, lv = duet.live; duetKnoppen();
+  const sc = await stopRec(lv); if (duet.live === lv) duet.live = null;
+  if (!sc){ duetMsg('Ik hoorde nog niets. Probeer het nog eens.'); return; }
+  duet.v[k] = sc; laatste = 'duet';
+  duetMsg(duet.v[0] && duet.v[1] ? 'Kijk, jullie landschap. Wat lijkt op elkaar? Wat is anders?' : 'Nu de ander.'); duetKnoppen();
+}
+function duetHoor(){
+  if (!(duet.v[0] && duet.v[1])) return; stopAlles(); const start = audio().currentTime + 0.08;
+  duet.v.forEach(s => { if (s.buf) playBuf(s.buf, start, s.off, s.dur); });
+  duet.play = {at: start, dur: Math.max(duet.v[0].dur, duet.v[1].dur)};
+}
+function paintDuet(c, w, h, lijn, tNu, K){
+  K = K || 1; const pad = 18*K, top = 26*K, bot = h - 30*K, all = duet.v.slice(); if (duet.live) all[duet.k] = duet.live;
+  let lo = Infinity, hi = -Infinity;
+  all.forEach(s => { if (s) for (let k = 0; k < s.n; k += 2) if (!isNaN(s.M[k])){ lo = Math.min(lo, s.G[k]); hi = Math.max(hi, s.G[k]); } });
+  if (lo === Infinity){ lo = 57; hi = 67; } if (hi - lo < 8){ const m = (hi + lo)/2; lo = m - 4; hi = m + 4; } else { lo -= 1; hi += 1; }
+  const xOf = t => pad + t/DSEC*(w - pad*2), yOf = m => bot - (m - lo)/(hi - lo)*(bot - top);
+  c.strokeStyle = lijn ? '#bbb' : '#efe3f7'; c.lineWidth = 2*K; for (let i = 0; i < 4; i++){ const y = top + i*(bot - top)/3; c.beginPath(); c.moveTo(pad, y); c.lineTo(w - pad, y); c.stroke(); }
+  all.forEach((s, k) => {
+    if (!s) return; const col = lijn ? '#111' : DCOL[k]; let pen = false;
+    if (!lijn){ const dx = 4*s.hop/DSEC*(w - pad*2) + 0.4; c.fillStyle = rgba(DCOL[k], 0.14); for (let i = 0; i < s.n; i += 4) if (!isNaN(s.M[i])){ const x = xOf(i*s.hop), y = yOf(s.G[i]); c.fillRect(x, y, dx, bot - y); } }
+    c.strokeStyle = col; c.lineWidth = (lijn ? 4 : 5)*K; if (lijn && k) c.setLineDash([14*K, 10*K]); c.beginPath();
+    for (let i = 0; i < s.n; i++){ if (isNaN(s.M[i])){ pen = false; continue; } const x = xOf(i*s.hop), y = yOf(s.G[i]); pen ? c.lineTo(x, y) : c.moveTo(x, y); pen = true; }
+    c.stroke(); c.setLineDash([]);
+    const t = s === duet.live ? s.n*s.hop : tNu;
+    if (t != null && s.n){ const g = groundAt(s, Math.min(t, s.n*s.hop)), im = pic('beeld/hoofdbreintje.webp'), ph = 44*K; if (im.ok) c.drawImage(im, xOf(Math.min(t, s.n*s.hop)) - ph*im.width/im.height/2, yOf(g) - ph + 4, ph*im.width/im.height, ph); }
+  });
+}
+function drawDuet(){
+  const {c, w, h} = prep($('duet')); c.fillStyle = '#fffefb'; c.fillRect(0, 0, w, h);
+  paintDuet(c, w, h, false, duet.play ? audio().currentTime - duet.play.at : null);
+}
+[0, 1].forEach(k => {
+  $('stem' + (k+1)).addEventListener('click', () => { if (bezig === 'duet' && duet.k === k) duetStop(); else duetStart(k); });
+  $('duetFile' + (k+1)).addEventListener('change', async e => {
+    const f = e.target.files[0]; e.target.value = ''; if (!f) return; stopAlles(); audio(); duetMsg('Even kijken…');
+    let sc = null; try { sc = sceneFromBuffer(await decode(await f.arrayBuffer())); } catch (x) {}
+    if (!sc){ duetMsg('In deze opname hoor ik geen wijsje. Probeer een andere.'); return; }
+    if (sc.dur > DSEC){ sc.n = Math.round(DSEC/sc.hop); sc.dur = DSEC; }
+    duet.v[k] = sc; laatste = 'duet'; duetMsg(duet.v[0] && duet.v[1] ? 'Kijk, jullie landschap. Wat lijkt op elkaar? Wat is anders?' : 'Nu de ander.'); duetKnoppen();
+  });
+});
+$('duetHoor').addEventListener('click', duetHoor);
+$('duetWis').addEventListener('click', () => { stopAlles(); duet.v = [null, null]; if (laatste === 'duet') laatste = scene ? 'baan' : null; duetMsg(''); duetKnoppen(); });
+
+// ---------- 6: bewaren ----------
+function maakPlaat(lijn){
+  const W = 1400, H = 900, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const c = cv.getContext('2d'); c.lineJoin = c.lineCap = 'round'; c.fillStyle = lijn ? '#fff' : '#fffefb'; c.fillRect(0, 0, W, H);
+  c.fillStyle = lijn ? '#111' : '#3b2570'; c.font = '600 64px Fredoka, system-ui, sans-serif'; c.textBaseline = 'top';
+  c.fillText(lijn ? 'Kleur je stemtekening' : 'Mijn stemtekening', 60, 48);
+  const logo = pic('beeld/logo.webp'); if (logo.ok && !lijn) c.drawImage(logo, W - 60 - 300, 36, 300, 300*logo.height/logo.width);
+  if (lijn){ c.font = '500 26px Fredoka, system-ui, sans-serif'; c.fillText('Bijzondere Breintjes', 60, H - 60); }
+  const y0 = 170, bh = H - y0 - (lijn ? 80 : 40);
+  c.save(); c.translate(0, y0); c.beginPath(); c.rect(0, 0, W, bh); c.clip();
+  if (laatste === 'duet'){ c.translate(40, 0); paintDuet(c, W - 80, bh, lijn, null, 2.2); }
+  else {
+    wolk(c, 240, 70, 2.2, lijn ? '#111' : '#ddd2f0'); wolk(c, 900, 110, 2.8, lijn ? '#111' : '#ddd2f0');
+    const sc = scene, pad = 90, pps = (W - pad*2 - 80)/sc.dur;
+    paintScene(c, W, bh, sc, {xOf: t => pad + t*pps, tOf: x => (x - pad)/pps, tot: Infinity, wereld: -pad, figuur: sc.dur, stap: -1, lijn, schaal: 2, stil: true, aan: () => true});
+  }
+  c.restore();
+  return cv;
+}
+async function bewaar(lijn){
+  if (!laatste || (laatste === 'baan' && !scene)) return;
+  const cv = maakPlaat(lijn), naam = lijn ? 'kleurplaat-stemtekening.png' : 'stemtekening.png';
+  const blob = await new Promise(r => cv.toBlob(r, 'image/png'));
+  const im = $('bewaarBeeld'); im.src = URL.createObjectURL(blob); im.hidden = false;
+  try { const a = document.createElement('a'); a.href = im.src; a.download = naam; document.body.append(a); a.click(); a.remove(); } catch (e) {}
+  $('bewaarMsg').textContent = 'Hier is je plaatje. Staat het niet bij je downloads? Houd het plaatje ingedrukt en kies Bewaar.';
+}
+$('bewaarKleur').addEventListener('click', () => bewaar(false));
+$('bewaarLijn').addEventListener('click', () => bewaar(true));
+
+// ---------- de klok ----------
+function frame(now){
+  if (bezig === 'teken'){
+    const door = feed(live); bt = live.n*HOP; cam += (bt - cam)*0.25;
+    if (!isNaN(live.heard.m) && !reduce && Math.random() < 0.18) stars.push({t: bt, at: now, dx: (Math.random() - 0.5)*40, col: bandCol(live.heard.m), r: 3 + Math.random()*3, laag: true});
+    if (!door) tekenStop();
+  } else if (ride && scene){
+    const tt = audio().currentTime - ride.at - 0.6; bt = Math.max(-0.6, Math.min(tt, scene.dur));
+    if (tt > scene.dur + 0.5){ ride = null; mode = 'klaar'; status(scene.notes.length >= 2 ? 'Dat was jouw liedje. Wil je er zelf doorheen tikken?' : 'Dat was jouw tekening.'); }
+  } else if (glide){
+    const u = Math.min(1, (now - glide.at)/glide.ms), e = u*u*(3 - 2*u); bt = glide.from + (glide.to - glide.from)*e; if (u >= 1) glide = null;
+  }
+  if (bezig !== 'teken'){ const d = bt - cam; cam += Math.abs(d) < 0.003 ? d : d*(ride ? 0.4 : 0.15); }
+  if (bezig === 'bloem') bloemTick(now);
+  if (bezig === 'duet' && !feed(duet.live)) duetStop();
+  if (duet.play && audio().currentTime - duet.play.at > duet.play.dur + 0.3) duet.play = null;
+  drawBaan(now); drawTuin(now); drawDuet();
+  requestAnimationFrame(frame);
+}
+drawOpdr(); knoppen(); duetKnoppen(); status('Kies een opdrachtje en tik op Start.');
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

@@ -131,6 +131,10 @@
 .thema-tekst { display: grid; gap: .7rem; }
 .thema-titel { font-size: clamp(2.2rem, 7vw, 3.4rem); line-height: 1; }
 .thema-blok .intro { max-width: 36ch; }
+.spel-blok { padding-block: 1.75rem .25rem; }
+.spel-tekst { display: grid; gap: .7rem; justify-items: start; }
+.spel-titel { font-size: clamp(1.8rem, 5.5vw, 2.6rem); line-height: 1; }
+.spel-blok .intro { max-width: 36ch; }
 .teaser-blok { padding-block: 1.75rem 2.5rem; }
 .teaser-kop { font-size: clamp(1.5rem, 4vw, 2rem); margin-bottom: 1rem; }
 .teaser-lijst { list-style: none; padding: 0; display: grid; gap: .75rem; grid-template-columns: repeat(4, 1fr); }
@@ -258,6 +262,16 @@
         </video>
         <p class="klein">Gratis liedje: O, o, o, o overprikkeling.</p>
       </div>
+    </div>
+  </section>
+
+  <!-- ===== Stemspel ===== -->
+  <section class="spel-blok" id="stemspel" aria-labelledby="spel-kop">
+    <div class="binnen spel-tekst">
+      <p class="soort">NIEUW: STEMSPEL</p>
+      <h2 id="spel-kop" class="spel-titel">Neurie mee met <span class="kronkel">Billie</span></h2>
+      <p class="intro">Neurie of zing, en je stem tekent een baan. Hoog wordt een berg, laag een dal.</p>
+      <p><a class="knop" href="neurie.html">Speel het stemspel</a></p>
     </div>
   </section>
 
