@@ -55,6 +55,8 @@
 .nm-stem label { font-size: .95rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; color: var(--paars-diep); }
 #stem2 { background: var(--nm-roze); }
 #deelAudio { width: 100%; }
+#deelReserve a { text-decoration: none; }
+#deelHier a { color: var(--paars-diep); font-weight: 600; }
 #deelLink { font-size: .85rem; line-height: 1.3; overflow-wrap: anywhere; user-select: all; -webkit-user-select: all; border: 3px dashed var(--nm-lijn); border-radius: 1rem; padding: .6rem .8rem; }
 #bewaarBeeld { width: 100%; height: auto; border: 4px solid var(--nm-lijn); border-radius: 1.2rem; }
 .nm-groot { border-top: 4px solid var(--nm-lila); padding-top: 1.1rem; }
@@ -151,6 +153,11 @@
     <button id="deel" class="nm-knop licht" type="button" disabled>Deel als link</button>
   </div>
   <audio id="deelAudio" controls preload="auto" hidden></audio>
+  <div class="nm-rij" id="deelReserve" hidden>
+    <a id="bewaarWav" class="nm-knop licht" download="mijn-melodietje.wav" href="#">Bewaar het geluid</a>
+    <button id="kopieer" class="nm-knop licht" type="button">Kopieer de link</button>
+  </div>
+  <p id="deelHier" hidden>Delen werkt niet in dit voorbeeld. Probeer het op <a href="https://www.bijzonderebreintjes.nl/neurie.html">bijzonderebreintjes.nl/neurie.html</a>.</p>
   <p class="nm-zeg" id="deelMsg" role="status"></p>
   <p id="deelLink" hidden></p>
 </section>
@@ -715,41 +722,55 @@ let deelVoor = null, deelFile = null, deelNr = 0;
 async function prepDeel(){
   deelFile = null; const nr = ++deelNr, sc = scene, au = $('deelAudio');
   if (!sc){ au.hidden = true; return; }
-  try { const f = await maakGeluid(sc, $('metStem').checked && !!sc.buf); if (nr !== deelNr) return; deelFile = f; if (au.src) URL.revokeObjectURL(au.src); au.src = URL.createObjectURL(f); au.hidden = false; }
+  try { const f = await maakGeluid(sc, $('metStem').checked && !!sc.buf); if (nr !== deelNr) return; deelFile = f; if (au.src) URL.revokeObjectURL(au.src); au.src = URL.createObjectURL(f); au.hidden = false; $('deelReserve').hidden = true; $('deelHier').hidden = true; }
   catch (e){ if (nr === deelNr) au.hidden = true; }
 }
 $('metStem').addEventListener('change', prepDeel);
 function deelGeluid(){
-  const zeg = t => { $('deelMsg').textContent = t; };
   if (!scene) return;
-  if (!deelFile){ zeg('Even wachten, het geluid wordt nog gemaakt.'); prepDeel(); return; }
+  if (!deelFile){ zegDeel('Even wachten, het geluid wordt nog gemaakt. Tik zo nog een keer.'); prepDeel(); return; }
   const url = BASIS + '#' + liedCode(scene), f = deelFile;
-  if (navigator.canShare && navigator.canShare({files: [f]})){
+  $('deelLink').textContent = url;
+  let kan = false; try { kan = !!(navigator.canShare && navigator.canShare({files: [f]})); } catch (e) {}
+  if (kan){
     navigator.share({files: [f], title: 'Mijn melodietje', text: 'Luister naar mijn melodietje. Zelf spelen: ' + url})
-      .then(() => zeg('Gedeeld.'))
-      .catch(e => { if (e && e.name === 'AbortError') zeg(''); else bewaarGeluid(f); });
+      .then(() => zegDeel('Gedeeld.'))
+      .catch(e => { if (e && e.name === 'AbortError'){ zegDeel(''); return; } const x = reserve(e); zegDeel('Het deelmenu ging niet open' + x + '. Tik op Bewaar het geluid en stuur het bestand daarna zelf door.'); });
     return;
   }
-  bewaarGeluid(f);
-}
-function bewaarGeluid(f){
-  try { const a = document.createElement('a'); a.href = $('deelAudio').src; a.download = f.name; document.body.append(a); a.click(); a.remove(); } catch (e) {}
-  $('deelMsg').textContent = 'Het geluid staat hierboven. Staat het niet bij je downloads? Tik bij het geluid op de drie puntjes en kies Download.';
+  const x = reserve(); zegDeel('Deze browser kan geen geluid delen' + x + '. Tik op Bewaar het geluid en stuur het bestand daarna zelf door.');
 }
 $('deelGeluid').addEventListener('click', deelGeluid);
 
 const BASIS = /(^|\.)bijzonderebreintjes\.nl$/.test(location.hostname) ? location.origin + location.pathname : 'https://www.bijzonderebreintjes.nl/neurie.html';
-async function deel(){
+const OPSITE = /(^|\.)bijzonderebreintjes\.nl$/.test(location.hostname);
+const zegDeel = t => { $('deelMsg').textContent = t; };
+function reserve(fout){
+  const r = $('deelReserve'); r.hidden = false;
+  if (deelFile){ $('bewaarWav').href = $('deelAudio').src; $('bewaarWav').download = deelFile.name; $('bewaarWav').hidden = false; } else $('bewaarWav').hidden = true;
+  if (!OPSITE) $('deelHier').hidden = false;
+  return fout && fout.name && fout.name !== 'AbortError' ? ' (' + fout.name + ')' : '';
+}
+// Alles gebeurt meteen in de tik zelf, anders weigert de telefoon het deelmenu.
+function deel(){
   if (!scene) return;
-  const url = BASIS + '#' + liedCode(scene), box = $('deelLink'), zeg = t => { $('deelMsg').textContent = t; };
+  const url = BASIS + '#' + liedCode(scene), box = $('deelLink');
   box.textContent = url; box.hidden = false;
   if (navigator.share){
-    try { await navigator.share({title: 'Mijn melodietje', text: 'Luister naar mijn melodietje.', url}); zeg('Gedeeld.'); return; }
-    catch (e){ if (e && e.name === 'AbortError'){ zeg(''); return; } }
+    navigator.share({title: 'Mijn melodietje', text: 'Luister naar mijn melodietje.', url})
+      .then(() => zegDeel('Gedeeld.'))
+      .catch(e => { if (e && e.name === 'AbortError'){ zegDeel(''); return; } const f = reserve(e); zegDeel('Het deelmenu ging niet open' + f + '. Tik op Kopieer de link en plak hem in een bericht.'); });
+    return;
   }
-  try { await navigator.clipboard.writeText(url); zeg('De link is gekopieerd. Plak hem in een bericht.'); }
-  catch (e){ zeg('Kopieer deze link en stuur hem door.'); }
+  const f = reserve(); zegDeel('Tik op Kopieer de link en plak hem in een bericht.' + f);
 }
+$('kopieer').addEventListener('click', () => {
+  const url = $('deelLink').textContent;
+  const klaar = () => zegDeel('De link is gekopieerd. Plak hem in een bericht.');
+  const handmatig = () => { const r = document.createRange(); r.selectNodeContents($('deelLink')); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); zegDeel('Kopiëren lukte niet vanzelf. De link is geselecteerd: houd hem ingedrukt en kies Kopieer.'); };
+  try { navigator.clipboard.writeText(url).then(klaar, () => { try { if (document.execCommand('copy')) { klaar(); return; } } catch (x) {} handmatig(); }); }
+  catch (e){ handmatig(); }
+});
 $('deel').addEventListener('click', deel);
 
 function uitLink(){
