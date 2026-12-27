@@ -1,0 +1,110 @@
+/* De eenvoudige versie: vier menupunten, veel wit, één ding tegelijk */
+.wrap{max-width:980px}
+.home section{margin-top:96px}
+.kopmenu{display:flex;align-items:center;gap:20px;padding:16px 0}
+.vier{display:flex;gap:6px;margin-left:auto}
+.vier a{font:700 18px "Comic Relief",cursive;color:var(--ink);text-decoration:none;min-height:44px;display:inline-flex;align-items:center;padding:0 13px;border-radius:999px;white-space:nowrap}
+.vier a:hover{background:#f6f1fb}.vier a[aria-current]{background:#ece4f6}
+.home .knop.vol.luister{background:#a9dcd6!important}
+
+.herkenje ul{list-style:none;margin:20px 0 26px;padding:0}
+.herkenje li{font:700 clamp(21px,3vw,27px)/1.35 "Comic Relief",cursive;padding:13px 0;border-bottom:2px dashed #ddd2ec;max-width:30em}
+.kern{font-size:21px;font-weight:700;max-width:32em;margin:0}
+#kies{scroll-margin-top:12px}
+.wereld{margin-top:0}
+.wereld .plek{position:absolute;transform:translate(-50%,0);z-index:2;text-align:center;text-decoration:none;color:var(--ink);background:#fffdf8;border:2.5px solid #7d7390;border-radius:20px;padding:7px 18px 9px;min-height:44px;white-space:nowrap}
+.wereld .plek::before{content:"";position:absolute;left:50%;bottom:50%;width:clamp(150px,20vw,330px);height:clamp(120px,16vw,250px);transform:translateX(-50%)}
+.wereld .plek:hover,.wereld .plek:focus-visible{background:#a9dcd6}
+.wereld .plek b{display:block;font:700 clamp(17px,1.7vw,24px)/1.15 "Comic Relief",cursive}
+.wereld .plek span{display:block;font-size:clamp(14px,1.15vw,17px);line-height:1.25}
+.weken.drie span{font-size:18px}
+.begin{display:grid;grid-template-columns:190px minmax(0,1fr);gap:40px;align-items:center;background:#e2f3f0;border-radius:32px;padding:44px 48px}
+.begin>img{width:100%}.begin p{font-size:19px;max-width:34em}.begin .school{font-size:17px;margin:24px 0 0}
+
+.rij{list-style:none;margin:26px 0 0;padding:0}
+.rij li{display:grid;grid-template-columns:130px minmax(0,1fr);gap:28px;align-items:center;position:relative;padding:24px 0;border-bottom:2px dashed #ddd2ec}
+.rij li:last-child{border:0}
+.rij img{width:130px;height:130px;object-fit:contain}
+.rij h2{font-size:32px}.rij h2 a{text-decoration-color:#b9a5da;text-underline-offset:6px}.rij h2 a::after{content:"";position:absolute;inset:0}
+.rij p{font-size:18px;margin:6px 0 0;max-width:32em}
+.stuk h2{font-size:26px}.stuk p{margin:4px 0 0}
+
+/* themapagina: verhaaltje, liedje, oefening, en één knop voor de ouder */
+.themakop{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:28px;align-items:center;padding:22px 0 0}
+.themakop img{width:210px}.themakop .intro{font-size:21px}
+.home .themakop+section{margin-top:36px}
+.home .pakje{border:0;box-shadow:none;border-radius:26px}
+.home .pakje>button{padding:16px 22px}.home .pakje .open{border:0;font-size:17px;padding:8px 18px}
+.pakje .wat{font-size:26px}.pakje .wie{font-size:16px}
+.home .pakje .binnen{border:0;padding:22px 26px;font-size:18px}
+.pakje .binnen h3{font-size:23px;margin-top:26px}.pakje .binnen>h3:first-child{margin-top:0}
+.home .ouderdeel{margin-top:56px}
+.slotzin{font-size:26px;margin:64px 0 0}.slotzin+.zorg{margin-top:10px}
+.keus{margin-bottom:16px}.keus button{min-height:44px}
+
+/* spanningsmeter */
+.meten{scroll-margin-top:12px}
+.meetrij{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:44px;align-items:center;margin-top:20px}
+.meter{--kk:#2f9e44;display:grid;grid-template-columns:100px minmax(0,1fr);grid-template-rows:repeat(5,60px) 104px;column-gap:18px}
+.buis{grid-column:1;grid-row:1/6;justify-self:center;width:42px;margin-bottom:-14px;position:relative;background:#fff;border:4px solid #4f475c;border-bottom:0;border-radius:22px 22px 0 0;filter:url(#krijt)}
+#kwik{position:absolute;left:6px;right:6px;bottom:0;height:8%;border-radius:12px 12px 0 0;background:var(--kk);transition:height .7s cubic-bezier(.3,1.3,.5,1),background .4s}
+.bol{grid-column:1;grid-row:6;width:100px;height:100px;padding:6px;border-radius:50%;border:4px solid #4f475c;background:var(--kk);filter:url(#krijt);transition:background .4s;z-index:1}
+.bol img{width:100%;height:100%;border-radius:50%;background:#fff;object-fit:contain;mix-blend-mode:normal;display:block}
+.meter button{grid-column:2;margin:4px 0;border:0;border-radius:999px;background:var(--k);color:#fff;font:700 20px "Comic Relief",cursive;text-align:left;padding:0 24px;cursor:pointer}
+.meter button.licht{color:var(--ink)}.meter button[aria-pressed=true]{outline:4px solid var(--ink);outline-offset:2px}
+.uitslag{min-height:180px;align-content:center}.uitslag h3{font-size:32px;margin-bottom:8px}.uitslag p{font-size:19px}.uitslag .hand{font-size:22px;color:var(--sub)}
+.helpt b{display:block;font:700 21px "Comic Relief",cursive}
+
+/* regenboog */
+.regenkop{text-align:center;padding-top:20px}.regenkop .intro{margin:12px auto 0;font-size:21px}
+.boog{display:block;width:100%;max-width:760px;margin:18px auto 0;overflow:visible}
+.band{cursor:pointer;transition:opacity .25s}.band:focus{outline:none}
+.band .vlak{filter:url(#krijt)}.band:hover .vlak,.band:focus-visible .vlak{stroke:var(--ink);stroke-width:3}
+.band text{font:700 22px "Comic Relief",cursive;fill:#2b2733;pointer-events:none}
+.gekozen .band{opacity:.35}.gekozen .band[aria-pressed=true]{opacity:1}
+.tikhint{text-align:center;font-size:24px;margin:22px 0 0}
+#gevoel{scroll-margin-top:12px;margin-top:28px;min-height:60px}
+.gevoelkop{display:grid;grid-template-columns:120px minmax(0,1fr);gap:22px;align-items:center;border-bottom:8px solid var(--k);padding-bottom:16px;margin-bottom:22px}
+.gevoelkop img{width:120px;height:120px;object-fit:contain}.gevoelkop h2{font-size:38px}.gevoelkop p{font-size:19px;margin:4px 0 0}
+.breedvideo{display:block;width:100%;aspect-ratio:16/9;border-radius:16px;background:#f7def2}
+.stapel{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin:6px 0 20px}
+.flip{position:relative;aspect-ratio:1;border:0;padding:0;background:none;cursor:pointer;perspective:1200px;font:inherit;color:var(--ink);text-align:left}
+.flipb{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,.7,.2,1)}
+.flip[aria-pressed=true] .flipb{transform:rotateY(180deg)}
+.kz{position:absolute;inset:0;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:6px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:auto;font-size:16px;line-height:1.4}
+.kz b{font-family:"Comic Relief",cursive;font-size:17px}.kz.voor{background:var(--roze)}.kz.voor b{font-size:23px;line-height:1.25}
+.kz.achter{background:#f6f1fb;transform:rotateY(180deg)}
+@media(prefers-reduced-motion:reduce){.flipb{transition:none}}
+
+/* masker */
+.kies{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:520px;margin:0 0 18px}
+.kies button{font:inherit;color:var(--ink);background:#f6f1fb;border:3px solid transparent;border-radius:20px;padding:10px 8px 12px;cursor:pointer}
+.kies button[aria-pressed=true]{border-color:#4a7f79;background:#e2f3f0}
+.kies img{width:100%;max-width:130px;aspect-ratio:300/315;object-fit:contain;display:block;margin:0 auto 4px}.kies b{font:700 18px/1.2 "Comic Relief",cursive}
+.binnen .liedvideo{margin-left:0}
+.plekken{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.plekken button{font:inherit;font-size:16px;color:var(--ink);background:#fff;border:2px solid #cdbfe3;border-radius:999px;min-height:44px;padding:0 15px;cursor:pointer}
+.plekken button[aria-pressed=true]{background:#d9ecdb;border-color:#4a7f79}
+
+@media(max-width:760px){
+ .home section{margin-top:72px}
+ .kopmenu{flex-wrap:wrap;gap:8px 10px;padding:12px 0}.merk img{height:42px}.kopmenu .rustig{margin-left:auto;padding:0 12px}
+ .vier{order:3;width:100%;margin:0;justify-content:space-between;gap:0}.vier a{font-size:clamp(14.5px,4.2vw,17px);padding:0 8px}
+ .wereld{aspect-ratio:750/1330}.wereld .plek{padding:5px 12px 7px}.wereld .plek::before{width:44vw;height:36vw}
+ .begin{grid-template-columns:1fr;gap:8px;padding:28px 22px}.begin>img{width:120px}
+ .rij li{grid-template-columns:84px minmax(0,1fr);gap:16px;padding:18px 0}.rij img{width:84px;height:84px}.rij h2{font-size:25px}.rij p{font-size:17px}
+ .themakop{grid-template-columns:minmax(0,1fr) 104px;gap:12px;align-items:start}.themakop img{width:104px}.themakop .intro{font-size:18px}
+ .home .pakje>button{grid-template-columns:62px minmax(0,1fr) auto;padding:12px 14px;gap:12px}.pakje>button img{width:62px;height:62px}.pakje .wat{font-size:21px}.home .pakje .open{grid-column:auto;font-size:15px;padding:7px 13px}
+ .home .pakje .binnen{padding:18px 16px;margin:0 8px 8px;font-size:17px}
+ .meetrij{grid-template-columns:1fr;gap:20px}.uitslag{min-height:0}
+ .band text{font-size:26px}
+ .gevoelkop{grid-template-columns:84px minmax(0,1fr);gap:14px}.gevoelkop img{width:84px;height:84px}.gevoelkop h2{font-size:31px}
+}
+.boog,#gevoel{--rood:#ec8a7c;--oranje:#f4ae68;--geelk:#f5d160;--groen:#93cd96;--blauw:#86b3e2;--violet:#b496d8}
+.begin h2{margin-bottom:12px}
+@media(max-width:760px){
+ .wereld{margin-top:-34px}.begin .knop{padding:0 18px;font-size:17px}
+ .meter{column-gap:12px;grid-template-columns:96px minmax(0,1fr)}.meter button{font-size:18px;padding:0 16px;white-space:nowrap}
+ .stuk{grid-template-columns:64px minmax(0,1fr) auto;gap:4px 14px;padding:16px 0;align-items:center}.stuk>img{width:64px;height:64px}.stuk h2{font-size:22px}
+ .stuk .doe{grid-column:auto}.stuk .doe .knop{width:56px;padding:0!important}.stuk .woord{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}

@@ -1,5 +1,7 @@
 # Bijzondere Breintjes
 
+> **Sinds 27 december 2026** is dit de eenvoudige website: `index.html`, `themas.html`, vier themapagina's (`emoties`, `overprikkeling`, `rouw`, `masker`), `luisteren`, `voor-ouders`, `voor-scholen`, `over-ons` en `contact`. Teksten staan gewoon in de html. `neurie.html` en `maskerkompas.html` komen van de vorige site en werken nog. De uitleg hieronder (met `inhoud.js`) hoort bij de vorige site; die staat compleet in de branch `oud-2026-12-27`. Het contactformulier loopt via Netlify (project brilliant-nougat-001b59).
+
 De website van Bijzondere Breintjes: liedjes, verhaaltjes, rustmomenten, oefeningen, knutsels, filmpjes en tekeningen voor kinderen van 3 tot 8 jaar.
 
 Het is een gewone, losse website. Er is niets te installeren en er hoeft niets "gebouwd" te worden.
