@@ -74,7 +74,7 @@ const G=[
   start:"Toen ik klein was, was ik bang voor …",
   vragen:["Waar voel jij bang in je lijf?","Wat maakt je weer een beetje veilig?","Wie kun je roepen als je bang bent?"]}
 ];
-const LIED = { rood:["boos","Boos"], geel:["schijn","Schijn"], groen:["storm","Kalmeer mijn storm"], blauw:["druppel","Druppel"] };
+const LIED = { rood:["lied-boos","Boos"], geel:["lied-schijn","Schijn"], groen:["lied-storm","Kalmeer mijn storm"], blauw:["lied-druppel","Druppel"], paars:["hallo-hallo","Hallo hallo"] };
 const banden = document.getElementById("banden"), vak = document.getElementById("gevoel"), praten = document.getElementById("praten");
 const cx = 320, cy = 335, R = 312, B = 38;
 banden.innerHTML = G.map((g, i) => {
@@ -91,7 +91,7 @@ const verhaal = g => g.id === "rood"
 const TITEL = { geel:"De pannenkoek", groen:"In het gras", blauw:"Bij het hek", paars:"De schaduw op de muur" };
 const oefening = g => { const t = g.oefening.match(/<h3>(.*?)<\/h3>/)[1], rest = g.oefening.replace(/<h3>.*?<\/h3>/, "");
   return pakje(3, "c-blauw", "meditatie", "Oefening", g.audioOef ? "Wat doe jij als je boos bent?" : t, g.audioOef ? `<p class="stil">Luister en doe mee. Meedoen mag, kijken ook.</p><audio controls preload="none" src="${g.audioOef}"></audio>${zelf("<p><b>" + t + "</b></p>" + rest)}` : rest); };
-const lied = g => LIED[g.id] ? pakje(2, "c-geel", "zingen", "Liedje", LIED[g.id][1], `<p>Zing en beweeg mee. Alleen luisteren mag ook.</p><audio controls preload="none" src="audio/lied-${LIED[g.id][0]}.mp3"></audio>`) : "";
+const lied = g => LIED[g.id] ? pakje(2, "c-geel", "zingen", "Liedje", LIED[g.id][1], `<p>Zing en beweeg mee. Alleen luisteren mag ook.</p><audio controls preload="none" src="audio/${LIED[g.id][0]}.mp3"></audio>`) : "";
 
 const kaartjes = g => g.kaartjes
   ? `<p>Voorop staat de vraag voor je kind. Tik om het kaartje om te draaien: achterop staat hoe jij begint.</p><div class="stapel">${g.kaartjes.map((c, i) => `<button class="flip" type="button" aria-pressed="false" aria-label="Kaartje ${i + 1}: ${c.v} Tik om om te draaien."><span class="flipb"><span class="kz voor"><b>${c.v}</b>${c.doe ? `<span>${c.doe}</span>` : ""}</span><span class="kz achter"><b>Jij begint</b><span>${c.ouder}</span><b>Tip</b><span>${c.tip}</span></span></span></button>`).join("")}</div>`
