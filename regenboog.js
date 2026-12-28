@@ -74,7 +74,7 @@ const G=[
   start:"Toen ik klein was, was ik bang voor …",
   vragen:["Waar voel jij bang in je lijf?","Wat maakt je weer een beetje veilig?","Wie kun je roepen als je bang bent?"]}
 ];
-const LIED = { rood:["lied-boos","Boos"], geel:["lied-schijn","Schijn"], groen:["lied-storm","Kalmeer mijn storm"], blauw:["lied-druppel","Druppel"], paars:["hallo-hallo","Hallo hallo"] };
+const LIED = { rood:["lied-boos","Boos"], geel:["lied-schijn","Schijn"], groen:["lied-storm","Kalmeer mijn storm"], blauw:["lied-druppel","Druppel"] };
 const banden = document.getElementById("banden"), vak = document.getElementById("gevoel"), praten = document.getElementById("praten");
 const cx = 320, cy = 335, R = 312, B = 38;
 banden.innerHTML = G.map((g, i) => {

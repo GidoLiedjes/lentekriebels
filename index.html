@@ -25,7 +25,7 @@
 <div class="wrap">
 <nav class="kopmenu" aria-label="Menu">
   <a class="merk" href="index.html"><img src="img/logo.webp" alt="Bijzondere Breintjes, naar de beginpagina"></a>
-  <div class="vier"><a href="themas.html">Thema's</a><a href="voor-scholen.html">Voor scholen</a><a href="over-ons.html">Over ons</a></div>
+  <div class="vier"><a href="themas.html">Thema's</a><a href="losse-liedjes.html">Losse liedjes</a><a href="voor-scholen.html"><span class="voor">Voor </span><span class="sch">scholen</span></a><a href="over-ons.html">Over ons</a></div>
   <button class="rustig" id="rustig" type="button" aria-pressed="false" title="Minder kleur en geen beweging"><span class="schuif" aria-hidden="true"></span>Rustig</button>
 </nav>
 <main id="inhoud">
@@ -52,14 +52,13 @@
 
 <section class="kiezen" id="kies" aria-labelledby="k-kies">
   <h2 id="k-kies">Kies wat er nu speelt</h2>
-  <div class="wereld" id="wereld">
-    <canvas aria-hidden="true"></canvas><canvas aria-hidden="true"></canvas>
-    <div class="billie-plek" id="billie-plek"><img id="billie" src="img/los/blij.webp" alt=""></div>
-    <a class="plek" data-plek="emoties" href="emoties.html"><b>Emoties</b><span>Boos, bang, verdrietig of blij</span></a>
-    <a class="plek" data-plek="masker" href="masker.html"><b>Masker op, masker af</b><span>Ik doe alsof</span></a>
-    <a class="plek" data-plek="rouw" href="rouw.html"><b>Rouw</b><span>Ik mis iemand</span></a>
-    <a class="plek" data-plek="overprikkeling" href="overprikkeling.html"><b>Overprikkeling</b><span>Mijn hoofd zit vol</span></a>
-  </div>
+  <ul class="nu">
+    <li><img src="img/boos.webp" alt=""><a href="emoties.html">Emoties</a></li>
+    <li><img src="img/te-veel.webp" alt=""><a href="overprikkeling.html">Overprikkeling</a></li>
+    <li><img src="img/verdrietig.webp" alt=""><a href="rouw.html">Rouw</a></li>
+    <li><img src="img/masker-op.webp" alt=""><a href="masker.html">Masker op, masker af</a></li>
+  </ul>
+  <p class="ooklos">Soms is een liedje gewoon een liedje. <a href="losse-liedjes.html">Luister naar de losse liedjes</a></p>
 </section>
 
 <section aria-labelledby="k-werkt">
@@ -87,6 +86,6 @@
 <script src="site.js"></script>
 <script src="januari.js"></script>
 <script src="wereld.js"></script>
-<script src="kaart.js"></script>
+<script src="heuvel.js"></script>
 </body>
 </html>
