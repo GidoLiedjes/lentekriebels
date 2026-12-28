@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Overprikkeling – Bijzondere Breintjes</title>
-<meta name="description" content="Meet hoe vol je hoofd zit, met een verhaaltje, een liedje en een oefening.">
+<meta name="description" content="Meet hoe vol je hoofd zit en luister naar het liedje.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Comic+Relief:wght@400;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <script>try{if(localStorage.getItem("bb-rustig")==="aan")document.documentElement.setAttribute("data-rustig","aan")}catch(e){}</script>
@@ -15,7 +15,7 @@
 <link rel="icon" href="beeld/icoon-64.png">
 <link rel="apple-touch-icon" href="beeld/icoon-180.png">
 <meta property="og:title" content="Overprikkeling – Bijzondere Breintjes">
-<meta property="og:description" content="Meet hoe vol je hoofd zit, met een verhaaltje, een liedje en een oefening.">
+<meta property="og:description" content="Meet hoe vol je hoofd zit en luister naar het liedje.">
 <meta property="og:image" content="https://www.bijzonderebreintjes.nl/img/deelplaatje.jpg">
 <meta property="og:locale" content="nl_NL">
 </head>
@@ -29,7 +29,7 @@
   <button class="rustig" id="rustig" type="button" aria-pressed="false" title="Minder kleur en geen beweging"><span class="schuif" aria-hidden="true"></span>Rustig</button>
 </nav>
 <main id="inhoud">
-<div class="themakop"><div><h1>Overprikkeling</h1><p class="intro">Als alles te hard, te druk en te fel is.</p></div><img src="img/te-veel.webp" alt="Een breintje dat het even te veel wordt"></div>
+<div class="themakop"><div><h1>Overprikkeling</h1><p class="intro">Als alles te veel is: geluid, drukte, verwachtingen.</p></div><img src="img/te-veel.webp" alt="Een breintje dat het even te veel wordt"></div>
 <section class="meten" id="meten" aria-labelledby="k-meten">
   <h2 id="k-meten">Hoe vol zit jouw hoofd?</h2>
   <p>Tik op de spanningsmeter. Doe het allebei: eerst jij, dan je kind.</p>
@@ -37,58 +37,13 @@
     <div class="meter" id="meter" role="group" aria-label="Spanningsmeter: tik op wat je nu voelt"><div class="buis" aria-hidden="true"><div id="kwik"></div></div><div class="bol" aria-hidden="true"><img id="bolimg" src="img/rustig.webp" alt=""></div></div>
     <div class="uitslag" id="uitslag" role="status"><p class="hand">Tik op wat je nu voelt. Dan zie je hier wat kan helpen.</p></div>
   </div>
-  <div class="samenlied"><button class="knop speel" type="button" data-src="audio/thermometer.mp3" data-plek="plek-lied" aria-label="Luister naar Thermometer"><span class="driehoek" aria-hidden="true"></span><span class="woord">Luister: Thermometer</span></button><div class="speelplek" id="plek-lied"></div></div>
-</section><section class="drie" aria-labelledby="k-drie"><h2 id="k-drie">Daarna samen</h2>
-  <div class="pakje c-roze">
-    <button aria-expanded="false" aria-controls="p2"><img src="img/voorlezen.webp" alt=""><span><span class="wie">Verhaaltje</span><span class="wat">Te vol</span></span><span class="open">Open</span></button>
-    <div class="inhoud" id="p2"><div><div class="binnen"><p class="stil">Lees rustig voor, met kleine pauzes.</p>
-      <p>Billie is op een verjaardag. De muziek staat hard. Iedereen praat door elkaar. Een ballon knalt. <em>Pang!</em></p>
-      <p>Billie houdt haar handen op haar oren. Haar hoofd zit vol. Te vol.</p>
-      <p>Mama ziet het. "Wil je even naar de gang?" Billie knikt.</p>
-      <p>In de gang is het stil. Billie ademt in. En uit. Ze aait haar knuffel. Langzaam wordt haar hoofd wat leger.</p>
-      <p>Na een tijdje gaat Billie terug naar het feest. Ze mag ook nog even in de gang blijven. Allebei is goed.</p>
-      <p class="stil">Billie hoort en ziet heel veel. Dat is soms te veel, en soms een superkracht: zij merkt dingen die anderen missen. Wat is voor jou te veel?</p></div></div></div>
-  </div>
-  <div class="pakje c-geel">
-    <button aria-expanded="false" aria-controls="p3"><img src="img/zingen.webp" alt=""><span><span class="wie">Liedje</span><span class="wat">Overprikkeling</span></span><span class="open">Open</span></button>
-    <div class="inhoud" id="p3"><div><div class="binnen"><p>Luister samen, of zing mee. Stil luisteren mag ook.</p>
-      <audio controls preload="none" src="audio/lied-overprikkeling.mp3"></audio></div></div></div>
-  </div>
-  <div class="pakje c-blauw">
-    <button aria-expanded="false" aria-controls="p4"><img src="img/meditatie.webp" alt=""><span><span class="wie">Oefening</span><span class="wat">De schildpad</span></span><span class="open">Open</span></button>
-    <div class="inhoud" id="p4"><div><div class="binnen"><p class="stil">Ongeveer een minuut. Je kunt het overal doen, ook op school of in de auto.</p>
-      <ol>
-        <li>Kruip in je schild: maak je rug rond en leg je handen over je oren.</li>
-        <li>Doe je ogen dicht, als je wilt.</li>
-        <li>Tel langzaam tot vijf in je schild.</li>
-        <li>Kom heel langzaam weer naar buiten. Eerst je hoofd, dan je handen.</li>
-      </ol></div></div></div>
-  </div>
-</section><section class="ouderdeel" aria-label="Voor jou als ouder">
-  <div class="pakje c-perzik">
-    <button aria-expanded="false" aria-controls="pouder"><img src="img/knuffel.webp" alt=""><span><span class="wie">Samen praten, tips en iets voor jezelf</span><span class="wat">Voor jou als ouder</span></span><span class="open">Open</span></button>
-    <div class="inhoud" id="pouder"><div><div class="binnen"><h3>Vertel dit aan je kind</h3><p>Je brein krijgt de hele dag berichtjes. Geluiden. Licht. Geuren. Het kriebelen van je trui.</p>
-      <p>Bij sommige kinderen komen die berichtjes extra hard binnen. Dan zit je hoofd sneller vol. Dat heet overprikkeld.</p>
-      <p>Dat is niet raar en niet stout. Zo werkt jouw brein. En wie veel merkt, ziet ook dingen die een ander mist.</p><h3>Samen praten</h3><div class="kader"><b>Jij begint.</b> Vertel eerst zelf iets, bijvoorbeeld: "Ik vind het te druk als iedereen tegelijk tegen me praat." Er is geen goed of fout antwoord, en niets zeggen mag ook.</div>
-      <ul>
-        <li>Wat is voor jou te hard, te fel of te druk?</li>
-        <li>Waar is jouw stille plekje?</li>
-        <li>Welk teken kun je mij geven als het te veel wordt?</li>
-      </ul>
-      <h3>Eén klein ding voor deze week</h3>
-      <p><b>Jullie geheime teken.</b> Spreek samen een teken af voor "het wordt me te veel", bijvoorbeeld twee keer in je hand knijpen. Zie je het teken, dan zoeken jullie samen een stiller plekje.</p><h3>Te veel zie je niet altijd</h3>
-      <p>Een overprikkeld kind ziet er niet altijd zo uit. Het ene kind wordt druk of boos, het andere wordt juist stil, of klaagt over buikpijn of hoofdpijn.</p>
-      <p>Prikkels tellen op. Een dag op school, de supermarkt erachteraan en dan nog een verjaardag: het laatste kleine geluid is dan de druppel. Dat zegt niets over jouw opvoeding.</p>
-      <h3>Wat kun je doen?</h3>
-      <ul>
-        <li>Plan na een drukke dag een rustig moment, zonder vragen.</li>
-        <li>Stel vragen over de dag liever later, bijvoorbeeld in bed.</li>
-        <li>Zoek samen uit wat je kind helpt: een koptelefoon, een eigen hoekje, even bewegen.</li>
-      </ul>
-      <div class="kader"><b>En jij?</b> Wanneer zit jouw hoofd vol? Als je dat bij jezelf herkent, zie je het ook sneller bij je kind.</div>
-      <p class="stil">Maak je je zorgen, of gaat het bijna elke dag mis? Praat dan met school, de jeugdarts of de huisarts.</p><h3>Meten: hoe lager, hoe makkelijker</h3><p>Op geel en rood werkt een oefening vaak nog. Op donkerrood lukt denken en luisteren bijna niet meer: dan gaat het eerst om veilig en rustig worden. Praten en goedmaken komt pas als de meter weer op groen staat.</p></div></div></div>
-  </div>
-</section><p class="slotzin hand">Even uit. Dan weer aan.</p>
+</section><section aria-labelledby="k-lied"><h2 id="k-lied">Luister samen</h2>
+<ul class="stukken">
+<li class="stuk"><img src="img/vragen.webp" alt=""><div class="over"><h2>Thermometer</h2><p>Het hele lied van de spanningsmeter.</p></div>
+<div class="doe"><button class="knop vol speel" type="button" data-src="audio/thermometer.mp3" data-plek="plek-0" aria-label="Luister naar Thermometer"><span class="driehoek" aria-hidden="true"></span><span class="woord">Luister</span></button></div><div class="speelplek" id="plek-0"></div></li>
+<li class="stuk"><img src="img/te-veel.webp" alt=""><div class="over"><h2>Overprikkeling</h2><p>Zing mee, of luister alleen.</p></div>
+<div class="doe"><button class="knop vol speel" type="button" data-src="audio/lied-overprikkeling.mp3" data-plek="plek-1" aria-label="Luister naar Overprikkeling"><span class="driehoek" aria-hidden="true"></span><span class="woord">Luister</span></button></div><div class="speelplek" id="plek-1"></div></li>
+</ul></section>
 <p class="zorg">Gemaakt door Nicky (pedagoog en moeder) en Gert. Dit is geen vervanging voor hulp van de huisarts, de jeugdarts of een therapeut.</p>
 </main>
 <footer class="voettekst"><p>Bijzondere Breintjes: liedjes, verhaaltjes en oefeningen voor kinderen van 4 tot 9 jaar, en de ouders die met hen meeleren.</p><p class="voetlinks"><a href="voor-ouders.html">Voor ouders</a><a href="contact.html">Schrijf ons</a></p></footer>
