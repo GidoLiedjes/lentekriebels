@@ -38,7 +38,7 @@ const kies = id => {
   const kop = `<div class="gevoelkop"><img src="img/${g.img}.webp" alt=""><div><h2>${g.gevoel}</h2><p>${g.voelt}</p></div></div>`;
   vak.style.setProperty("--k", g.k);
   vak.innerHTML = id === "oranje"
-    ? kop + `<p>Bij een vol hoofd hoort een eigen thema, met de spanningsmeter.</p><a class="knop vol luister" href="overprikkeling.html">Open Overprikkeling</a>`
+    ? kop + `<p>Bij een vol hoofd hoort een eigen thema.</p><a class="knop vol luister" href="overprikkeling.html">Open Overprikkeling</a>`
     : kop + (id === "rood" ? boos(g) : lied(g, true));
   vak.scrollIntoView({ behavior:document.documentElement.dataset.rustig || matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth", block:"start" });
 };

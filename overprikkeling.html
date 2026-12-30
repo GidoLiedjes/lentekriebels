@@ -4,10 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Overprikkeling – Bijzondere Breintjes</title>
-<meta name="description" content="Meet hoe vol je hoofd zit en luister naar het liedje.">
+<meta name="description" content="Als alles te veel is. Met het liedje en de spanningsmeter.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Comic+Relief:wght@400;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-<script>try{if(localStorage.getItem("bb-rustig")==="aan")document.documentElement.setAttribute("data-rustig","aan")}catch(e){}</script>
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="januari.css">
 <link rel="stylesheet" href="eenvoudig.css">
@@ -15,7 +14,7 @@
 <link rel="icon" href="beeld/icoon-64.png">
 <link rel="apple-touch-icon" href="beeld/icoon-180.png">
 <meta property="og:title" content="Overprikkeling – Bijzondere Breintjes">
-<meta property="og:description" content="Meet hoe vol je hoofd zit en luister naar het liedje.">
+<meta property="og:description" content="Als alles te veel is. Met het liedje en de spanningsmeter.">
 <meta property="og:image" content="https://www.bijzonderebreintjes.nl/img/deelplaatje.jpg">
 <meta property="og:locale" content="nl_NL">
 </head>
@@ -23,36 +22,26 @@
 <a class="spring" href="#inhoud">Ga naar de inhoud</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="krijt" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" result="r"/><feDisplacementMap in="SourceGraphic" in2="r" scale="2.2"/></filter></svg>
 <div class="wrap">
-<nav class="kopmenu" aria-label="Menu">
-  <a class="merk" href="index.html"><img src="img/logo.webp" alt="Bijzondere Breintjes, naar de beginpagina"></a>
-  <div class="vier"><a href="themas.html" aria-current="page">Thema's</a><a href="losse-liedjes.html">Losse liedjes</a><a href="voor-scholen.html"><span class="voor">Voor </span><span class="sch">scholen</span></a><a href="over-ons.html">Over ons</a></div>
-  <button class="rustig" id="rustig" type="button" aria-pressed="false" title="Minder kleur en geen beweging"><span class="schuif" aria-hidden="true"></span>Rustig</button>
+<nav class="kopmenu" aria-label="Bovenaan">
+  <a class="merk" href="index.html"><img class="logobreintje" src="img/logo-breintje.webp" alt=""><img class="logonaam" src="img/logo-naam.webp" alt="Bijzondere Breintjes, naar de beginpagina"></a>
+  <div class="terug"><a href="index.html">← Naar de etalage</a><a href="themas.html">Alle thema's</a></div>
 </nav>
 <main id="inhoud">
-<div class="themakop"><div><h1>Overprikkeling</h1><p class="intro">Als alles te veel is: geluid, drukte, verwachtingen.</p></div><img src="img/te-veel.webp" alt="Een breintje dat het even te veel wordt"></div>
-<section class="meten" id="meten" aria-labelledby="k-meten">
-  <h2 id="k-meten">Hoe vol zit jouw hoofd?</h2>
-  <p>Tik op de spanningsmeter. Doe het allebei: eerst jij, dan je kind.</p>
-  <div class="meetrij">
-    <div class="meter" id="meter" role="group" aria-label="Spanningsmeter: tik op wat je nu voelt"><div class="buis" aria-hidden="true"><div id="kwik"></div></div><div class="bol" aria-hidden="true"><img id="bolimg" src="img/rustig.webp" alt=""></div></div>
-    <div class="uitslag" id="uitslag" role="status"><p class="hand">Tik op wat je nu voelt. Dan zie je hier wat kan helpen.</p></div>
-  </div>
-</section><section aria-labelledby="k-lied"><h2 id="k-lied">Luister samen</h2>
+<div class="themakop"><div><h1>Overprikkeling</h1><p class="intro">Als alles te veel is: geluid, drukte, verwachtingen.</p></div><img src="img/te-veel.webp" alt="Een breintje dat het even te veel wordt"></div><section aria-labelledby="k-lied"><h2 id="k-lied">Luister samen</h2>
 <ul class="stukken">
-<li class="stuk"><img src="img/vragen.webp" alt=""><div class="over"><h2>Thermometer</h2><p>Het hele lied van de spanningsmeter.</p></div>
-<div class="doe"><button class="knop vol speel" type="button" data-src="audio/thermometer.mp3" data-plek="plek-0" aria-label="Luister naar Thermometer"><span class="driehoek" aria-hidden="true"></span><span class="woord">Luister</span></button></div><div class="speelplek" id="plek-0"></div></li>
 <li class="stuk"><img src="img/te-veel.webp" alt=""><div class="over"><h2>Overprikkeling</h2><p>Zing mee, of luister alleen.</p></div>
-<div class="doe"><button class="knop vol speel" type="button" data-src="audio/lied-overprikkeling.mp3" data-plek="plek-1" aria-label="Luister naar Overprikkeling"><span class="driehoek" aria-hidden="true"></span><span class="woord">Luister</span></button></div><div class="speelplek" id="plek-1"></div></li>
-</ul></section><section class="tekst vragen" aria-labelledby="k-vragen"><h2 id="k-vragen">Vragen voor jou als ouder</h2>
+<div class="doe"><button class="knop vol speel" type="button" data-src="audio/lied-overprikkeling.mp3" data-plek="plek-0" aria-label="Luister naar Overprikkeling"><span class="driehoek" aria-hidden="true"></span><span class="woord">Luister</span></button></div><div class="speelplek" id="plek-0"></div></li>
+</ul></section><section class="tekst" aria-labelledby="k-meet"><h2 id="k-meet">Hoe vol zit jouw hoofd?</h2>
+<p>Met de spanningsmeter maken jullie zichtbaar wat er vanbinnen gebeurt, zonder dat je kind er al woorden voor hoeft te hebben.</p>
+<p><a class="knop vol luister" href="tools.html#meten">Open de spanningsmeter</a></p></section>
+<section class="tekst vragen" aria-labelledby="k-vragen"><h2 id="k-vragen">Vragen voor jou als ouder</h2>
 <ul><li>Wat raakt dit in mij?</li><li>Wat deed ik al goed?</li><li>Wat wil ik anders doen?</li></ul></section>
 
 <p class="zorg">Gemaakt door Nicky (pedagoog en moeder) en Gert. Dit is geen vervanging voor hulp van de huisarts, de jeugdarts of een therapeut.</p>
 </main>
-<footer class="voettekst"><p>Bijzondere Breintjes: liedjes, verhaaltjes en oefeningen voor kinderen van 4 tot 9 jaar, en de ouders die met hen meeleren.</p><p class="voetlinks"><a href="voor-ouders.html">Voor ouders</a><a href="contact.html">Schrijf ons</a></p></footer>
+<footer class="voettekst"><p>Bijzondere Breintjes: liedjes, verhaaltjes en oefeningen voor kinderen van 4 tot 9 jaar, en de ouders die met hen meeleren.</p><p class="voetlinks"><a href="over-ons.html">Over ons</a><a href="voor-ouders.html">Zo werken wij</a><a href="contact.html">Schrijf ons</a></p></footer>
 </div>
-<script src="site.js"></script>
 <script src="januari.js"></script>
 <script src="thema.js"></script>
-<script src="meter.js"></script>
 </body>
 </html>

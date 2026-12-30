@@ -7,7 +7,6 @@
 <meta name="description" content="Liedjes, verhaaltjes en oefeningen voor kinderen van 4 tot 9 jaar, en de ouders die met hen meeleren.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Comic+Relief:wght@400;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-<script>try{if(localStorage.getItem("bb-rustig")==="aan")document.documentElement.setAttribute("data-rustig","aan")}catch(e){}</script>
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="januari.css">
 <link rel="stylesheet" href="eenvoudig.css">
@@ -23,76 +22,28 @@
 <a class="spring" href="#inhoud">Ga naar de inhoud</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="krijt" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" result="r"/><feDisplacementMap in="SourceGraphic" in2="r" scale="2.2"/></filter></svg>
 <div class="wrap">
-<nav class="kopmenu" aria-label="Menu">
-  <a class="merk" href="index.html"><img src="img/logo.webp" alt="Bijzondere Breintjes, naar de beginpagina"></a>
-  <div class="vier"><a href="themas.html">Thema's</a><a href="losse-liedjes.html">Losse liedjes</a><a href="voor-scholen.html"><span class="voor">Voor </span><span class="sch">scholen</span></a><a href="over-ons.html">Over ons</a></div>
-  <button class="rustig" id="rustig" type="button" aria-pressed="false" title="Minder kleur en geen beweging"><span class="schuif" aria-hidden="true"></span>Rustig</button>
+<nav class="kopmenu uithang" aria-label="Bovenaan">
+  <a class="merk" href="index.html"><img class="logobreintje" src="img/logo-breintje.webp" alt=""><img class="logonaam" src="img/logo-naam.webp" alt="Bijzondere Breintjes, naar de beginpagina"></a>
 </nav>
 <main id="inhoud">
-<div class="land">
-  <div>
+<div class="winkel" id="winkel">
+  <svg class="luifel" viewBox="0 0 960 100" aria-hidden="true"><g stroke="#4f475c" stroke-width="3" filter="url(#krijt)"><path d="M0 6h60v62a30 26 0 0 1-60 0z" fill="#a9dcd6"/><path d="M60 6h60v62a30 26 0 0 1-60 0z" fill="#fffdf8"/><path d="M120 6h60v62a30 26 0 0 1-60 0z" fill="#f7cfdb"/><path d="M180 6h60v62a30 26 0 0 1-60 0z" fill="#fffdf8"/><path d="M240 6h60v62a30 26 0 0 1-60 0z" fill="#f8dc8b"/><path d="M300 6h60v62a30 26 0 0 1-60 0z" fill="#fffdf8"/><path d="M360 6h60v62a30 26 0 0 1-60 0z" fill="#cfbfe8"/><path d="M420 6h60v62a30 26 0 0 1-60 0z" fill="#fffdf8"/><path d="M480 6h60v62a30 26 0 0 1-60 0z" fill="#a9dcd6"/><path d="M540 6h60v62a30 26 0 0 1-60 0z" fill="#fffdf8"/><path d="M600 6h60v62a30 26 0 0 1-60 0z" fill="#f7cfdb"/><path d="M660 6h60v62a30 26 0 0 1-60 0z" fill="#fffdf8"/><path d="M720 6h60v62a30 26 0 0 1-60 0z" fill="#f8dc8b"/><path d="M780 6h60v62a30 26 0 0 1-60 0z" fill="#fffdf8"/><path d="M840 6h60v62a30 26 0 0 1-60 0z" fill="#cfbfe8"/><path d="M900 6h60v62a30 26 0 0 1-60 0z" fill="#fffdf8"/></g></svg>
+  <div class="binnenin">
     <h1>In een wereld vol prikkels mag jouw kind zacht landen.</h1>
-    <p>Met liedjes, verhaaltjes en oefeningen helpen we gezinnen vertragen, gevoelens begrijpen en weer plezier maken samen.</p>
-    <p class="voorwie">Voor kinderen van 4 tot 9 jaar en de ouders die met hen meeleren.</p>
-    <div class="knoppen"><a class="knop vol luister" href="#kies">Kies een thema</a></div>
+    <p>Sommige breintjes werken anders. En soms is het gewoon veel: te veel geluid, te veel moeten, te weinig tijd om te landen.</p>
+    <p>Met liedjes, verhaaltjes en oefeningen helpen we gezinnen vertragen, gevoelens begrijpen en weer plezier maken samen. Voor kinderen van 4 tot 9 jaar. En voor jou, want je kind leert het meest van wat jij voordoet.</p>
+    <ul class="plank">
+      <li><img src="img/knuffel.webp" alt=""><div><a href="themas.html">Thema's</a><p>Wat speelt er nu bij jullie?</p></div></li>
+      <li><img src="img/vragen.webp" alt=""><div><a href="tools.html">Tools</a><p>Hoe vol zit jouw hoofd?</p></div></li>
+      <li><img src="img/zingen.webp" alt=""><div><a href="losse-liedjes.html">Losse liedjes</a><p>Zing je mee?</p></div></li>
+      <li><img src="img/lisa.webp" alt=""><div><a href="voor-scholen.html">Voor scholen</a><p>Ook in de klas mag het zachter.</p></div></li>
+    </ul>
   </div>
-  <div class="landplek" aria-hidden="true"><canvas id="landheuvel"></canvas><img src="img/los/rustig.webp" alt=""></div>
 </div>
-
-<section class="herkenje" aria-labelledby="k-herken">
-  <h2 id="k-herken">Herken je dit?</h2>
-  <ul>
-    <li>Boos om iets kleins. Bang voor iets groots.</li>
-    <li>Een hoofd dat vol zit. Alles komt eruit, of het wordt juist stil.</li>
-    <li>Verdriet, omdat je kind iemand mist.</li>
-    <li>Een hoofd dat maar niet stopt, ook niet als het tijd is om te slapen.</li>
-  </ul>
-  <p class="kern">Dat betekent niet dat er iets mis is met je kind. En ook niet met jou.</p>
-</section>
-
-<section class="kiezen" id="kies" aria-labelledby="k-kies">
-  <h2 id="k-kies">Kies wat er nu speelt</h2>
-  <ul class="nu">
-    <li><img src="img/boos.webp" alt=""><a href="emoties.html">Emoties</a></li>
-    <li><img src="img/te-veel.webp" alt=""><a href="overprikkeling.html">Overprikkeling</a></li>
-    <li><img src="img/verdrietig.webp" alt=""><a href="rouw.html">Rouw</a></li>
-    <li><img src="img/masker-op.webp" alt=""><a href="masker.html">Masker op, masker af</a></li>
-  </ul>
-  <p class="ooklos">We hebben ook losse liedjes, over dingen die net zo belangrijk zijn. <a href="losse-liedjes.html">Luister naar de losse liedjes</a></p>
-</section>
-
-<section class="tekst samen" aria-labelledby="k-ouder">
-  <h2 id="k-ouder">Jij leert mee. En dat is precies de bedoeling.</h2>
-  <p>Sommige breintjes werken anders. En eerlijk: er wordt ook veel verwacht, van kinderen én van ouders. Veel kinderen zijn overprikkeld. Veel ouders zijn oververmoeid en ook overprikkeld.</p>
-  <p>Je kind leert het meest van wat jij voordoet. Niet van een ouder die alles perfect doet, maar van een ouder die laat zien: ik voel dit ook, en ik weet wat mij helpt.</p>
-  <p><a class="knop" href="voor-ouders.html">Lees verder voor ouders</a></p>
-</section>
-
-<section aria-labelledby="k-werkt">
-  <h2 id="k-werkt">Eerst landen. Dan begrijpen. Dan samen doen.</h2>
-  <ol class="weken drie">
-    <li><b>Herkennen</b><span>Hoe vol is het hoofd van je kind? En hoe vol is dat van jou? Met de spanningsmeter maken jullie dat zichtbaar.</span></li>
-    <li><b>Begrijpen</b><span>In een verhaaltje herkent je kind zichzelf. Zo wordt “ik ben boos” iets waar je samen naar kunt kijken.</span></li>
-    <li><b>Samen doen</b><span>Met een liedje en een oefening oefenen jullie wat helpt. Niet als lesje dat af moet, maar als moment samen.</span></li>
-  </ol>
-</section>
-
-<section class="begin" aria-labelledby="k-begin">
-  <img src="img/blij.webp" alt="">
-  <div>
-    <h2 id="k-begin">Begin klein. Begin samen.</h2>
-    <p>Je hoeft niet alles tegelijk te veranderen. Meet samen hoe vol het hoofd zit en luister daarna één liedje. Gratis, en je hoeft je niet aan te melden.</p>
-    <a class="knop vol luister" href="overprikkeling.html#meten">Begin met de spanningsmeter</a>
-    <p class="school">Werk je op een school? Ook in de klas mag het zachter. <a href="voor-scholen.html">Lees verder voor scholen</a></p>
-  </div>
-</section>
 
 </main>
-<footer class="voettekst"><p>Bijzondere Breintjes: liedjes, verhaaltjes en oefeningen voor kinderen van 4 tot 9 jaar, en de ouders die met hen meeleren.</p><p class="voetlinks"><a href="voor-ouders.html">Voor ouders</a><a href="contact.html">Schrijf ons</a></p></footer>
+<footer class="voettekst thuis"><p class="voetlinks"><a href="over-ons.html">Over ons</a><a href="voor-ouders.html">Zo werken wij</a><a href="contact.html">Schrijf ons</a></p></footer>
 </div>
-<script src="site.js"></script>
 <script src="januari.js"></script>
-<script src="wereld.js"></script>
-<script src="heuvel.js"></script>
 </body>
 </html>
