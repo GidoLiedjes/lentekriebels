@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Het weer in mijn hoofd – Bijzondere Breintjes</title>
+<meta name="description" content="Kies het weer dat bij je past en luister naar het liedje erbij.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Comic+Relief:wght@400;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tool.css">
+<link rel="canonical" href="https://www.bijzonderebreintjes.nl/weer.html">
+<link rel="icon" href="beeld/icoon-64.png">
+<link rel="apple-touch-icon" href="beeld/icoon-180.png">
+<meta property="og:title" content="Het weer in mijn hoofd – Bijzondere Breintjes">
+<meta property="og:description" content="Kies het weer dat bij je past en luister naar het liedje erbij.">
+<meta property="og:image" content="https://www.bijzonderebreintjes.nl/img/deelplaatje.jpg">
+<meta property="og:locale" content="nl_NL">
+</head>
+<body class="toolpagina">
+<div class="schil"><a class="spring" href="#inhoud">Ga naar de inhoud</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="krijt" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" result="r"/><feDisplacementMap in="SourceGraphic" in2="r" scale="2.2"/></filter></svg>
+<nav class="kopmenu" aria-label="Bovenaan">
+  <a class="merk" href="index.html"><img class="logobreintje" src="img/logo-breintje.webp" alt=""><img class="logonaam" src="img/logo-naam.webp" alt="Bijzondere Breintjes, naar de beginpagina"></a>
+  <div class="terug"><a href="index.html">← Naar de etalage</a><a href="tools.html">Alle tools</a></div>
+</nav></div>
+<style>
+/* De lucht achter de kaarten verandert mee met het weer dat je kiest. Boven en onder blijft het wit. */
+:root{color-scheme:light;--sky-top:#e3f0fa;--sky-bottom:#fdf3dc;--on-sky:#2b2733;--ink-soft:#625c6e;--accent:#a9dcd6}
+.lucht{position:relative;isolation:isolate;padding:30px 20px 48px;background:linear-gradient(var(--sky-top),var(--sky-bottom));overflow:clip}
+#sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+.weer,.weer *{box-sizing:border-box}
+.weer{max-width:980px;margin:0 auto;display:grid;gap:24px;font:18px/1.5 "DM Sans",sans-serif;color:var(--ink)}
+.weer header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}
+body.toolpagina .weer header h1{margin:0;color:var(--on-sky);text-wrap:balance}
+.weer h2,.weer h3{margin:0}
+.card,.choice{position:relative;isolation:isolate;background:none;border:0}
+.card::before,.choice::before{content:"";position:absolute;inset:0;z-index:-1;background:#fff;border:3px solid #4f475c;border-radius:24px;filter:url(#krijt)}
+.card{padding:20px 22px}
+.opener{display:flex;gap:14px;align-items:center;max-width:350px}.opener p{margin:0;font-size:16px;color:var(--ink-soft)}
+.opener strong,.song strong{display:block;font:700 21px/1.2 "Comic Relief",cursive;color:var(--ink)}
+.play{flex:none;width:58px;height:58px;border-radius:50%;border:0;cursor:pointer;background:var(--accent);color:var(--ink);display:grid;place-items:center}
+.play:hover{background:#8fcfc8}.play svg{width:24px;height:24px;fill:currentColor}.play .pause{display:none}.play.on .pause{display:block}.play.on .tri{display:none}
+.weer button:focus-visible{outline:4px solid #7c3fc0;outline-offset:3px}
+.choices{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.choice{width:100%;cursor:pointer;color:var(--ink);padding:14px 6px 12px;display:grid;justify-items:center;gap:4px;transition:transform .15s}
+.choice:hover{transform:translateY(-4px)}.choice svg{width:80px;height:80px;filter:url(#krijt)}.choice span{font:700 19px/1.2 "Comic Relief",cursive}
+.choice[aria-pressed="true"]::before{background:#ece4f6;border-width:6px;border-color:#7c3fc0}
+.detail{display:grid;grid-template-columns:auto minmax(0,1fr);gap:26px;align-items:center;padding:26px}
+.detail .big svg{width:150px;height:150px;display:block;filter:url(#krijt)}.detail h2{font-size:clamp(26px,4vw,36px);line-height:1.15;margin:0 0 6px;text-wrap:balance}
+.detail .feel{font-size:20px;margin:0 0 14px;max-width:34ch}
+.help{background:#fdf3dc;border-radius:16px;padding:12px 16px;margin:0 0 16px;max-width:46ch}.help b{display:block;font:700 19px "Comic Relief",cursive}
+.song{display:flex;gap:14px;align-items:center}.song p{margin:0;color:var(--ink-soft);font-size:16px}
+.bar{display:block;height:8px;width:min(220px,50vw);background:#e8e2ee;border-radius:8px;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:#4a7f79}
+.ending{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.ending h3{font-size:22px;line-height:1.2;margin:0 0 6px}.ending p,.grown li{margin:0;color:var(--ink-soft);font-size:17px}
+.again{display:flex;gap:14px;align-items:center}.grown ul{margin:6px 0 0;padding-left:1.1em}
+@media(max-width:760px){.weer header,.ending,.detail{grid-template-columns:minmax(0,1fr)}.opener{max-width:none}.choices{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.choice svg{width:68px;height:68px}.choice span{font-size:16px}.detail{padding:20px;gap:12px}.detail .big svg{width:104px;height:104px}.lucht{padding:22px 16px 36px}}
+@media(prefers-reduced-motion:reduce){.choice{transition:none}}
+</style>
+<main id="inhoud" class="lucht"><canvas id="sky" aria-hidden="true"></canvas><div class="weer">
+  <header>
+    <div>
+      <h1>Hoe is het weer in jouw hoofd?</h1>
+    </div>
+    <div class="card opener">
+      <button class="play" data-track="thermometer" aria-label="Speel het liedje Thermometer"></button>
+      <p><strong>Thermometer</strong>Eerst even meten. Luister en voel hoe het vanbinnen is.</p>
+    </div>
+  </header>
+
+  <ul class="choices" id="choices"></ul>
+
+  <section class="card detail" id="detail" aria-live="polite"></section>
+
+  <div class="ending">
+    <div class="card again">
+      <button class="play" data-track="ik-ben-ik" aria-label="Speel het liedje Ik ben ik en jij bent jij"></button>
+      <div>
+        <h3>Ik ben ik en jij bent jij</h3>
+        <p>Bij jou regent het, bij mij schijnt de zon. Dat mag allebei. Kijk straks nog eens: is jouw weer veranderd?</p>
+      </div>
+    </div>
+    <div class="card grown">
+      <h3>Voor grote mensen</h3>
+      <ul>
+        <li>Er bestaat geen slecht weer. Elk weer mag er zijn.</li>
+        <li>Het kind kiest zelf. Uitleggen hoeft niet.</li>
+        <li>Doe mee en kies ook jouw eigen weer.</li>
+      </ul>
+    </div>
+  </div>
+</div></main>
+<script>
+{
+// ---------- content ----------
+const SUN='<circle cx="50" cy="50" r="20" fill="#ffc93c"/><g stroke="#ffc93c" stroke-width="7" stroke-linecap="round"><path d="M50 8v12M50 80v12M8 50h12M80 50h12M20 20l9 9M71 71l9 9M80 20l-9 9M29 71l-9 9"/></g><circle cx="43" cy="47" r="2.6" fill="#22304a"/><circle cx="57" cy="47" r="2.6" fill="#22304a"/><path d="M42 55q8 8 16 0" fill="none" stroke="#22304a" stroke-width="3" stroke-linecap="round"/>';
+const cloud=(c,y=0)=>`<g transform="translate(0 ${y})"><circle cx="34" cy="50" r="16" fill="${c}"/><circle cx="52" cy="40" r="20" fill="${c}"/><circle cx="70" cy="52" r="14" fill="${c}"/><rect x="22" y="48" width="60" height="18" rx="9" fill="${c}"/></g>`;
+const W = {
+  zon:{name:'Zonnetje', sky:['#58b8f0','#ffe7a0'], on:'#16304f', icon:SUN,
+    title:'Bij mij schijnt de zon', feel:'Ik voel me fijn. Ik heb er zin in!',
+    help:'Deel je zon. Geef iemand een lach of een high five.', track:'lied-schijn', song:'Schijn'},
+  wolk:{name:'Wolkjes', sky:['#9dbfd6','#e9f0f4'], on:'#22304a',
+    icon:'<circle cx="66" cy="34" r="16" fill="#ffc93c"/>'+cloud('#cfdfee',8)+'<circle cx="46" cy="60" r="2.4" fill="#22304a"/><circle cx="60" cy="60" r="2.4" fill="#22304a"/><path d="M47 68h12" stroke="#22304a" stroke-width="3" stroke-linecap="round"/>',
+    title:'Er hangen wolkjes', feel:'Het gaat wel. Maar er zit iets in de weg.',
+    help:'Vertel of teken wat er zit. Je hoeft niet altijd blij te zijn.', track:'niet-altijd-blij', song:'Ik hoef niet altijd blij te zijn'},
+  regen:{name:'Regen', sky:['#55789a','#aebfcd'], on:'#fff',
+    icon:cloud('#dfe7ee',-10)+'<g fill="#4aa3e8"><path d="M34 66q-6 9 0 12q6-3 0-12zM52 72q-6 9 0 12q6-3 0-12zM70 66q-6 9 0 12q6-3 0-12z"/></g><circle cx="46" cy="42" r="2.4" fill="#22304a"/><circle cx="60" cy="42" r="2.4" fill="#22304a"/><path d="M46 52q7-6 14 0" fill="none" stroke="#22304a" stroke-width="3" stroke-linecap="round"/>',
+    title:'Het regent vanbinnen', feel:'Ik ben verdrietig of moe. Het drupt in mijn hoofd.',
+    help:'Zoek een knuffel of een rustig plekje. Huilen mag.', track:'lied-druppel', song:'Druppel'},
+  storm:{name:'Storm', sky:['#3f6470','#a7c0b4'], on:'#fff',
+    icon:'<g fill="none" stroke="#5aa7b8" stroke-width="7" stroke-linecap="round"><path d="M12 36h46a10 10 0 1 0-10-10"/><path d="M12 52h64a11 11 0 1 1-11 11"/><path d="M12 68h30a8 8 0 1 1-8 8"/></g><ellipse cx="80" cy="34" rx="7" ry="4" fill="#e59a3a" transform="rotate(-30 80 34)"/>',
+    title:'Het stormt in mijn hoofd', feel:'Alles waait door elkaar. Het is druk en veel.',
+    help:'Adem langzaam in. Blaas zacht uit, alsof je de wind tot rust blaast.', track:'lied-storm', song:'Kalmeer mijn storm'},
+  onweer:{name:'Onweer', sky:['#2b2750','#6d5b92'], on:'#fff',
+    icon:cloud('#8b86a8',-12)+'<path d="M54 56l-14 20h10l-6 18l20-24H54l8-14z" fill="#ffd23c"/><path d="M40 36l8 4M66 36l-8 4" stroke="#22304a" stroke-width="3" stroke-linecap="round"/><path d="M47 50q6-5 12 0" fill="none" stroke="#22304a" stroke-width="3" stroke-linecap="round"/>',
+    title:'Het onweert', feel:'Ik ben boos. Het knettert en het dondert.',
+    help:'Stamp met je voeten of knijp in een kussen. Tel daarna tot tien.', track:'lied-boos', song:'Boos'},
+  vuurwerk:{name:'Vuurwerk', sky:['#17123c','#40297a'], on:'#fff',
+    icon:'<g stroke-width="5" stroke-linecap="round"><g stroke="#ff6b6b"><path d="M36 38V20M36 38l13-13M36 38h18M36 38l13 13M36 38v18M36 38L23 51M36 38H18M36 38L23 25"/></g><g stroke="#ffd23c"><path d="M68 66V54M68 66l9-9M68 66h12M68 66l9 9M68 66v12M68 66l-9 9M68 66H56M68 66l-9-9"/></g></g><circle cx="74" cy="26" r="4" fill="#6be0c8"/><circle cx="26" cy="74" r="4" fill="#b78bff"/>',
+    title:'Vuurwerk in mijn hoofd', feel:'Het knalt en het flitst. Alles komt te hard binnen.',
+    help:'Handen op je oren, ogen even dicht. Zoek een stil hoekje.', track:'lied-overprikkeling', song:'Overprikkeling'}
+};
+const svg = k => `<svg viewBox="0 0 100 100" aria-hidden="true">${W[k].icon}</svg>`;
+const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="tri" d="M7 4.5v15l13-7.5z"/><path class="pause" d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg>';
+
+// ---------- player (one song at a time) ----------
+const audio = new Audio(); let current = null;
+function wire(btn){
+  btn.innerHTML = PLAY;
+  btn.addEventListener('click', () => {
+    const t = btn.dataset.track;
+    if (current === t && !audio.paused) { audio.pause(); return; }
+    if (current !== t) { audio.src = 'audio/' + t + '.mp3'; current = t; }
+    audio.play().catch(() => {});
+  });
+}
+function sync(){
+  document.querySelectorAll('.play').forEach(b =>
+    b.classList.toggle('on', b.dataset.track === current && !audio.paused));
+}
+['play','pause','ended'].forEach(e => audio.addEventListener(e, sync));
+audio.addEventListener('timeupdate', () => {
+  const bar = document.querySelector('.bar i');
+  if (bar) bar.style.width = (bar.dataset.track === current && audio.duration ? audio.currentTime / audio.duration * 100 : 0) + '%';
+});
+document.querySelectorAll('.play').forEach(wire);
+
+// ---------- choosing ----------
+const root = document.documentElement, detail = document.getElementById('detail'), list = document.getElementById('choices');
+let chosen = null;
+Object.keys(W).forEach(k => {
+  const li = document.createElement('li');
+  li.innerHTML = `<button class="choice" aria-pressed="false" data-k="${k}">${svg(k)}<span>${W[k].name}</span></button>`;
+  li.firstChild.addEventListener('click', () => choose(k));
+  list.appendChild(li);
+});
+function choose(k){
+  chosen = k; const w = W[k];
+  root.style.setProperty('--sky-top', w.sky[0]); root.style.setProperty('--sky-bottom', w.sky[1]);
+  root.style.setProperty('--on-sky', w.on);
+  list.querySelectorAll('.choice').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
+  detail.innerHTML = `<div class="big">${svg(k)}</div><div>
+    <h2>${w.title}</h2><p class="feel">${w.feel}</p>
+    <p class="help"><b>Dit kan helpen</b>${w.help}</p>
+    <div class="song"><button class="play" data-track="${w.track}" aria-label="Speel het liedje ${w.song}"></button>
+    <p>Het liedje bij dit weer<strong>${w.song}</strong><span class="bar"><i data-track="${w.track}"></i></span></p></div></div>`;
+  wire(detail.querySelector('.play')); sync(); size(); startSky(); if (matchMedia('(max-width:760px)').matches) detail.scrollIntoView({behavior:still ? 'auto' : 'smooth', block:'nearest'});
+}
+detail.innerHTML = `<div class="big"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="42" y="10" width="16" height="58" rx="8" fill="#fff" stroke="#22304a" stroke-width="4"/><circle cx="50" cy="76" r="15" fill="#e9622a" stroke="#22304a" stroke-width="4"/><rect x="46" y="40" width="8" height="30" fill="#e9622a"/><path d="M64 22h8M64 34h8M64 46h8" stroke="#22304a" stroke-width="4" stroke-linecap="round"/></svg></div>
+  <div><h2>Kies het weer dat bij jou past</h2><p class="feel">Tik op een plaatje hierboven. Elk weer is goed, en het weer van nu trekt ook weer voorbij.</p></div>`;
+
+// ---------- the sky ----------
+const cv = document.getElementById('sky'), cx = cv.getContext('2d');
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let P = [], raf = 0, tick = 0, flash = 0, VW = 0, VH = 0;
+function size(){ const d = Math.min(devicePixelRatio || 1, 2); VW = cv.clientWidth; VH = cv.clientHeight; cv.width = VW * d; cv.height = VH * d; cx.setTransform(d,0,0,d,0,0); }
+addEventListener('resize', () => { size(); startSky(); });
+const R = (a,b) => a + Math.random() * (b - a);
+function startSky(){
+  cancelAnimationFrame(raf); P = []; tick = 0; flash = 0;
+  const n = {wolk:7, regen:110, storm:60, onweer:140, zon:0, vuurwerk:0}[chosen] || 0;
+  for (let i = 0; i < n; i++) P.push({x:R(0,VW), y:R(0,VH), s:R(.5,1.5), a:R(0,6.3)});
+  frame();
+}
+function burst(){
+  const x = R(VW*.1, VW*.9), y = R(VH*.08, VH*.6), c = ['#ff6b6b','#ffd23c','#6be0c8','#b78bff','#ffffff'][Math.floor(R(0,5))];
+  for (let i = 0; i < 44; i++){ const a = R(0,6.3), v = R(1,4.6); P.push({x, y, vx:Math.cos(a)*v, vy:Math.sin(a)*v, life:1, c}); }
+}
+function frame(){
+  cx.clearRect(0,0,VW,VH); tick++;
+  if (chosen === 'zon'){
+    cx.save(); cx.translate(VW*.86, VH*.1); cx.rotate(tick*.0025);
+    for (let i = 0; i < 12; i++){ cx.rotate(Math.PI/6); cx.fillStyle = 'rgba(255,236,150,.2)'; cx.beginPath(); cx.moveTo(0,0); cx.lineTo(-80, VW+VH); cx.lineTo(80, VW+VH); cx.fill(); }
+    cx.restore(); cx.fillStyle = 'rgba(255,220,90,.9)'; cx.beginPath(); cx.arc(VW*.86, VH*.1, 70, 0, 6.3); cx.fill();
+  } else if (chosen === 'wolk'){
+    cx.fillStyle = 'rgba(255,255,255,.7)';
+    P.forEach(p => { p.x += .25*p.s; if (p.x > VW+160) p.x = -160;
+      for (let i = 0; i < 4; i++){ cx.beginPath(); cx.ellipse(p.x + i*48*p.s, p.y*.7 + (i%2?-14:0)*p.s, 56*p.s, 36*p.s, 0, 0, 6.3); cx.fill(); } });
+  } else if (chosen === 'regen' || chosen === 'onweer'){
+    cx.strokeStyle = 'rgba(210,230,255,.55)'; cx.lineWidth = 2; cx.beginPath();
+    P.forEach(p => { p.y += 9*p.s; p.x -= 1.5; if (p.y > VH){ p.y = -20; p.x = R(0, VW+60); } cx.moveTo(p.x, p.y); cx.lineTo(p.x-3, p.y+16*p.s); });
+    cx.stroke();
+    if (chosen === 'onweer'){
+      if (!still && tick % 190 === 60) flash = 1;
+      if (flash > 0){ cx.fillStyle = `rgba(255,250,210,${flash*.18})`; cx.fillRect(0,0,VW,VH); flash -= .06; }
+    }
+  } else if (chosen === 'storm'){
+    P.forEach((p,i) => { p.x += 11*p.s; p.y += Math.sin(tick*.05 + p.a)*1.6; if (p.x > VW+80){ p.x = -80; p.y = R(0,VH); }
+      if (i % 5 === 0){ cx.fillStyle = 'rgba(229,154,58,.9)'; cx.beginPath(); cx.ellipse(p.x, p.y, 9, 4, tick*.1 + p.a, 0, 6.3); cx.fill(); }
+      else { cx.strokeStyle = 'rgba(255,255,255,.4)'; cx.lineWidth = 3; cx.lineCap = 'round'; cx.beginPath(); cx.moveTo(p.x, p.y); cx.lineTo(p.x - 70*p.s, p.y); cx.stroke(); } });
+  } else if (chosen === 'vuurwerk'){
+    if (tick % 34 === 1 || (still && tick < 4)) burst();
+    P = P.filter(p => p.life > 0);
+    P.forEach(p => { p.x += p.vx; p.y += p.vy; p.vy += .04; p.life -= .014; cx.globalAlpha = Math.max(p.life,0); cx.fillStyle = p.c; cx.beginPath(); cx.arc(p.x, p.y, 3.2, 0, 6.3); cx.fill(); });
+    cx.globalAlpha = 1;
+  }
+  if (!still && chosen) raf = requestAnimationFrame(frame);
+}
+size();
+}
+</script>
+
+<div class="schil"><footer><p class="zorg">Gemaakt door Nicky (pedagoog en moeder) en Gert. Dit is geen vervanging voor hulp van de huisarts, de jeugdarts of een therapeut.</p><p class="voetlinks"><a href="over-ons.html">Over ons</a><a href="voor-ouders.html">Zo werken wij</a><a href="contact.html">Schrijf ons</a></p></footer></div>
+</body>
+</html>

@@ -1,32 +1,32 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Maskerkompas – Bijzondere Breintjes</title>
-<meta name="description" content="Wat laat jij zien, en wat voel je vanbinnen? Met het Maskerkompas ontdekken kinderen van 5 tot 9 jaar welke maskers ze opzetten en wat erachter zit.">
+<meta name="description" content="Wat laat jij zien, en wat voel je vanbinnen? Voor kinderen van ongeveer 5 tot 9 jaar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Comic+Relief:wght@400;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tool.css">
 <link rel="canonical" href="https://www.bijzonderebreintjes.nl/maskerkompas.html">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Bijzondere Breintjes">
-<meta property="og:locale" content="nl_NL">
-<meta property="og:url" content="https://www.bijzonderebreintjes.nl/maskerkompas.html">
-<meta property="og:title" content="Maskerkompas – wat zit er achter jouw masker?">
-<meta property="og:description" content="Kies het masker dat je opzet, kies wat je vanbinnen voelt en til je masker op.">
-<meta property="og:image" content="https://www.bijzonderebreintjes.nl/beeld/deelplaatje.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#7c3fc0">
-<link rel="icon" href="beeld/icoon-64.png" type="image/png">
+<link rel="icon" href="beeld/icoon-64.png">
 <link rel="apple-touch-icon" href="beeld/icoon-180.png">
-<link rel="preload" href="fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:title" content="Maskerkompas – Bijzondere Breintjes">
+<meta property="og:description" content="Wat laat jij zien, en wat voel je vanbinnen? Voor kinderen van ongeveer 5 tot 9 jaar.">
+<meta property="og:image" content="https://www.bijzonderebreintjes.nl/img/deelplaatje.jpg">
+<meta property="og:locale" content="nl_NL">
+</head>
+<body class="toolpagina">
+<div class="schil"><a class="spring" href="#inhoud">Ga naar de inhoud</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="krijt" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" result="r"/><feDisplacementMap in="SourceGraphic" in2="r" scale="2.2"/></filter></svg>
+<nav class="kopmenu" aria-label="Bovenaan">
+  <a class="merk" href="index.html"><img class="logobreintje" src="img/logo-breintje.webp" alt=""><img class="logonaam" src="img/logo-naam.webp" alt="Bijzondere Breintjes, naar de beginpagina"></a>
+  <div class="terug"><a href="index.html">← Naar de etalage</a><a href="tools.html">Alle tools</a></div>
+</nav></div>
 <style>
-@font-face { font-family: "Fredoka"; src: url("fonts/fredoka.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
-@font-face { font-family: "Amatic SC"; src: url("fonts/amatic-sc-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; }
 img { max-width: 100%; }
-.terug { padding-top: 1rem; }
-.terug a, .voet a { color: var(--paars); font-weight: 500; }
-.voet { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; justify-content: space-between; }
 
 /* Opzet: één lange pagina in de krijtstijl van de site. Bovenaan het podium met breintje en masker, daaronder de stappen. */
 :root {
@@ -43,18 +43,18 @@ img { max-width: 100%; }
   --font-soort: "Amatic SC", "Comic Sans MS", cursive;
   --r-md: 28px;
 }
-body { background: var(--papier); color: var(--paars-diep); font: 400 1.1rem/1.5 var(--font-titel); }
-* { box-sizing: border-box; }
-h1, h2, h3, p { margin: 0; }
+main.binnen { font: 400 1.1rem/1.5 "DM Sans", system-ui, sans-serif; color: var(--paars-diep); }
+main.binnen, main.binnen * { box-sizing: border-box; }
+:where(main.binnen) :where(h1, h2, h3, p) { margin: 0; }
 h1, h2, h3 { font-weight: 600; line-height: 1.15; text-wrap: balance; }
 [hidden] { display: none !important; }
 .verstopt { position: absolute; width: 0; height: 0; overflow: hidden; }
 :focus-visible { outline: 3px solid var(--paars-diep); outline-offset: 3px; border-radius: 8px; }
 
 .binnen {
-  max-width: 60rem; margin-inline: auto;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  max-width: 1020px; margin-inline: auto;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
 }
 
 /* Krijtlaagje, zoals op de site */
@@ -66,7 +66,7 @@ h1, h2, h3 { font-weight: 600; line-height: 1.15; text-wrap: balance; }
   border: var(--dik, 0px) var(--streep, solid) var(--lijn, transparent);
   border-radius: inherit; background: var(--bg, transparent);
   background-image: repeating-linear-gradient(112deg, rgba(255,255,255,var(--arcering,.26)) 0 2px, transparent 2px 8px);
-  filter: var(--krijt, url(#krijt)); pointer-events: none;
+  filter: var(--krijt, url(#krijt-m)); pointer-events: none;
 }
 
 .ontwerp {
@@ -122,7 +122,7 @@ h1 { font-size: clamp(2.2rem, 7vw, 3.2rem); color: var(--paars-diep); }
   transition: transform .12s ease;
 }
 .knop:hover { transform: translateY(-2px); }
-.knop.licht { --bg: var(--wit); --lijn: var(--paars); --dik: 3px; --krijt: url(#krijt); --arcering: .26; color: var(--paars-diep); }
+.knop.licht { --bg: var(--wit); --lijn: var(--paars); --dik: 3px; --krijt: url(#krijt-m); --arcering: .26; color: var(--paars-diep); }
 .knop:disabled { opacity: .45; cursor: default; transform: none; }
 
 /* Stappen */
@@ -154,7 +154,7 @@ h1 { font-size: clamp(2.2rem, 7vw, 3.2rem); color: var(--paars-diep); }
 .vlak { --bg: var(--groen-licht); --dik: 0px; border-radius: 16px; padding: .8rem 1.1rem; }
 .vlak.zin { --bg: var(--geel-licht); font-weight: 500; }
 .leeg-hint { --bg: transparent; --lijn: var(--paars-licht); --dik: 4px; --streep: dashed; border-radius: var(--r-md); padding: 1.25rem 1.4rem; position: relative; isolation: isolate; border: 4px solid transparent; }
-.leeg-hint::before { content: ""; position: absolute; inset: -4px; z-index: -1; border: 4px dashed var(--paars-licht); border-radius: inherit; filter: url(#krijt); }
+.leeg-hint::before { content: ""; position: absolute; inset: -4px; z-index: -1; border: 4px dashed var(--paars-licht); border-radius: inherit; filter: url(#krijt-m); }
 
 .groot { --k: var(--paars-licht); }
 .groot h3 { font-size: 1.25rem; }
@@ -193,13 +193,13 @@ h1 { font-size: clamp(2.2rem, 7vw, 3.2rem); color: var(--paars-diep); }
 .groot h4 { font-size: 1.1rem; font-weight: 600; margin: .4rem 0 0; }
 .groot ul { margin: 0; padding-left: 1.2rem; display: grid; gap: .5rem; max-width: 62ch; font-size: 1.02rem; }
 
-footer { padding-block: 2rem 3rem; font-size: .95rem; color: var(--paars); }
-</style>
-</head>
-<body>
 
+/* De Comic Relief is breder dan de oude smalle letter, dus kleiner */
+body.toolpagina .soort{font-size:1.25rem}.wegwijzer a b{font-size:1.05rem}.wegwijzer a{min-height:44px;display:inline-flex;align-items:center}.deel-label{font-size:1.75rem}.kaart .label{font-size:1.3rem}.buiten-binnen b{font-size:1.15rem}
+.kop{padding-block:.6rem 1.25rem}.chip{min-height:44px}
+</style>
 <svg class="verstopt" aria-hidden="true" focusable="false">
-  <filter id="krijt" x="-3%" y="-8%" width="106%" height="116%" color-interpolation-filters="sRGB">
+  <filter id="krijt-m" x="-3%" y="-8%" width="106%" height="116%" color-interpolation-filters="sRGB">
     <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="5" result="w"/>
     <feDisplacementMap in="SourceGraphic" in2="w" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"/>
     <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="11" result="k"/>
@@ -222,8 +222,7 @@ footer { padding-block: 2rem 3rem; font-size: .95rem; color: var(--paars); }
   </filter>
 </svg>
 
-<main class="binnen">
-  <p class="terug"><a href="./">&larr; Terug naar Bijzondere Breintjes</a></p>
+<main class="binnen" id="inhoud">
 
   <header class="kop">
     <span class="rondje" aria-hidden="true">
@@ -325,7 +324,7 @@ footer { padding-block: 2rem 3rem; font-size: .95rem; color: var(--paars); }
       <img src="beeld/breintje-masker-op.webp" alt="Breintje dat zijn masker opzij houdt" loading="lazy">
       <div>
         <p>Soms is een masker fijn. Het beschermt je even. Maar de hele dag een masker ophouden is zwaar. Bij mensen die je vertrouwt, mag hij af. Jouw echte gezicht is welkom.</p>
-        <a class="knop licht" href="./#liedje">Zing mee: Ik hoef niet altijd blij te zijn</a>
+        <a class="knop licht" href="losse-liedjes.html">Zing mee: Ik hoef niet altijd blij te zijn</a>
       </div>
     </div>
   </section>
@@ -346,8 +345,6 @@ footer { padding-block: 2rem 3rem; font-size: .95rem; color: var(--paars); }
       <p id="groot-extra" hidden></p>
     </div>
   </section>
-
-  <footer class="voet"><span>Liefs, Nicky en Gert</span><span><a href="./">Bijzondere Breintjes</a> · <a href="https://www.youtube.com/@BijzondereBreintjes" target="_blank" rel="noopener">YouTube</a> · <a href="https://www.instagram.com/bijzonderebreintjes/" target="_blank" rel="noopener">Instagram</a></span></footer>
 </main>
 
 <script>
@@ -576,5 +573,7 @@ footer { padding-block: 2rem 3rem; font-size: .95rem; color: var(--paars); }
 })();
 </script>
 
+
+<div class="schil"><footer><p class="zorg">Gemaakt door Nicky (pedagoog en moeder) en Gert. Dit is geen vervanging voor hulp van de huisarts, de jeugdarts of een therapeut.</p><p class="voetlinks"><a href="over-ons.html">Over ons</a><a href="voor-ouders.html">Zo werken wij</a><a href="contact.html">Schrijf ons</a></p></footer></div>
 </body>
 </html>

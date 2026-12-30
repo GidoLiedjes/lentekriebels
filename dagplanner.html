@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Breintjes dagplanner – Bijzondere Breintjes</title>
+<meta name="description" content="Zie wat er nu gebeurt en wat er daarna komt.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Comic+Relief:wght@400;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tool.css">
+<link rel="canonical" href="https://www.bijzonderebreintjes.nl/dagplanner.html">
+<link rel="icon" href="beeld/icoon-64.png">
+<link rel="apple-touch-icon" href="beeld/icoon-180.png">
+<meta property="og:title" content="Breintjes dagplanner – Bijzondere Breintjes">
+<meta property="og:description" content="Zie wat er nu gebeurt en wat er daarna komt.">
+<meta property="og:image" content="https://www.bijzonderebreintjes.nl/img/deelplaatje.jpg">
+<meta property="og:locale" content="nl_NL">
+</head>
+<body class="toolpagina">
+<div class="schil"><a class="spring" href="#inhoud">Ga naar de inhoud</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="krijt" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" result="r"/><feDisplacementMap in="SourceGraphic" in2="r" scale="2.2"/></filter></svg>
+<nav class="kopmenu" aria-label="Bovenaan">
+  <a class="merk" href="index.html"><img class="logobreintje" src="img/logo-breintje.webp" alt=""><img class="logonaam" src="img/logo-naam.webp" alt="Bijzondere Breintjes, naar de beginpagina"></a>
+  <div class="terug"><a href="index.html">← Naar de etalage</a><a href="tools.html">Alle tools</a></div>
+</nav></div>
+<style>
+/* Breintjes Dagplanner: witte pagina, paars als merkkleur, één kleur per activiteit, krijtranden */
+:root{--paars:#7c3fc0;--paars-diep:#3b2570;--paars-zacht:#efe3f7;--navy:#1e2a5a;--creme:#faf7fe;--grijs:#625c6e;
+--geel:#f6cf5a;--geel-l:#fcf1cd;--geel-d:#7a5c00;--blauw:#5b9bd5;--blauw-l:#dcebf8;--blauw-d:#2a5a8c;--groen:#5bb85d;--groen-l:#d5f0df;--groen-d:#2b6e30;
+--oranje:#e9622a;--oranje-l:#fbdccb;--oranje-d:#a8401a;--roze:#d63384;--roze-l:#fbe3ee;--roze-d:#a3205f;--lila:#9a6bc9;--lila-l:#ebe1f7;--lila-d:#5a3591;--nacht:#24305e;--nacht-l:#dfe3f3;color-scheme:light}
+.plan,.plan *,dialog,dialog *{box-sizing:border-box;min-width:0}
+.plan{max-width:800px;margin:0 auto;padding:12px 20px 20px;display:flex;flex-direction:column;gap:22px;font:500 17px/1.5 "DM Sans",sans-serif}
+.plan h1,.plan h2,.plan h3,dialog h2{margin:0;text-wrap:balance}
+.plan button,dialog button,dialog input,dialog textarea{font:inherit;color:inherit}
+.plan button,dialog button{cursor:pointer;background:none;border:0;padding:0}
+.plan :focus-visible,dialog :focus-visible{outline:3px solid var(--paars);outline-offset:3px;border-radius:8px}
+.kr{position:relative;isolation:isolate}
+.kr::before{content:"";position:absolute;inset:calc(-1*var(--dik,0px));z-index:-1;border:var(--dik,0px) solid var(--lijn,transparent);border-radius:inherit;background:var(--bg,transparent);background-image:repeating-linear-gradient(112deg,rgba(255,255,255,.26) 0 2px,transparent 2px 8px);filter:url(#krijtp)}
+.anders,.pic,.rij{--dik:0px}
+.helpt{font-size:21px;margin:8px 0 0}
+.dagen{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.plan .dag{--bg:#fff;--lijn:var(--paars-zacht);--dik:3px;border-radius:14px;padding:8px 0 6px;text-align:center;font-weight:700;min-height:56px}
+.dag small{display:block;font-weight:500;font-size:12px;color:var(--grijs)}
+.plan .dag[aria-pressed="true"]{--bg:var(--paars);--lijn:var(--paars);color:#fff}.dag[aria-pressed="true"] small{color:#fff}
+.kaart{--bg:#fff;--lijn:var(--acc);--dik:7px;border-radius:28px;margin:7px 21px 21px 7px}
+.binnen{background:#fff;border-radius:24px;padding:20px 22px 18px}
+.kaart::after{content:"";position:absolute;inset:-7px;transform:translate(14px,14px);background:var(--acc);border-radius:inherit;z-index:-2;filter:url(#krijtp)}
+.kaart .soort{font:700 21px/1.2 "Comic Relief",cursive;color:var(--paars)}.kaart .soort span{color:var(--navy)}
+body.toolpagina .kaart h2{font-size:clamp(27px,6vw,36px);line-height:1.1;color:var(--acc-d);margin:4px 0 10px}
+.vijf{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;margin:0;font-size:16px}
+.vijf dt{font-weight:700;color:var(--paars)}.vijf dd{margin:0;overflow-wrap:anywhere}
+.hierna{display:flex;align-items:center;gap:10px;border-top:3px dotted var(--paars-zacht);margin-top:14px;padding-top:12px;font-size:16px}
+.hierna .pic{width:36px;height:36px;flex:none}
+.anders{--bg:var(--oranje-l);display:inline-block;border-radius:10px;padding:4px 12px;font-weight:700;font-size:15px;color:var(--oranje-d);margin-top:8px}
+.balk{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-top:6px}
+.balk h2{font-size:26px}.voortgang{color:var(--grijs);font-variant-numeric:tabular-nums;font-size:16px}
+.plan .knop,dialog .knop{--bg:var(--paars);color:#fff;font-weight:700;border-radius:999px;padding:10px 20px;min-height:46px}
+dialog .knop.licht{--bg:#fff;--lijn:var(--paars);--dik:3px;color:var(--paars)}
+.tijd{--tc:62px;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;position:relative}
+.tijd::before{content:"";position:absolute;left:calc(var(--tc) + 32px);top:16px;bottom:16px;width:4px;background:var(--paars-zacht);filter:url(#krijtp)}
+.rij{display:grid;grid-template-columns:var(--tc) 44px minmax(0,1fr) auto;gap:12px;align-items:start;padding:12px 10px 12px 0;border-radius:20px}
+.rij.isnu{--bg:var(--c-l)}
+.uur{font-weight:700;font-variant-numeric:tabular-nums;text-align:right;padding-top:9px}.uur small{display:block;font-weight:500;font-size:13px;color:var(--grijs)}
+.pic{--bg:var(--c-l);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--c-d)}.pic svg{width:62%;height:62%;filter:url(#krijtp)}
+.rij h3{font-size:20px;line-height:1.2;padding-top:9px}.rij .vijf{font-size:15px;margin-top:4px}
+.rij.klaar{opacity:.55}.rij.klaar h3{text-decoration:line-through;text-decoration-thickness:2px}
+.zij{display:flex;flex-direction:column;align-items:center;gap:0}
+.plan .vink{--bg:#fff;--lijn:var(--groen);--dik:3px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff}
+.vink svg{width:24px;height:24px;opacity:0}.klaar .vink{--bg:var(--groen)}.klaar .vink svg{opacity:1}
+.plan .wijzig{color:var(--paars);font-size:15px;font-weight:700;text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0 4px}
+.uitleg{color:var(--grijs);font-size:16px;border-top:3px dotted var(--paars-zacht);padding-top:16px;margin:0}.uitleg b{color:var(--navy)}
+dialog{border:0;padding:0;background:transparent;width:min(560px,calc(100vw - 24px));max-height:92vh;overflow:visible;font:500 17px/1.5 "DM Sans",sans-serif;color:var(--navy)}
+dialog::backdrop{background:rgba(30,42,90,.4)}
+.vel{--bg:#fff;--lijn:var(--paars);--dik:5px;border-radius:24px}
+dialog form{background:#fff;border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:14px;max-height:86vh;overflow:auto}
+dialog h2{font-size:27px}
+.veld{display:flex;flex-direction:column;gap:4px}.veld label,.veld .lbl{font-weight:600}.veld label b{color:var(--paars)}
+.hint{color:var(--grijs);font-size:14px}
+dialog input,dialog textarea{font-size:16px;background:var(--creme);border:2px solid #b9a5da;border-radius:12px;padding:9px 12px;width:100%}
+.twee{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:8px}
+dialog .picks button{border:2px solid #e6dcf4;border-radius:14px;padding:8px 2px 6px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;font-weight:600}
+.picks .pic{width:38px;height:38px}dialog .picks button[aria-pressed="true"]{border-color:var(--paars);background:var(--paars-zacht)}
+.acties{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px}.acties span{display:flex;gap:10px;flex-wrap:wrap}
+dialog .weg{color:var(--oranje-d);font-weight:700;text-decoration:underline;min-height:44px}
+@media(max-width:540px){.binnen{padding:16px 16px 14px}.dagen{gap:6px}.dag small{font-size:10px}.uur small{font-size:12px}.tijd{--tc:50px}.rij{gap:8px;grid-template-columns:var(--tc) 40px minmax(0,1fr) auto;padding-right:0}.pic{width:40px;height:40px}.tijd::before{left:calc(var(--tc) + 26px)}}
+@media(max-width:460px){.twee{grid-template-columns:minmax(0,1fr)}}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="krijtp" x="-4%" y="-10%" width="108%" height="120%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="5" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="11" result="k"/><feColorMatrix in="k" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -11 9.5" result="g"/><feComposite in="d" in2="g" operator="in"/></filter></svg>
+<main id="inhoud" class="plan">
+<header><h1>Breintjes dagplanner</h1><p class="helpt">Helpt om te weten wat er vandaag komt.</p></header>
+<nav class="dagen" id="dagen" aria-label="Kies een dag"></nav>
+<section aria-label="Nu" aria-live="polite"><div class="kaart kr" id="nu"></div></section>
+<div class="balk"><div><h2 id="dagtitel"></h2><span class="voortgang" id="voortgang"></span></div><button class="knop kr" id="nieuw" type="button">+ Activiteit toevoegen</button></div>
+<ol class="tijd" id="lijst"></ol>
+<p class="uitleg">Er staat eerst een voorbeelddag in. Tik op <b>Wijzig</b> om iets aan te passen, of op het rondje als het klaar is. Een oranje kaartje betekent: dit is vandaag anders dan normaal. De planning blijft bewaard in deze browser, op dit apparaat.</p>
+</main>
+<dialog id="dlg" aria-labelledby="frmTitel"><div class="vel kr"><form id="frm">
+  <h2 id="frmTitel">Activiteit</h2>
+  <div class="veld"><label for="f-wat"><b>Wat</b> ga ik doen?</label><input id="f-wat" required maxlength="60" placeholder="Bijvoorbeeld: ontbijten"></div>
+  <div class="veld"><span class="lbl">Plaatje</span><div class="picks" id="picks"></div></div>
+  <div class="veld"><label for="f-hoe"><b>Hoe</b> doe ik het?</label><textarea id="f-hoe" rows="2" placeholder="Bijvoorbeeld: boterham met kaas en een glas melk"></textarea></div>
+  <div class="veld"><label for="f-waar"><b>Waar</b> is het?</label><input id="f-waar" placeholder="Bijvoorbeeld: aan de keukentafel"></div>
+  <div class="twee"><div class="veld"><label for="f-start"><b>Wanneer</b> begint het?</label><input id="f-start" type="time" required></div>
+  <div class="veld"><label for="f-eind">Hoe laat is het klaar?</label><input id="f-eind" type="time" required></div></div>
+  <div class="veld"><label for="f-wie"><b>Wie</b> is erbij?</label><input id="f-wie" placeholder="Bijvoorbeeld: mama en Sam"></div>
+  <div class="veld"><label for="f-anders">Is er vandaag iets anders dan normaal?</label><input id="f-anders" placeholder="Leeg laten als alles gaat zoals altijd"><span class="hint">Zeg een verandering van tevoren, dan is het geen verrassing.</span></div>
+  <div class="acties"><button type="button" class="weg" id="wegKnop">Verwijderen</button><span><button type="button" class="knop licht kr" id="annuleer">Annuleren</button><button type="submit" class="knop kr">Bewaren</button></span></div>
+</form></div></dialog>
+<script>
+{
+const P={
+  eten:{n:"Eten",k:"geel",p:'<path d="M7 3v8a3 3 0 0 0 3 3v7M7 3v5m3-5v5m3-5v8a3 3 0 0 1-3 3"/><path d="M17 3c-1.7 0-3 2.7-3 6s1.3 4 3 4v8"/>'},
+  wassen:{n:"Wassen",k:"blauw",p:'<path d="M5 12h14v2a6 6 0 0 1-6 6h-2a6 6 0 0 1-6-6z"/><path d="M7 12V6a2 2 0 0 1 4 0"/><path d="M8 20l-1 2m10-2l1 2"/>'},
+  aankleden:{n:"Kleren",k:"blauw",p:'<path d="M9 3l3 2 3-2 5 3-2 4-2-1v12H8V9l-2 1-2-4z"/>'},
+  school:{n:"School",k:"lila",p:'<path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11v5c0 1.5 2.2 3 5 3s5-1.5 5-3v-5"/>'},
+  reizen:{n:"Onderweg",k:"lila",p:'<rect x="4" y="5" width="16" height="11" rx="3"/><path d="M4 11h16M8 16l-2 4m10-4l2 4"/>'},
+  buiten:{n:"Buiten",k:"groen",p:'<circle cx="12" cy="8" r="4"/><path d="M12 12v9M8 21h8"/>'},
+  spelen:{n:"Spelen",k:"roze",p:'<rect x="3" y="8" width="18" height="10" rx="4"/><path d="M8 11v4M6 13h4"/><circle cx="15.5" cy="12" r=".8"/><circle cx="17.5" cy="14.5" r=".8"/>'},
+  scherm:{n:"Scherm",k:"oranje",p:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/>'},
+  dokter:{n:"Afspraak",k:"lila",p:'<path d="M12 4v16M4 12h16" stroke-width="3"/>'},
+  rust:{n:"Rust",k:"groen",p:'<path d="M3 17h18M5 17v-5a2 2 0 0 1 2-2h4v7M11 10h6a3 3 0 0 1 3 3v4M3 13v7M21 13v7"/>'},
+  slapen:{n:"Slapen",k:"nacht",p:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'},
+  anders:{n:"Anders",k:"lila",p:'<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>'}
+};
+const kl=k=>{const c=(P[k]||P.anders).k;return{a:`var(--${c})`,l:`var(--${c}-l)`,d:c==="nacht"?"var(--nacht)":`var(--${c}-d)`}};
+const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${(P[k]||P.anders).p}</svg>`;
+const pic=k=>{const c=kl(k);return `<span class="pic kr" style="--c-l:${c.l};--c-d:${c.d}">${svg(k)}</span>`};
+const KORT=["zo","ma","di","wo","do","vr","za"],LANG=["zondag","maandag","dinsdag","woensdag","donderdag","vrijdag","zaterdag"];
+const KEY="bb-dagplanner";
+const VB=[
+  {wat:"Opstaan en aankleden",icon:"aankleden",hoe:"Kleren liggen klaar op de stoel",waar:"Slaapkamer",start:"07:00",eind:"07:20",wie:"Alleen"},
+  {wat:"Ontbijten",icon:"eten",hoe:"Boterham met kaas en een glas melk",waar:"Keukentafel",start:"07:20",eind:"07:45",wie:"Mama en Sam"},
+  {wat:"Tanden poetsen",icon:"wassen",hoe:"Twee minuten, met de zandloper",waar:"Badkamer",start:"07:45",eind:"07:55",wie:"Alleen"},
+  {wat:"Naar school",icon:"reizen",hoe:"Met de fiets, vaste route",waar:"Van huis naar school",start:"08:05",eind:"08:25",wie:"Papa"},
+  {wat:"School",icon:"school",hoe:"Het rooster hangt in de klas",waar:"Groep 4",start:"08:30",eind:"14:30",wie:"Juf Anouk",anders:"Gym bij een andere juf"},
+  {wat:"Rustmoment",icon:"rust",hoe:"Op de bank met koptelefoon",waar:"Woonkamer",start:"15:00",eind:"15:30",wie:"Alleen"},
+  {wat:"Spelen",icon:"spelen",hoe:"Lego bouwen",waar:"Eigen kamer",start:"15:30",eind:"17:00",wie:"Alleen of met Sam"},
+  {wat:"Avondeten",icon:"eten",hoe:"Pasta, op het bord met vakjes",waar:"Keukentafel",start:"17:30",eind:"18:00",wie:"Hele gezin"},
+  {wat:"Tablet",icon:"scherm",hoe:"De timer staat op 30 minuten",waar:"Woonkamer",start:"18:30",eind:"19:00",wie:"Alleen"},
+  {wat:"Douchen en pyjama aan",icon:"wassen",hoe:"De stappenkaart hangt in de badkamer",waar:"Badkamer",start:"19:15",eind:"19:40",wie:"Mama helpt"},
+  {wat:"Slapen",icon:"slapen",hoe:"Voorlezen, dan licht uit",waar:"Slaapkamer",start:"20:00",eind:"20:15",wie:"Papa leest voor"}
+];
+let data={};
+try{data=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){data={}}
+const vandaag=new Date().getDay();
+let dag=vandaag,bewerk=null,gekozen="eten";
+const bewaar=()=>{try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}};
+const datum=d=>{const b=new Date();b.setDate(b.getDate()+(d-vandaag+7)%7);return b.toDateString()};
+// Een nieuwe week begint met lege rondjes: afvinken hoort bij die ene datum
+const haal=d=>{if(!data[d])data[d]={items:(d>=1&&d<=5?VB:VB.filter(i=>!["Naar school","School"].includes(i.wat))).map(i=>({...i}))};
+  if(data[d].op!==datum(d)){data[d].op=datum(d);data[d].items.forEach(i=>delete i.klaar)}return data[d]};
+const min=t=>{const[h,m]=(t||"0:0").split(":").map(Number);return h*60+m};
+const nu=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const vijf=it=>[["Hoe",it.hoe],["Waar",it.waar],["Wie",it.wie]].filter(x=>x[1]).map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join("");
+const label=it=>it.anders?`<span class="anders kr">Anders vandaag: ${esc(it.anders)}</span>`:"";
+function dagen(){
+  $("dagen").innerHTML=[0,1,2,3,4,5,6].map(o=>{const d=new Date();d.setDate(d.getDate()+o);const w=d.getDay();
+    return `<button type="button" class="dag kr" data-w="${w}" aria-pressed="${w===dag}" aria-label="${LANG[w]}">${KORT[w]}<small>${o===0?"vandaag":d.getDate()}</small></button>`}).join("");
+}
+function teken(){
+  dagen();
+  const D=haal(dag);D.items.sort((a,b)=>min(a.start)-min(b.start));
+  const isV=dag===vandaag,n=nu();
+  $("dagtitel").textContent=isV?"Vandaag, "+LANG[dag]:LANG[dag][0].toUpperCase()+LANG[dag].slice(1);
+  $("voortgang").textContent=`${D.items.filter(i=>i.klaar).length} van de ${D.items.length} klaar`;
+  const cur=isV?D.items.findIndex(i=>min(i.start)<=n&&n<min(i.eind)):-1;
+  const vlg=isV?D.items.findIndex(i=>min(i.start)>n):(D.items.length?0:-1);
+  $("lijst").innerHTML=D.items.map((it,i)=>`<li class="rij kr${it.klaar?" klaar":""}${i===cur?" isnu":""}" style="--c-l:${kl(it.icon).l}">
+    <div class="uur">${esc(it.start)}<small>tot&nbsp;${esc(it.eind)}</small></div>${pic(it.icon)}
+    <div><h3>${esc(it.wat)}</h3><dl class="vijf">${vijf(it)}</dl>${label(it)}</div>
+    <div class="zij"><button class="vink kr" type="button" data-v="${i}" aria-label="${esc(it.wat)}: ${it.klaar?"niet meer ":""}klaar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></button><button class="wijzig" type="button" data-e="${i}" aria-label="Wijzig ${esc(it.wat)}">Wijzig</button></div></li>`).join("");
+  const toon=cur>=0?D.items[cur]:null,volgende=vlg>=0?D.items[vlg]:null,hoofd=toon||(!isV?volgende:null);
+  const c=kl(hoofd?hoofd.icon:"anders"),k=$("nu").style;
+  k.setProperty("--acc",hoofd?c.a:"var(--paars)");k.setProperty("--acc-d",hoofd?c.d:"var(--paars-diep)");
+  let h;
+  if(hoofd)h=`<div class="soort">${toon?"Nu":"Eerst"} <span>${toon?"tot "+esc(toon.eind):"om "+esc(hoofd.start)}</span></div><h2>${esc(hoofd.wat)}</h2><dl class="vijf">${vijf(hoofd)}</dl>${label(hoofd)}`;
+  else h=`<div class="soort">Nu</div><h2>${isV&&volgende?"Vrije tijd":isV?"De dag is klaar":"Nog niets gepland"}</h2><p style="margin:0">${isV&&volgende?"Even niets op de planning.":isV?"Goed gedaan vandaag. Morgen staat er weer een planning klaar.":"Tik op Activiteit toevoegen om te beginnen."}</p>`;
+  const hier=isV?volgende:D.items[1];
+  if(hier)h+=`<div class="hierna">${pic(hier.icon)}<span>Hierna om <b>${esc(hier.start)}</b>: <b>${esc(hier.wat)}</b></span></div>`;
+  if($("nu").dataset.h!==h){$("nu").dataset.h=h;$("nu").innerHTML=`<div class="binnen">${h}</div>`}
+}
+function picks(){$("picks").innerHTML=Object.entries(P).map(([k,v])=>`<button type="button" data-p="${k}" aria-pressed="${k===gekozen}">${pic(k)}${v.n}</button>`).join("")}
+const dlg=$("dlg"),VELD=["wat","hoe","waar","start","eind","wie","anders"];
+function open(i){
+  bewerk=i;const it=i==null?{icon:"eten"}:haal(dag).items[i];
+  $("frmTitel").textContent=i==null?"Nieuwe activiteit":"Activiteit wijzigen";
+  VELD.forEach(f=>$("f-"+f).value=it[f]||"");
+  $("f-eind").setCustomValidity("");gekozen=it.icon||"eten";picks();$("wegKnop").style.visibility=i==null?"hidden":"";
+  const w=$("wegKnop");delete w.dataset.zeker;w.textContent="Verwijderen";
+  dlg.showModal();$("f-wat").focus();
+}
+$("dagen").addEventListener("click",e=>{const b=e.target.closest("[data-w]");if(b){dag=+b.dataset.w;teken()}});
+$("lijst").addEventListener("click",e=>{
+  const v=e.target.closest("[data-v]"),w=e.target.closest("[data-e]");
+  if(v){const it=haal(dag).items[+v.dataset.v];it.klaar=!it.klaar;bewaar();teken();$("lijst").querySelector(`[data-v="${v.dataset.v}"]`).focus()}
+  if(w)open(+w.dataset.e);
+});
+$("picks").addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(b){gekozen=b.dataset.p;picks()}});
+$("nieuw").addEventListener("click",()=>open(null));
+$("annuleer").addEventListener("click",()=>dlg.close());
+$("wegKnop").addEventListener("click",()=>{
+  const b=$("wegKnop");
+  if(b.dataset.zeker){haal(dag).items.splice(bewerk,1);bewaar();dlg.close();teken()}
+  else{b.dataset.zeker="1";b.textContent="Zeker weten? Tik nog een keer";setTimeout(()=>{delete b.dataset.zeker;b.textContent="Verwijderen"},3000)}
+});
+["f-eind","f-start"].forEach(f=>$(f).addEventListener("input",()=>$("f-eind").setCustomValidity("")));
+$("frm").addEventListener("submit",e=>{
+  e.preventDefault();
+  if(min($("f-eind").value)<=min($("f-start").value)){$("f-eind").setCustomValidity("Kies een eindtijd na de begintijd");$("f-eind").reportValidity();return}
+  const it={icon:gekozen};VELD.forEach(f=>it[f]=$("f-"+f).value.trim());
+  const D=haal(dag);if(bewerk==null)D.items.push(it);else D.items[bewerk]={...D.items[bewerk],...it};
+  bewaar();dlg.close();teken();
+});
+teken();setInterval(teken,60000);
+}
+</script>
+
+<div class="schil"><footer><p class="zorg">Gemaakt door Nicky (pedagoog en moeder) en Gert. Dit is geen vervanging voor hulp van de huisarts, de jeugdarts of een therapeut.</p><p class="voetlinks"><a href="over-ons.html">Over ons</a><a href="voor-ouders.html">Zo werken wij</a><a href="contact.html">Schrijf ons</a></p></footer></div>
+</body>
+</html>

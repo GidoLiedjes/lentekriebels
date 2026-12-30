@@ -1,0 +1,15 @@
+/* Omlijsting van een tool: zelfde logo, letters en onderkant als de rest van de site. De tool zelf brengt zijn eigen stijl mee. */
+body.toolpagina{--ink:#2b2733;--sub:#625c6e;--font-titel:"DM Sans",system-ui,sans-serif;--font-soort:"Comic Relief",cursive;--titel:"DM Sans",system-ui,sans-serif;--soort:"Comic Relief",cursive;margin:0;background:#fffdf8;color:var(--ink);font-family:"DM Sans",system-ui,sans-serif;overflow-x:clip}
+body.toolpagina h1,body.toolpagina h2,body.toolpagina h3,body.toolpagina h4{font-family:"Comic Relief",cursive;font-weight:700;text-transform:none;letter-spacing:0;color:var(--ink)}
+body.toolpagina h1{font-size:clamp(33px,5.6vw,52px);line-height:1.12}
+.schil{box-sizing:border-box;max-width:1020px;margin:0 auto;padding:0 20px;position:relative;z-index:2;font:17px/1.6 "DM Sans",system-ui,sans-serif;color:var(--ink)}
+.schil *{box-sizing:border-box}
+.spring{position:absolute;left:-9999px}.spring:focus{left:12px;top:12px;z-index:9;background:#fff;padding:10px 16px}
+.schil .kopmenu{display:flex;align-items:center;flex-wrap:wrap;gap:8px 20px;padding:16px 0}
+.schil .merk{display:flex;align-items:center;gap:10px}.schil .logobreintje{height:62px;width:auto}.schil .logonaam{width:210px;height:auto}
+.schil .terug{display:flex;gap:8px;flex-wrap:wrap;padding:0;margin:0}
+.schil .terug a{font:700 18px "Comic Relief",cursive;color:var(--ink);text-decoration:none;min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:999px;background:#ece4f6}
+.schil .terug a:hover{background:#ded1f0}
+.schil footer{padding:34px 0 44px;color:var(--sub);font-size:16px}.schil footer p{max-width:44em;margin:0 0 10px}
+.schil .voetlinks{display:flex;gap:18px;flex-wrap:wrap}.schil .voetlinks a{color:var(--sub);min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:760px){.schil .logobreintje{height:54px}.schil .logonaam{width:180px}.schil .kopmenu{padding:12px 0}.schil .terug{width:100%}.schil .terug a{font-size:16px;padding:0 14px}}

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dit ben ik-kaart – Bijzondere Breintjes</title>
+<meta name="description" content="Vul samen met je kind een kaart in voor de juf, de opvang of de oppas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Comic+Relief:wght@400;700&family=DM+Sans:wght@400;500;600;700&family=Fredoka:wght@500;600;700&family=Amatic+SC:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tool.css">
+<link rel="canonical" href="https://www.bijzonderebreintjes.nl/dit-ben-ik.html">
+<link rel="icon" href="beeld/icoon-64.png">
+<link rel="apple-touch-icon" href="beeld/icoon-180.png">
+<meta property="og:title" content="Dit ben ik-kaart – Bijzondere Breintjes">
+<meta property="og:description" content="Vul samen met je kind een kaart in voor de juf, de opvang of de oppas.">
+<meta property="og:image" content="https://www.bijzonderebreintjes.nl/img/deelplaatje.jpg">
+<meta property="og:locale" content="nl_NL">
+</head>
+<body class="toolpagina">
+<div class="schil"><a class="spring" href="#inhoud">Ga naar de inhoud</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="krijt" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" result="r"/><feDisplacementMap in="SourceGraphic" in2="r" scale="2.2"/></filter></svg>
+<nav class="kopmenu" aria-label="Bovenaan">
+  <a class="merk" href="index.html"><img class="logobreintje" src="img/logo-breintje.webp" alt=""><img class="logonaam" src="img/logo-naam.webp" alt="Bijzondere Breintjes, naar de beginpagina"></a>
+  <div class="terug"><a href="index.html">← Naar de etalage</a><a href="tools.html">Alle tools</a></div>
+</nav></div>
+<style>
+/* Bijzondere Breintjes, huisstijl 2. Layout: invullen links, de A4-kaart live rechts; op een telefoon twee tabbladen. */
+:root{
+  color-scheme: light;
+  --paars:#7c3fc0; --paars-diep:#3b2570; --paars-licht:#c9b7eb; --paars-zacht:#efe3f7;
+  --navy:#1e2a5a; --creme:#faf7fe; --wit:#ffffff;
+  --lila:#9a6bc9; --lila-licht:#ebe1f7; --lila-donker:#5a3591;
+  --blauw:#5b9bd5; --blauw-licht:#dcebf8; --blauw-donker:#2a5a8c;
+  --groen:#5bb85d; --groen-licht:#d5f0df; --groen-donker:#2b6e30;
+  --oranje:#e9622a; --oranje-licht:#fbdccb; --oranje-donker:#a8401a;
+  --geel:#f6cf5a; --geel-licht:#fcf1cd; --geel-donker:#7a5c00;
+  --roze:#d63384; --roze-licht:#fbe3ee; --roze-donker:#a3205f;
+  --font-titel: Fredoka, Nunito, system-ui, sans-serif;
+  --font-soort: 'Amatic SC', 'Comic Sans MS', cursive;
+  --font-tekst: Fredoka, Nunito, system-ui, sans-serif;
+  --r-sm:10px; --r-md:28px; --r-rond:999px;
+}
+*{box-sizing:border-box}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--paars);outline-offset:2px}
+
+.tabs{display:flex;gap:8px;padding:10px 20px;position:sticky;top:0;z-index:5;background:#fffdf8}
+.tabs button{flex:1;border:3px solid var(--paars);background:var(--wit);color:var(--paars-diep);border-radius:var(--r-rond);padding:9px 12px;font-weight:600;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--paars);color:var(--wit)}
+
+.werk{max-width:1020px;margin:0 auto;padding:6px 20px 20px;display:grid;gap:24px}
+.paneel[hidden]{display:none}
+
+.voorbeeld{background:var(--geel-licht);border:3px solid var(--geel);border-radius:18px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.voorbeeld p{margin:0;flex:1 1 200px}
+
+.blok{background:var(--wit);border:5px solid var(--acc,var(--paars-licht));border-radius:var(--r-md);box-shadow:8px 8px 0 0 var(--acc,var(--paars-licht));padding:16px;margin:0 8px 22px 0}
+.blok h2{margin:0 0 4px;display:inline-block;background:var(--acc-licht,var(--paars-zacht));color:var(--acc-donker,var(--paars-diep));font-family:var(--font-titel);font-weight:600;font-size:19px;line-height:1.15;padding:6px 12px;border-radius:var(--r-sm)}
+.blok .hulp{margin:6px 0 10px;font-size:15px;color:var(--navy)}
+[data-acc=geel]{--acc:var(--geel);--acc-licht:var(--geel-licht);--acc-donker:var(--geel-donker)}
+[data-acc=roze]{--acc:var(--roze);--acc-licht:var(--roze-licht);--acc-donker:var(--roze-donker)}
+[data-acc=blauw]{--acc:var(--blauw);--acc-licht:var(--blauw-licht);--acc-donker:var(--blauw-donker)}
+[data-acc=oranje]{--acc:var(--oranje);--acc-licht:var(--oranje-licht);--acc-donker:var(--oranje-donker)}
+[data-acc=groen]{--acc:var(--groen);--acc-licht:var(--groen-licht);--acc-donker:var(--groen-donker)}
+[data-acc=lila]{--acc:var(--lila);--acc-licht:var(--lila-licht);--acc-donker:var(--lila-donker)}
+[data-acc=paars]{--acc:var(--paars);--acc-licht:var(--paars-zacht);--acc-donker:var(--paars-diep)}
+.fases{display:grid;gap:10px;margin:4px 0 14px}
+.fasekeus{display:block;width:100%;text-align:left;border:3px solid var(--paars-licht);background:var(--wit);border-radius:18px;padding:10px 14px;cursor:pointer}
+.fasekeus b{display:block;font-weight:600;color:var(--paars-diep)}
+.fasekeus span{display:block;font-size:15px}
+.fasekeus small{display:block;font-size:13px;color:var(--paars-diep);margin-top:2px}
+.fasekeus[aria-pressed="true"]{background:var(--paars-zacht);border-color:var(--paars)}
+.klein{font-size:14px;margin:10px 0 0}
+
+label.veld{display:block;font-weight:600;margin:10px 0 4px}
+input[type=text],textarea{width:100%;border:3px solid var(--paars-licht);border-radius:14px;background:var(--creme);padding:10px 12px}
+textarea{min-height:64px;resize:vertical}
+.rij{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:420px){.rij{grid-template-columns:1fr}}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.chip{border:3px solid var(--acc);background:var(--wit);color:var(--navy);border-radius:var(--r-rond);padding:6px 13px;cursor:pointer;font-weight:500}
+.chip[aria-pressed="true"]{background:var(--acc-licht);color:var(--acc-donker);font-weight:600}
+.chip[aria-pressed="true"]::before{content:"✓ "}
+
+.kleuren{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.kleur{width:44px;height:44px;border-radius:50%;border:4px solid var(--wit);box-shadow:0 0 0 3px var(--paars-licht);background:var(--acc);cursor:pointer;padding:0}
+.kleur[aria-pressed="true"]{box-shadow:0 0 0 4px var(--navy)}
+
+.foto{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:4px}
+.knop{display:inline-flex;align-items:center;justify-content:center;border:0;background:var(--paars);color:var(--wit);border-radius:var(--r-rond);padding:11px 20px;font-weight:600;cursor:pointer;text-align:center}
+.knop.licht{background:var(--wit);color:var(--paars-diep);border:3px solid var(--paars)}
+.knop:disabled{opacity:.5;cursor:default}
+input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
+input[type=file]:focus-visible + label{outline:3px solid var(--paars);outline-offset:2px}
+
+.kaartwrap{background:var(--wit);border-radius:18px;padding:10px;box-shadow:8px 8px 0 0 var(--paars-licht);margin-right:8px}
+#kaartbeeld{display:block;width:100%;height:auto;border-radius:10px;aspect-ratio:1240/1754;background:var(--creme)}
+.acties{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.acties .knop{flex:1 1 180px}
+.melding{margin:12px 0 0;min-height:1.4em;font-weight:600;color:var(--paars-diep)}
+.tip{margin:10px 0 0;font-size:15px}
+.wis{margin-top:6px;background:none;border:0;color:var(--paars-diep);text-decoration:underline;cursor:pointer;padding:8px 0;font-weight:600}
+
+@media (min-width:920px){
+  .tabs{display:none}
+  .werk{grid-template-columns:minmax(0,1fr) minmax(0,460px);align-items:start;padding-top:24px}
+  .paneel[hidden]{display:block}
+  #paneel-kaart{position:sticky;top:16px}
+}
+@media (prefers-reduced-motion:no-preference){.chip,.knop,.tabs button{transition:background-color .15s}}
+
+/* krijtranden, zoals op de rest van de site */
+.blok,.kaartwrap{position:relative;isolation:isolate;border-color:transparent;background:none;box-shadow:none}
+.blok::before,.kaartwrap::before{content:"";position:absolute;inset:-5px;z-index:-1;border:5px solid var(--acc,var(--paars-licht));border-radius:inherit;background:#fff;filter:url(#krijt)}
+.kaartwrap{border:5px solid transparent}
+body.toolpagina .blok h2{font-size:21px;color:var(--acc-donker,var(--paars-diep))}
+.dbikop{max-width:1020px;margin:0 auto;padding:12px 20px 4px;box-sizing:border-box}.dbikop h1{margin:0}.dbikop p{font-size:21px;margin:8px 0 0}
+.chip{min-height:44px}
+</style>
+<main id="inhoud">
+<header class="dbikop"><h1>Dit ben ik-kaart</h1><p>Laat zien wie jij bent, en wat jou helpt.</p></header>
+<div class="tabs" role="tablist" aria-label="Invullen of kaart bekijken">
+  <button id="tab-invullen" role="tab" aria-selected="true" aria-controls="paneel-invullen">Invullen</button>
+  <button id="tab-kaart" role="tab" aria-selected="false" aria-controls="paneel-kaart">Bekijk de kaart</button>
+</div>
+
+<div class="werk">
+  <section class="paneel" id="paneel-invullen" role="tabpanel" aria-labelledby="tab-invullen">
+    <div class="voorbeeld" id="voorbeeld" hidden>
+      <p>Dit is een voorbeeld met Sam. Vul hem samen met je kind in, dan wordt het jullie eigen kaart.</p>
+      <button class="knop" id="begin-leeg" type="button">Begin met een lege kaart</button>
+    </div>
+
+    <div class="blok">
+      <h2>Wie ben jij?</h2>
+      <div class="rij">
+        <div><label class="veld" for="naam">Mijn naam</label><input type="text" id="naam" maxlength="24" autocomplete="off"></div>
+        <div><label class="veld" for="over">Over mij</label><input type="text" id="over" maxlength="40" placeholder="5 jaar, groep 2" autocomplete="off"></div>
+      </div>
+      <span class="veld" id="kleur-label" style="display:block;font-weight:600;margin:12px 0 4px">Mijn lievelingskleur</span>
+      <div class="kleuren" id="kleuren" role="group" aria-labelledby="kleur-label"></div>
+      <span class="veld" style="display:block;font-weight:600;margin:14px 0 4px">Mijn foto</span>
+      <div class="foto">
+        <input type="file" id="foto" accept="image/*">
+        <label class="knop licht" for="foto" id="foto-knop">Kies een foto</label>
+        <button class="knop licht" type="button" id="foto-weg" hidden>Haal foto weg</button>
+      </div>
+      <p class="tip" id="foto-tip">Geen foto? Dan blijft er een rondje leeg waarin je kind zichzelf kan tekenen.</p>
+    </div>
+
+    <div id="blokken"></div>
+
+    <button class="knop" type="button" id="naar-kaart" style="width:calc(100% - 8px)">Bekijk de kaart</button>
+  </section>
+
+  <section class="paneel" id="paneel-kaart" role="tabpanel" aria-labelledby="tab-kaart" hidden>
+    <div class="kaartwrap"><img id="kaartbeeld" alt="Voorbeeld van de Dit ben ik-kaart op A4"></div>
+    <div class="acties">
+      <button class="knop" type="button" id="bewaar-pdf" hidden>Bewaar als PDF om te printen</button>
+      <button class="knop licht" type="button" id="bewaar-png" hidden>Bewaar als plaatje</button>
+    </div>
+    <p class="melding" id="melding" role="status"></p>
+    <p class="tip" id="bewaar-tip">Je kunt de kaart ook ingedrukt houden (of rechts aanklikken) en als plaatje bewaren.</p>
+    <p class="tip">Print hem op A4 en geef hem aan de juf, de opvang of opa en oma. Wat je invult blijft alleen op dit apparaat staan.</p>
+    <button class="wis" type="button" id="wis">Alles wissen en opnieuw beginnen</button>
+  </section>
+</div>
+</main>
+<script src="js/dit-ben-ik.js"></script>
+
+<div class="schil"><footer><p class="zorg">Gemaakt door Nicky (pedagoog en moeder) en Gert. Dit is geen vervanging voor hulp van de huisarts, de jeugdarts of een therapeut.</p><p class="voetlinks"><a href="over-ons.html">Over ons</a><a href="voor-ouders.html">Zo werken wij</a><a href="contact.html">Schrijf ons</a></p></footer></div>
+</body>
+</html>
