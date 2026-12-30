@@ -21,7 +21,7 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="krijt" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" result="r"/><feDisplacementMap in="SourceGraphic" in2="r" scale="2.2"/></filter></svg>
 <nav class="kopmenu" aria-label="Bovenaan">
   <a class="merk" href="index.html"><img class="logobreintje" src="img/logo-breintje.webp" alt=""><img class="logonaam" src="img/logo-naam.webp" alt="Bijzondere Breintjes, naar de beginpagina"></a>
-  <div class="terug"><a href="index.html">← Naar de etalage</a><a href="tools.html">Alle tools</a></div>
+  <div class="terug"><a href="index.html"><span class="lang">← Naar de etalage</span><span class="kort" aria-hidden="true">← Etalage</span></a><a href="tools.html"><span class="lang">Alle tools</span><span class="kort" aria-hidden="true">← Tools</span></a></div>
 </nav></div>
 <style>
 html { -webkit-text-size-adjust: 100%; }
@@ -197,6 +197,16 @@ h1 { font-size: clamp(2.2rem, 7vw, 3.2rem); color: var(--paars-diep); }
 /* De Comic Relief is breder dan de oude smalle letter, dus kleiner */
 body.toolpagina .soort{font-size:1.25rem}.wegwijzer a b{font-size:1.05rem}.wegwijzer a{min-height:44px;display:inline-flex;align-items:center}.deel-label{font-size:1.75rem}.kaart .label{font-size:1.3rem}.buiten-binnen b{font-size:1.15rem}
 .kop{padding-block:.6rem 1.25rem}.chip{min-height:44px}
+.groot summary{font:700 1.3rem "Comic Relief",cursive;cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between}.groot summary::-webkit-details-marker{display:none}.groot summary::after{content:"+";font-size:1.6rem}.groot[open] summary::after{content:"–"}.grootin{display:grid;gap:.6rem}.naardan{display:none}
+@media(max-width:760px){main.binnen{font-size:1rem;line-height:1.45;padding-inline:16px}.kop{padding:0 0 8px;gap:.7rem}.rondje{width:3.2rem;height:3.2rem}.rondje svg{width:1.8rem;height:1.8rem}body.toolpagina .soort{display:none}main .intro{font-size:1.02rem;margin-top:0}
+.wegwijzer{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:6px 0;background:#fffdf8}.wegwijzer a{justify-content:center;padding:4px 6px;line-height:1.15;border:2px solid transparent}.wegwijzer a[aria-current]{border-color:var(--paars)}
+.deel{margin-top:4px;padding-top:4px;border:0}.deel-label{display:none}.stap{gap:.6rem;padding-block:.6rem}.stap>h2{font-size:1.35rem}
+[data-blad=uitleg] #deel-opdracht,[data-blad=uitleg] .slotdeel,[data-blad=opdracht] #deel-uitleg{display:none}
+#deel-uitleg .slot{display:block}#deel-uitleg .slot img{float:left;width:5.6rem;margin:0 .8rem .2rem 0}.kaart{padding:.8rem 1rem;gap:.4rem}.buiten-binnen{grid-template-columns:1fr 1fr}.vlak{padding:.5rem .8rem}
+.uitleg-maskers{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:.8rem;margin-inline:-16px;padding:6px 16px 10px}.uitleg-masker{flex:0 0 78%;scroll-snap-align:center;grid-template-columns:4rem minmax(0,1fr)}.uitleg-masker svg.mini{width:4rem}
+.naardan{display:inline-flex;justify-self:center}.chips{gap:.4rem}.chip{padding:.4rem .8rem;font-size:1rem}
+.keuzes{grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem .5rem}.keuze{--dik:3px;border-radius:16px;padding:.35rem .2rem .45rem;gap:.1rem;align-content:start}.keuze .mini{width:3.5rem;height:3.5rem}.keuze b{font-size:.84rem;line-height:1.15;overflow-wrap:anywhere;hyphens:auto}.keuze span{display:none}
+.podium-rij{grid-template-columns:minmax(0,11rem) minmax(0,1fr);gap:1.5rem;padding:0}.podium-tekst{gap:.5rem}.zeg{font-size:1.1rem}.zeg small{font-size:.95rem;margin-top:.1rem}.podium-tekst .knop{padding:.5rem 1rem;min-height:2.9rem;font-size:1rem}.slotdeel .slot{flex-wrap:nowrap}.slotdeel .slot img{width:5.5rem}.slotdeel .knop{font-size:1rem;padding:.6rem 1rem}}
 </style>
 <svg class="verstopt" aria-hidden="true" focusable="false">
   <filter id="krijt-m" x="-3%" y="-8%" width="106%" height="116%" color-interpolation-filters="sRGB">
@@ -268,6 +278,7 @@ body.toolpagina .soort{font-size:1.25rem}.wegwijzer a b{font-size:1.05rem}.wegwi
       <h2 id="u2">Ken je deze maskers?</h2>
       <p>Lees ze samen. Welke heb je weleens gezien? Bij jezelf, of bij iemand anders?</p>
       <div class="uitleg-maskers" id="masker-uitleg"></div>
+    <button class="knop naardan" type="button" id="naar-dan">Dan: nu jij!</button>
     </section>
   </div>
 
@@ -279,7 +290,7 @@ body.toolpagina .soort{font-size:1.25rem}.wegwijzer a b{font-size:1.05rem}.wegwi
       <h2 id="s1"><span class="nr">1</span>Denk aan een moment</h2>
       <p>Denk aan een keer dat je buiten iets anders liet zien dan je vanbinnen voelde. Het mag vandaag zijn, of al langer geleden. Waar was je?</p>
       <div class="chips" id="momenten"></div>
-      <p class="hulp">Weet je even niks? Kijk nog eens naar de maskers hierboven. Kies er een die je kent en denk: wanneer deed ik dat?</p>
+      <p class="hulp">Weet je even niks? Kijk nog eens naar de maskers bij de uitleg. Kies er een die je kent en denk: wanneer deed ik dat?</p>
     </section>
 
     <section class="stap" aria-labelledby="s2">
@@ -318,7 +329,7 @@ body.toolpagina .soort{font-size:1.25rem}.wegwijzer a b{font-size:1.05rem}.wegwi
     </section>
   </div>
 
-  <section class="stap" aria-labelledby="slot">
+  <section class="stap slotdeel" aria-labelledby="slot">
     <h2 id="slot">Tot slot</h2>
     <div class="slot">
       <img src="beeld/breintje-masker-op.webp" alt="Breintje dat zijn masker opzij houdt" loading="lazy">
@@ -330,20 +341,19 @@ body.toolpagina .soort{font-size:1.25rem}.wegwijzer a b{font-size:1.05rem}.wegwi
   </section>
 
   <section class="stap" aria-labelledby="groot">
-    <div class="kaart groot">
-      <h3 id="groot">Voor grote mensen</h3>
+    <details class="kaart groot"><summary id="groot">Voor grote mensen</summary><div class="grootin">
       <p>Veel kinderen houden overdag een masker op. Ze passen zich aan, lachen mee en vallen niet op. Kinderen met een bijzonder breintje doen dat vaak extra hard. Thuis, waar het veilig is, valt het masker af en komt alles eruit. Dat is geen slecht gedrag. Het is moe zijn van de hele dag volhouden.</p>
       <h4>Zo vindt je kind een eigen voorbeeld</h4>
       <ul>
         <li><b>Kijk terug, niet in het moment.</b> Midden in een lastig moment lukt nadenken niet. Doe het later: na school met iets lekkers, of bij het naar bed gaan. "Was er vandaag een moment dat je anders deed dan je je voelde?"</li>
         <li><b>Begin bij jezelf.</b> "Vandaag lachte ik op mijn werk, maar eigenlijk was ik moe." Een voorbeeld van jou laat zien waar het om gaat, en dat het mag.</li>
-        <li><b>Eerst bij een ander.</b> Bij de maskers hierboven staat steeds een voorbeeld. Vraag: "Heb je dit weleens bij iemand gezien?" Dat is makkelijker dan bij jezelf. Daarna: "En bij jou?"</li>
+        <li><b>Eerst bij een ander.</b> Bij de maskers in de uitleg staat steeds een voorbeeld. Vraag: "Heb je dit weleens bij iemand gezien?" Dat is makkelijker dan bij jezelf. Daarna: "En bij jou?"</li>
         <li><b>Geen voorbeeld? Ook goed.</b> Vaak komt het later vanzelf, als het kind de woorden kent. Probeer het een andere dag nog eens.</li>
       </ul>
       <p><b>Leeftijd.</b> Bedoeld voor ongeveer 5 tot 9 jaar. Jongere kinderen doen het samen met jou. Een kind van 8 kan het meestal zelf lezen en kiezen, en kan vaak al een eigen moment noemen.</p>
       <p>Wat hier staat is bedoeld om samen te praten, niet om iets vast te stellen.</p>
       <p id="groot-extra" hidden></p>
-    </div>
+    </div></details>
   </section>
 </main>
 
@@ -570,6 +580,17 @@ body.toolpagina .soort{font-size:1.25rem}.wegwijzer a b{font-size:1.05rem}.wegwi
   gekozenMoment = MOMENTEN[0]; druk(momentKnoppen, MOMENTEN, gekozenMoment);
   gekozenM = MASKERS[0]; druk(mKnoppen, MASKERS, gekozenM);
   werkBij(true);
+
+  /* Twee bladen op de telefoon: uitleg en opdracht. Op een groot scherm staan ze onder elkaar. */
+  var blad = document.querySelector("main.binnen"), wijzers = [].slice.call(document.querySelectorAll(".wegwijzer a"));
+  function toonBlad(naam, spring) {
+    blad.dataset.blad = naam;
+    wijzers.forEach(function (w) { if (w.getAttribute("href") === "#deel-" + naam) w.setAttribute("aria-current", "true"); else w.removeAttribute("aria-current"); });
+    if (spring) window.scrollTo(0, 0);
+  }
+  wijzers.forEach(function (w) { w.addEventListener("click", function (e) { if (!matchMedia("(max-width:760px)").matches) return; e.preventDefault(); toonBlad(w.getAttribute("href").slice(6), true); }); });
+  document.getElementById("naar-dan").addEventListener("click", function () { toonBlad("opdracht", true); });
+  toonBlad(location.hash === "#deel-opdracht" ? "opdracht" : "uitleg");
 })();
 </script>
 

@@ -21,7 +21,7 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="krijt" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" result="r"/><feDisplacementMap in="SourceGraphic" in2="r" scale="2.2"/></filter></svg>
 <nav class="kopmenu" aria-label="Bovenaan">
   <a class="merk" href="index.html"><img class="logobreintje" src="img/logo-breintje.webp" alt=""><img class="logonaam" src="img/logo-naam.webp" alt="Bijzondere Breintjes, naar de beginpagina"></a>
-  <div class="terug"><a href="index.html">← Naar de etalage</a><a href="tools.html">Alle tools</a></div>
+  <div class="terug"><a href="index.html"><span class="lang">← Naar de etalage</span><span class="kort" aria-hidden="true">← Etalage</span></a><a href="tools.html"><span class="lang">Alle tools</span><span class="kort" aria-hidden="true">← Tools</span></a></div>
 </nav></div>
 <style>
 /* Breintjes Dagplanner: witte pagina, paars als merkkleur, één kleur per activiteit, krijtranden */
@@ -85,6 +85,12 @@ dialog .picks button{border:2px solid #e6dcf4;border-radius:14px;padding:8px 2px
 dialog .weg{color:var(--oranje-d);font-weight:700;text-decoration:underline;min-height:44px}
 @media(max-width:540px){.binnen{padding:16px 16px 14px}.dagen{gap:6px}.dag small{font-size:10px}.uur small{font-size:12px}.tijd{--tc:50px}.rij{gap:8px;grid-template-columns:var(--tc) 40px minmax(0,1fr) auto;padding-right:0}.pic{width:40px;height:40px}.tijd::before{left:calc(var(--tc) + 26px)}}
 @media(max-width:460px){.twee{grid-template-columns:minmax(0,1fr)}}
+.meer{display:none}
+@media(max-width:760px){.plan{gap:12px;padding:0 16px 10px}.helpt{font-size:17px;margin-top:2px}.plan .dag{min-height:48px;padding:4px 0}.kaart{--dik:5px;margin:5px 13px 12px 5px;border-radius:22px}.kaart::after{inset:-5px;transform:translate(8px,8px)}.binnen{padding:10px 14px;border-radius:18px}.hierna{margin-top:8px;padding-top:8px}body.toolpagina .kaart h2{font-size:25px;margin:0 0 4px}
+.balk{margin-top:0;flex-wrap:nowrap;align-items:center}.balk h2{font-size:21px}.plan .balk .knop{font-size:15px;padding:8px 14px;flex:none}
+.tijd{gap:0}.tijd::before{display:none}.rij{padding:4px 0;border-radius:14px;align-items:center}.uur{padding:0;line-height:1.25}.rij h3{font-size:18px;padding:0}.vink{transform:scale(.86)}
+.rij:not(.open) .vijf,.rij:not(.open) .wijzig{display:none}.rij.open{align-items:start;padding:8px 0}.rij .anders{font-size:14px;margin-top:2px;padding:2px 9px}
+.plan .meer{display:block;width:100%;min-height:44px;text-align:left}.meer::after{content:" +";color:var(--paars)}.open .meer::after{content:" –"}.los{display:none}.uitleg .kort{display:inline}.uitleg .lang{display:none}.uitleg{font-size:15px;padding-top:10px}}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="krijtp" x="-4%" y="-10%" width="108%" height="120%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="5" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="11" result="k"/><feColorMatrix in="k" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -11 9.5" result="g"/><feComposite in="d" in2="g" operator="in"/></filter></svg>
 <main id="inhoud" class="plan">
@@ -93,7 +99,7 @@ dialog .weg{color:var(--oranje-d);font-weight:700;text-decoration:underline;min-
 <section aria-label="Nu" aria-live="polite"><div class="kaart kr" id="nu"></div></section>
 <div class="balk"><div><h2 id="dagtitel"></h2><span class="voortgang" id="voortgang"></span></div><button class="knop kr" id="nieuw" type="button">+ Activiteit toevoegen</button></div>
 <ol class="tijd" id="lijst"></ol>
-<p class="uitleg">Er staat eerst een voorbeelddag in. Tik op <b>Wijzig</b> om iets aan te passen, of op het rondje als het klaar is. Een oranje kaartje betekent: dit is vandaag anders dan normaal. De planning blijft bewaard in deze browser, op dit apparaat.</p>
+<p class="uitleg">Er staat eerst een voorbeelddag in. <span class="kort">Tik op een activiteit voor meer, of om hem te wijzigen,</span><span class="lang">Tik op <b>Wijzig</b> om iets aan te passen,</span> of op het rondje als het klaar is. Een oranje kaartje betekent: dit is vandaag anders dan normaal. De planning blijft bewaard in deze browser, op dit apparaat.</p>
 </main>
 <dialog id="dlg" aria-labelledby="frmTitel"><div class="vel kr"><form id="frm">
   <h2 id="frmTitel">Activiteit</h2>
@@ -144,7 +150,7 @@ const VB=[
 let data={};
 try{data=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){data={}}
 const vandaag=new Date().getDay();
-let dag=vandaag,bewerk=null,gekozen="eten";
+let openIt=null,dag=vandaag,bewerk=null,gekozen="eten";
 const bewaar=()=>{try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}};
 const datum=d=>{const b=new Date();b.setDate(b.getDate()+(d-vandaag+7)%7);return b.toDateString()};
 // Een nieuwe week begint met lege rondjes: afvinken hoort bij die ene datum
@@ -168,9 +174,9 @@ function teken(){
   $("voortgang").textContent=`${D.items.filter(i=>i.klaar).length} van de ${D.items.length} klaar`;
   const cur=isV?D.items.findIndex(i=>min(i.start)<=n&&n<min(i.eind)):-1;
   const vlg=isV?D.items.findIndex(i=>min(i.start)>n):(D.items.length?0:-1);
-  $("lijst").innerHTML=D.items.map((it,i)=>`<li class="rij kr${it.klaar?" klaar":""}${i===cur?" isnu":""}" style="--c-l:${kl(it.icon).l}">
+  $("lijst").innerHTML=D.items.map((it,i)=>`<li class="rij kr${it.klaar?" klaar":""}${i===cur?" isnu":""}${it===openIt?" open":""}" style="--c-l:${kl(it.icon).l}">
     <div class="uur">${esc(it.start)}<small>tot&nbsp;${esc(it.eind)}</small></div>${pic(it.icon)}
-    <div><h3>${esc(it.wat)}</h3><dl class="vijf">${vijf(it)}</dl>${label(it)}</div>
+    <div><h3><button class="meer" type="button" data-o="${i}" aria-expanded="${it===openIt}">${esc(it.wat)}</button><span class="los">${esc(it.wat)}</span></h3><dl class="vijf">${vijf(it)}</dl>${label(it)}</div>
     <div class="zij"><button class="vink kr" type="button" data-v="${i}" aria-label="${esc(it.wat)}: ${it.klaar?"niet meer ":""}klaar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></button><button class="wijzig" type="button" data-e="${i}" aria-label="Wijzig ${esc(it.wat)}">Wijzig</button></div></li>`).join("");
   const toon=cur>=0?D.items[cur]:null,volgende=vlg>=0?D.items[vlg]:null,hoofd=toon||(!isV?volgende:null);
   const c=kl(hoofd?hoofd.icon:"anders"),k=$("nu").style;
@@ -197,6 +203,8 @@ $("lijst").addEventListener("click",e=>{
   const v=e.target.closest("[data-v]"),w=e.target.closest("[data-e]");
   if(v){const it=haal(dag).items[+v.dataset.v];it.klaar=!it.klaar;bewaar();teken();$("lijst").querySelector(`[data-v="${v.dataset.v}"]`).focus()}
   if(w)open(+w.dataset.e);
+  const o=e.target.closest("[data-o]");
+  if(o){const it=haal(dag).items[+o.dataset.o];openIt=openIt===it?null:it;teken();$("lijst").querySelector(`[data-o="${o.dataset.o}"]`).focus()}
 });
 $("picks").addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(b){gekozen=b.dataset.p;picks()}});
 $("nieuw").addEventListener("click",()=>open(null));

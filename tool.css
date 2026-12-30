@@ -13,3 +13,13 @@ body.toolpagina h1{font-size:clamp(33px,5.6vw,52px);line-height:1.12}
 .schil footer{padding:34px 0 44px;color:var(--sub);font-size:16px}.schil footer p{max-width:44em;margin:0 0 10px}
 .schil .voetlinks{display:flex;gap:18px;flex-wrap:wrap}.schil .voetlinks a{color:var(--sub);min-height:44px;display:inline-flex;align-items:center}
 @media(max-width:760px){.schil .logobreintje{height:54px}.schil .logonaam{width:180px}.schil .kopmenu{padding:12px 0}.schil .terug{width:100%}.schil .terug a{font-size:16px;padding:0 14px}}
+
+/* Telefoon: compacter, zodat je minder hoeft te scrollen */
+.kort{display:none}
+@media(max-width:760px){
+ .schil .kopmenu{flex-wrap:nowrap;gap:10px;padding:10px 0;justify-content:space-between}.schil .uithang{justify-content:center}
+ .schil .merk{gap:7px;min-width:0}.schil .logobreintje{height:44px}.schil .logonaam{width:150px}
+ .schil .terug{order:0;width:auto;flex:none}.schil .terug a{font-size:16px;padding:0 14px}.schil .terug a:first-child:not(:last-child){display:none}
+ .schil .lang{display:none}.schil .kort{display:inline}
+ body.toolpagina h1{font-size:31px}.schil footer{padding:20px 0 24px;font-size:15px}.schil footer p{margin:0 0 4px;line-height:1.45}
+}

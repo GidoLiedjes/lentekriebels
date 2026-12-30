@@ -21,7 +21,7 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="krijt" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" result="r"/><feDisplacementMap in="SourceGraphic" in2="r" scale="2.2"/></filter></svg>
 <nav class="kopmenu" aria-label="Bovenaan">
   <a class="merk" href="index.html"><img class="logobreintje" src="img/logo-breintje.webp" alt=""><img class="logonaam" src="img/logo-naam.webp" alt="Bijzondere Breintjes, naar de beginpagina"></a>
-  <div class="terug"><a href="index.html">← Naar de etalage</a><a href="tools.html">Alle tools</a></div>
+  <div class="terug"><a href="index.html"><span class="lang">← Naar de etalage</span><span class="kort" aria-hidden="true">← Etalage</span></a><a href="tools.html"><span class="lang">Alle tools</span><span class="kort" aria-hidden="true">← Tools</span></a></div>
 </nav></div>
 <style>
 /* Bijzondere Breintjes, huisstijl 2. Layout: invullen links, de A4-kaart live rechts; op een telefoon twee tabbladen. */
@@ -117,6 +117,12 @@ input[type=file]:focus-visible + label{outline:3px solid var(--paars);outline-of
 body.toolpagina .blok h2{font-size:21px;color:var(--acc-donker,var(--paars-diep))}
 .dbikop{max-width:1020px;margin:0 auto;padding:12px 20px 4px;box-sizing:border-box}.dbikop h1{margin:0}.dbikop p{font-size:21px;margin:8px 0 0}
 .chip{min-height:44px}
+.vakknop{all:unset}
+@media(max-width:760px){.dbikop{padding:0 16px}.dbikop p{font-size:17px;margin-top:2px}.tabs{padding:8px 16px}.werk{padding:4px 16px 6px}.voorbeeld{padding:8px 12px;margin-bottom:12px;font-size:16px;line-height:1.35}
+.blok{margin:0 0 10px;padding:9px 12px;border-width:4px;border-radius:20px}.blok::before{inset:-4px;border-width:4px}body.toolpagina .blok h2{display:block;font-size:19px;margin:0;padding:0}
+.vakknop{box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:44px;padding:4px 12px;cursor:pointer;border-radius:10px}.vakknop:focus-visible{outline:3px solid var(--paars)}
+.vakknop::after{content:"+";font-size:25px;line-height:1}.open .vakknop::after{content:"–"}.blok:not(.open)>:not(h2){display:none!important}
+.chips{gap:6px}.chip{padding:5px 12px}.rij{grid-template-columns:1fr 1fr}.fases{gap:7px}.fasekeus{padding:7px 12px}textarea{min-height:52px}.kleur{width:40px;height:40px}.kleuren{gap:9px}.acties{margin-top:10px}.kaartwrap{width:min(100%,300px);margin:0 auto;box-sizing:border-box}}
 </style>
 <main id="inhoud">
 <header class="dbikop"><h1>Dit ben ik-kaart</h1><p>Laat zien wie jij bent, en wat jou helpt.</p></header>
@@ -168,6 +174,19 @@ body.toolpagina .blok h2{font-size:21px;color:var(--acc-donker,var(--paars-diep)
 </div>
 </main>
 <script src="js/dit-ben-ik.js"></script>
+<script>
+// Op de telefoon klappen de vakken in: één tegelijk open. Op een groot scherm staat alles gewoon open.
+{
+  const vak = document.getElementById("paneel-invullen");
+  const zet = b => vak.querySelectorAll(".blok").forEach(x => { const o = x === b; x.classList.toggle("open", o); x.querySelector(".vakknop").setAttribute("aria-expanded", String(o)); });
+  const maak = () => {
+    vak.querySelectorAll(".blok > h2").forEach(h => { if (h.querySelector(".vakknop")) return; const k = document.createElement("button"); k.type = "button"; k.className = "vakknop"; k.textContent = h.textContent; h.textContent = ""; h.append(k); });
+    zet(vak.querySelector(".blok"));
+  };
+  maak(); new MutationObserver(maak).observe(document.getElementById("blokken"), { childList:true });
+  vak.addEventListener("click", e => { const k = e.target.closest(".vakknop"); if (!k || !matchMedia("(max-width:760px)").matches) return; const b = k.closest(".blok"), o = b.classList.contains("open"); zet(o ? null : b); if (!o) { const r = b.getBoundingClientRect().top; if (r < 60) scrollBy(0, r - 70); } });
+}
+</script>
 
 <div class="schil"><footer><p class="zorg">Gemaakt door Nicky (pedagoog en moeder) en Gert. Dit is geen vervanging voor hulp van de huisarts, de jeugdarts of een therapeut.</p><p class="voetlinks"><a href="over-ons.html">Over ons</a><a href="voor-ouders.html">Zo werken wij</a><a href="contact.html">Schrijf ons</a></p></footer></div>
 </body>

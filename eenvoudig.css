@@ -130,3 +130,38 @@
 .uithang{justify-content:center;padding:18px 0 10px}.uithang .merk{gap:18px}.uithang .merk .logobreintje{height:104px}.uithang .merk .logonaam{width:400px}
 @media(max-width:760px){.merk .logobreintje{height:54px}.merk .logonaam{width:180px}
  .uithang{padding:12px 0 8px}.uithang .merk{width:100%;max-width:420px;gap:10px}.uithang .merk .logobreintje{height:auto;width:22%}.uithang .merk .logonaam{width:auto;flex:1;min-width:0}}
+
+/* Telefoon: compacter, zodat je minder hoeft te scrollen. Alle teksten en breintjes blijven. */
+.kort{display:none}
+@media(max-width:760px){
+ .home .kopmenu{flex-wrap:nowrap;gap:10px;padding:10px 0;justify-content:space-between}.home .uithang{justify-content:center}
+ .home .merk{gap:7px;min-width:0}.home .logobreintje{height:44px}.home .logonaam{width:150px}
+ .home .terug{order:0;width:auto;flex:none}.home .terug a{font-size:16px;padding:0 14px}.home .terug a:first-child:not(:last-child){display:none}
+ .home .lang{display:none}.home .kort{display:inline}
+ .home .uithang{padding:8px 0 4px}.home .uithang .merk{width:88%;max-width:360px}.home .uithang .logobreintje{height:auto;width:22%}.home .uithang .logonaam{width:auto;flex:1}
+ .home section{margin-top:36px}.home .themakop+section{margin-top:22px}.home .meten{margin-top:10px}
+ .home h2{font-size:26px}.home .paginakop h1,.home .themakop h1,.home .regenkop h1,.home .meten h1,.home .contactrij h1{font-size:31px}
+ .paginakop{padding:10px 0 0}.home .intro{font-size:17px;line-height:1.45;margin-top:4px}
+ .home p,.home li{line-height:1.5}.home p{margin-bottom:8px}
+ /* etalage: eerst de plank, dan de rest van de uitleg */
+ .winkel{margin-top:0}.binnenin{display:flex;flex-direction:column;margin-top:-12px;padding:22px 12px 16px}.binnenin h1{font-size:27px;order:1}
+ .home .binnenin>p{font-size:16px;line-height:1.42;margin:7px auto 0;order:2}.binnenin>.plank{order:3}.home .binnenin>.plank~p,.home .binnenin>p:nth-of-type(2){order:4;margin-top:14px}
+ .plank{row-gap:9px;margin-top:8px}.plank img{height:92px}.plank div{border-top-width:10px}.plank a{padding:5px 11px}.home .plank p{font-size:15px;line-height:1.3;margin:5px 0 0}
+ /* lijsten */
+ .rij{margin-top:8px}.rij li{grid-template-columns:68px minmax(0,1fr);gap:14px;padding:11px 0}.rij img{width:68px;height:68px}.home .rij h2{font-size:22px}.home .rij p{font-size:16px;line-height:1.38;margin:2px 0 0}
+ .stukken{margin-top:2px}.home .stuk{padding:10px 0;grid-template-columns:58px minmax(0,1fr) auto}.stuk>img{width:58px;height:58px}.home .stuk h2{font-size:20px}.home .stuk p{font-size:16px;line-height:1.38;margin:2px 0 0}
+ /* thema's */
+ .themakop{padding:4px 0 0;grid-template-columns:minmax(0,1fr) 84px;align-items:center}.themakop img{width:84px}
+ .regenkop{padding-top:4px}.home .samenlied{margin-top:10px}.boog{margin-top:10px;max-width:340px}.tikhint{font-size:20px;margin-top:8px}#gevoel{margin-top:10px;min-height:0}
+ .vragen ul{margin:6px 0 0;padding-left:20px}.home .zorg{font-size:14px;line-height:1.4;margin-top:24px}
+ .home main .liedvideo{max-width:218px;margin:0 auto 10px}.kies{gap:8px;margin-bottom:12px}.kies button{padding:6px 6px 8px}.kies img{max-width:76px}.kies b{font-size:16px}.home .ouderdeel{margin-top:26px}
+ /* spanningsmeter */
+ .meetrij{margin-top:10px;gap:12px}.meter{grid-template-rows:repeat(5,49px) 84px;grid-template-columns:84px minmax(0,1fr)}.bol{width:84px;height:84px}.meter button{margin:3px 0}.uitslag .hand{font-size:19px;margin:0}.uitslag h3{font-size:25px;margin-bottom:4px}.uitslag p{font-size:17px}
+ /* over ons, zo werken wij, schrijf ons */
+ .home .portret,.home .portret.om{display:block}.portret img{float:left;width:96px;height:96px;margin:0 14px 6px 0}.portret h2{padding-top:18px}.portret .rol{min-height:46px}.portret .rol+p{clear:left}
+ .home .breinrij{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}.breinrij b{font-size:17px}.breinrij span{font-size:14px;line-height:1.3;display:block}
+ .herkenje ul{margin:4px 0 12px}.home .herkenje li{font-size:17px;padding:8px 0;line-height:1.4}.kern{font-size:18px}
+ .home .weken.drie{gap:14px;margin-top:12px}.weken.drie li{border-top-width:4px;padding-top:7px}.home .weken.drie b{font-size:20px;margin:0}.home .weken.drie span{font-size:16px}.home .citaat{margin-top:14px;font-size:20px}
+ .home .contactrij{gap:6px}.contactrij img{float:right;width:84px;margin:0 0 4px 10px}.contactrij textarea{height:110px}.contactrij .zorg{margin:0}
+ .home .voettekst{margin-top:26px;padding:12px 0 18px}.home .voettekst .slogan{display:none}.home .voetlinks{margin:0}
+}
